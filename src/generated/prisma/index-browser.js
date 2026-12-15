@@ -200,48 +200,48 @@ exports.Prisma.AnswerOptionScalarFieldEnum = {
 exports.Prisma.GameSessionScalarFieldEnum = {
   id: 'id',
   roomCode: 'roomCode',
+  roomName: 'roomName',
   status: 'status',
+  pace: 'pace',
+  timePerQuestion: 'timePerQuestion',
   currentQuestionIndex: 'currentQuestionIndex',
-  isPublic: 'isPublic',
+  maxPlayers: 'maxPlayers',
+  playersJoined: 'playersJoined',
+  quizName: 'quizName',
+  hostName: 'hostName',
   quizId: 'quizId',
   hostId: 'hostId',
-  startedAt: 'startedAt',
-  endedAt: 'endedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  startedAt: 'startedAt',
+  endedAt: 'endedAt'
 };
 
-exports.Prisma.GameSettingsScalarFieldEnum = {
+exports.Prisma.GameSessionParticipantScalarFieldEnum = {
   id: 'id',
-  numQuestions: 'numQuestions',
-  timerPerQuestion: 'timerPerQuestion',
-  maxPlayers: 'maxPlayers',
-  gameSessionId: 'gameSessionId'
-};
-
-exports.Prisma.GameParticipantScalarFieldEnum = {
-  id: 'id',
+  participantName: 'participantName',
+  avatar: 'avatar',
   score: 'score',
   streak: 'streak',
   rank: 'rank',
-  gameSessionId: 'gameSessionId',
+  isConnected: 'isConnected',
+  sessionId: 'sessionId',
   userId: 'userId',
   joinedAt: 'joinedAt',
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.ParticipantAnswerScalarFieldEnum = {
+exports.Prisma.GameSessionParticipantAnswerScalarFieldEnum = {
   id: 'id',
   isCorrect: 'isCorrect',
-  pointsEarned: 'pointsEarned',
-  timeToAnswer: 'timeToAnswer',
+  pointsAwarded: 'pointsAwarded',
   participantId: 'participantId',
+  sessionId: 'sessionId',
   questionId: 'questionId',
   selectedOptionId: 'selectedOptionId',
   selectedOptionIds: 'selectedOptionIds',
   textResponse: 'textResponse',
   responseJson: 'responseJson',
-  answeredAt: 'answeredAt'
+  submittedAt: 'submittedAt'
 };
 
 exports.Prisma.QuizAttemptScalarFieldEnum = {
@@ -340,6 +340,11 @@ exports.GameStatus = exports.$Enums.GameStatus = {
   Cancelled: 'Cancelled'
 };
 
+exports.GamePace = exports.$Enums.GamePace = {
+  Host: 'Host',
+  Automatic: 'Automatic'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Category: 'Category',
@@ -348,9 +353,8 @@ exports.Prisma.ModelName = {
   Question: 'Question',
   AnswerOption: 'AnswerOption',
   GameSession: 'GameSession',
-  GameSettings: 'GameSettings',
-  GameParticipant: 'GameParticipant',
-  ParticipantAnswer: 'ParticipantAnswer',
+  GameSessionParticipant: 'GameSessionParticipant',
+  GameSessionParticipantAnswer: 'GameSessionParticipantAnswer',
   QuizAttempt: 'QuizAttempt',
   AttemptAnswer: 'AttemptAnswer',
   NotificationPreference: 'NotificationPreference',

@@ -49,20 +49,15 @@ export type AnswerOption = $Result.DefaultSelection<Prisma.$AnswerOptionPayload>
  */
 export type GameSession = $Result.DefaultSelection<Prisma.$GameSessionPayload>
 /**
- * Model GameSettings
+ * Model GameSessionParticipant
  * 
  */
-export type GameSettings = $Result.DefaultSelection<Prisma.$GameSettingsPayload>
+export type GameSessionParticipant = $Result.DefaultSelection<Prisma.$GameSessionParticipantPayload>
 /**
- * Model GameParticipant
+ * Model GameSessionParticipantAnswer
  * 
  */
-export type GameParticipant = $Result.DefaultSelection<Prisma.$GameParticipantPayload>
-/**
- * Model ParticipantAnswer
- * 
- */
-export type ParticipantAnswer = $Result.DefaultSelection<Prisma.$ParticipantAnswerPayload>
+export type GameSessionParticipantAnswer = $Result.DefaultSelection<Prisma.$GameSessionParticipantAnswerPayload>
 /**
  * Model QuizAttempt
  * 
@@ -129,6 +124,14 @@ export const GameStatus: {
 
 export type GameStatus = (typeof GameStatus)[keyof typeof GameStatus]
 
+
+export const GamePace: {
+  Host: 'Host',
+  Automatic: 'Automatic'
+};
+
+export type GamePace = (typeof GamePace)[keyof typeof GamePace]
+
 }
 
 export type Difficulty = $Enums.Difficulty
@@ -146,6 +149,10 @@ export const QuestionType: typeof $Enums.QuestionType
 export type GameStatus = $Enums.GameStatus
 
 export const GameStatus: typeof $Enums.GameStatus
+
+export type GamePace = $Enums.GamePace
+
+export const GamePace: typeof $Enums.GamePace
 
 /**
  * ##  Prisma Client ʲˢ
@@ -335,34 +342,24 @@ export class PrismaClient<
   get gameSession(): Prisma.GameSessionDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.gameSettings`: Exposes CRUD operations for the **GameSettings** model.
+   * `prisma.gameSessionParticipant`: Exposes CRUD operations for the **GameSessionParticipant** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more GameSettings
-    * const gameSettings = await prisma.gameSettings.findMany()
+    * // Fetch zero or more GameSessionParticipants
+    * const gameSessionParticipants = await prisma.gameSessionParticipant.findMany()
     * ```
     */
-  get gameSettings(): Prisma.GameSettingsDelegate<ExtArgs, ClientOptions>;
+  get gameSessionParticipant(): Prisma.GameSessionParticipantDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.gameParticipant`: Exposes CRUD operations for the **GameParticipant** model.
+   * `prisma.gameSessionParticipantAnswer`: Exposes CRUD operations for the **GameSessionParticipantAnswer** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more GameParticipants
-    * const gameParticipants = await prisma.gameParticipant.findMany()
+    * // Fetch zero or more GameSessionParticipantAnswers
+    * const gameSessionParticipantAnswers = await prisma.gameSessionParticipantAnswer.findMany()
     * ```
     */
-  get gameParticipant(): Prisma.GameParticipantDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.participantAnswer`: Exposes CRUD operations for the **ParticipantAnswer** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more ParticipantAnswers
-    * const participantAnswers = await prisma.participantAnswer.findMany()
-    * ```
-    */
-  get participantAnswer(): Prisma.ParticipantAnswerDelegate<ExtArgs, ClientOptions>;
+  get gameSessionParticipantAnswer(): Prisma.GameSessionParticipantAnswerDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.quizAttempt`: Exposes CRUD operations for the **QuizAttempt** model.
@@ -844,9 +841,8 @@ export namespace Prisma {
     Question: 'Question',
     AnswerOption: 'AnswerOption',
     GameSession: 'GameSession',
-    GameSettings: 'GameSettings',
-    GameParticipant: 'GameParticipant',
-    ParticipantAnswer: 'ParticipantAnswer',
+    GameSessionParticipant: 'GameSessionParticipant',
+    GameSessionParticipantAnswer: 'GameSessionParticipantAnswer',
     QuizAttempt: 'QuizAttempt',
     AttemptAnswer: 'AttemptAnswer',
     NotificationPreference: 'NotificationPreference',
@@ -866,7 +862,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "category" | "quiz" | "quizRating" | "question" | "answerOption" | "gameSession" | "gameSettings" | "gameParticipant" | "participantAnswer" | "quizAttempt" | "attemptAnswer" | "notificationPreference" | "privacySettings"
+      modelProps: "user" | "category" | "quiz" | "quizRating" | "question" | "answerOption" | "gameSession" | "gameSessionParticipant" | "gameSessionParticipantAnswer" | "quizAttempt" | "attemptAnswer" | "notificationPreference" | "privacySettings"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1388,225 +1384,151 @@ export namespace Prisma {
           }
         }
       }
-      GameSettings: {
-        payload: Prisma.$GameSettingsPayload<ExtArgs>
-        fields: Prisma.GameSettingsFieldRefs
+      GameSessionParticipant: {
+        payload: Prisma.$GameSessionParticipantPayload<ExtArgs>
+        fields: Prisma.GameSessionParticipantFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.GameSettingsFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload> | null
+            args: Prisma.GameSessionParticipantFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.GameSettingsFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>
+            args: Prisma.GameSessionParticipantFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>
           }
           findFirst: {
-            args: Prisma.GameSettingsFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload> | null
+            args: Prisma.GameSessionParticipantFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.GameSettingsFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>
+            args: Prisma.GameSessionParticipantFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>
           }
           findMany: {
-            args: Prisma.GameSettingsFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>[]
+            args: Prisma.GameSessionParticipantFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>[]
           }
           create: {
-            args: Prisma.GameSettingsCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>
+            args: Prisma.GameSessionParticipantCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>
           }
           createMany: {
-            args: Prisma.GameSettingsCreateManyArgs<ExtArgs>
+            args: Prisma.GameSessionParticipantCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.GameSettingsCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>[]
+            args: Prisma.GameSessionParticipantCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>[]
           }
           delete: {
-            args: Prisma.GameSettingsDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>
+            args: Prisma.GameSessionParticipantDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>
           }
           update: {
-            args: Prisma.GameSettingsUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>
+            args: Prisma.GameSessionParticipantUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>
           }
           deleteMany: {
-            args: Prisma.GameSettingsDeleteManyArgs<ExtArgs>
+            args: Prisma.GameSessionParticipantDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.GameSettingsUpdateManyArgs<ExtArgs>
+            args: Prisma.GameSessionParticipantUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.GameSettingsUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>[]
+            args: Prisma.GameSessionParticipantUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>[]
           }
           upsert: {
-            args: Prisma.GameSettingsUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameSettingsPayload>
+            args: Prisma.GameSessionParticipantUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantPayload>
           }
           aggregate: {
-            args: Prisma.GameSettingsAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateGameSettings>
+            args: Prisma.GameSessionParticipantAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGameSessionParticipant>
           }
           groupBy: {
-            args: Prisma.GameSettingsGroupByArgs<ExtArgs>
-            result: $Utils.Optional<GameSettingsGroupByOutputType>[]
+            args: Prisma.GameSessionParticipantGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GameSessionParticipantGroupByOutputType>[]
           }
           count: {
-            args: Prisma.GameSettingsCountArgs<ExtArgs>
-            result: $Utils.Optional<GameSettingsCountAggregateOutputType> | number
+            args: Prisma.GameSessionParticipantCountArgs<ExtArgs>
+            result: $Utils.Optional<GameSessionParticipantCountAggregateOutputType> | number
           }
         }
       }
-      GameParticipant: {
-        payload: Prisma.$GameParticipantPayload<ExtArgs>
-        fields: Prisma.GameParticipantFieldRefs
+      GameSessionParticipantAnswer: {
+        payload: Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>
+        fields: Prisma.GameSessionParticipantAnswerFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.GameParticipantFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload> | null
+            args: Prisma.GameSessionParticipantAnswerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.GameParticipantFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>
+            args: Prisma.GameSessionParticipantAnswerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>
           }
           findFirst: {
-            args: Prisma.GameParticipantFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload> | null
+            args: Prisma.GameSessionParticipantAnswerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.GameParticipantFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>
+            args: Prisma.GameSessionParticipantAnswerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>
           }
           findMany: {
-            args: Prisma.GameParticipantFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>[]
+            args: Prisma.GameSessionParticipantAnswerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>[]
           }
           create: {
-            args: Prisma.GameParticipantCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>
+            args: Prisma.GameSessionParticipantAnswerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>
           }
           createMany: {
-            args: Prisma.GameParticipantCreateManyArgs<ExtArgs>
+            args: Prisma.GameSessionParticipantAnswerCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.GameParticipantCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>[]
+            args: Prisma.GameSessionParticipantAnswerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>[]
           }
           delete: {
-            args: Prisma.GameParticipantDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>
+            args: Prisma.GameSessionParticipantAnswerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>
           }
           update: {
-            args: Prisma.GameParticipantUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>
+            args: Prisma.GameSessionParticipantAnswerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>
           }
           deleteMany: {
-            args: Prisma.GameParticipantDeleteManyArgs<ExtArgs>
+            args: Prisma.GameSessionParticipantAnswerDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.GameParticipantUpdateManyArgs<ExtArgs>
+            args: Prisma.GameSessionParticipantAnswerUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.GameParticipantUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>[]
+            args: Prisma.GameSessionParticipantAnswerUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>[]
           }
           upsert: {
-            args: Prisma.GameParticipantUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GameParticipantPayload>
+            args: Prisma.GameSessionParticipantAnswerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GameSessionParticipantAnswerPayload>
           }
           aggregate: {
-            args: Prisma.GameParticipantAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateGameParticipant>
+            args: Prisma.GameSessionParticipantAnswerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGameSessionParticipantAnswer>
           }
           groupBy: {
-            args: Prisma.GameParticipantGroupByArgs<ExtArgs>
-            result: $Utils.Optional<GameParticipantGroupByOutputType>[]
+            args: Prisma.GameSessionParticipantAnswerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GameSessionParticipantAnswerGroupByOutputType>[]
           }
           count: {
-            args: Prisma.GameParticipantCountArgs<ExtArgs>
-            result: $Utils.Optional<GameParticipantCountAggregateOutputType> | number
-          }
-        }
-      }
-      ParticipantAnswer: {
-        payload: Prisma.$ParticipantAnswerPayload<ExtArgs>
-        fields: Prisma.ParticipantAnswerFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.ParticipantAnswerFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.ParticipantAnswerFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>
-          }
-          findFirst: {
-            args: Prisma.ParticipantAnswerFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.ParticipantAnswerFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>
-          }
-          findMany: {
-            args: Prisma.ParticipantAnswerFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>[]
-          }
-          create: {
-            args: Prisma.ParticipantAnswerCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>
-          }
-          createMany: {
-            args: Prisma.ParticipantAnswerCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.ParticipantAnswerCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>[]
-          }
-          delete: {
-            args: Prisma.ParticipantAnswerDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>
-          }
-          update: {
-            args: Prisma.ParticipantAnswerUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>
-          }
-          deleteMany: {
-            args: Prisma.ParticipantAnswerDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.ParticipantAnswerUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.ParticipantAnswerUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>[]
-          }
-          upsert: {
-            args: Prisma.ParticipantAnswerUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ParticipantAnswerPayload>
-          }
-          aggregate: {
-            args: Prisma.ParticipantAnswerAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateParticipantAnswer>
-          }
-          groupBy: {
-            args: Prisma.ParticipantAnswerGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ParticipantAnswerGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.ParticipantAnswerCountArgs<ExtArgs>
-            result: $Utils.Optional<ParticipantAnswerCountAggregateOutputType> | number
+            args: Prisma.GameSessionParticipantAnswerCountArgs<ExtArgs>
+            result: $Utils.Optional<GameSessionParticipantAnswerCountAggregateOutputType> | number
           }
         }
       }
@@ -2021,9 +1943,8 @@ export namespace Prisma {
     question?: QuestionOmit
     answerOption?: AnswerOptionOmit
     gameSession?: GameSessionOmit
-    gameSettings?: GameSettingsOmit
-    gameParticipant?: GameParticipantOmit
-    participantAnswer?: ParticipantAnswerOmit
+    gameSessionParticipant?: GameSessionParticipantOmit
+    gameSessionParticipantAnswer?: GameSessionParticipantAnswerOmit
     quizAttempt?: QuizAttemptOmit
     attemptAnswer?: AttemptAnswerOmit
     notificationPreference?: NotificationPreferenceOmit
@@ -2152,7 +2073,7 @@ export namespace Prisma {
    * UserCountOutputType without action
    */
   export type UserCountOutputTypeCountGameParticipationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
   }
 
   /**
@@ -2297,7 +2218,7 @@ export namespace Prisma {
    * QuestionCountOutputType without action
    */
   export type QuestionCountOutputTypeCountParticipantAnswersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
   }
 
   /**
@@ -2337,7 +2258,7 @@ export namespace Prisma {
    * AnswerOptionCountOutputType without action
    */
   export type AnswerOptionCountOutputTypeCountParticipantAnswersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
   }
 
   /**
@@ -2375,38 +2296,38 @@ export namespace Prisma {
    * GameSessionCountOutputType without action
    */
   export type GameSessionCountOutputTypeCountParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
   }
 
 
   /**
-   * Count Type GameParticipantCountOutputType
+   * Count Type GameSessionParticipantCountOutputType
    */
 
-  export type GameParticipantCountOutputType = {
+  export type GameSessionParticipantCountOutputType = {
     answers: number
   }
 
-  export type GameParticipantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    answers?: boolean | GameParticipantCountOutputTypeCountAnswersArgs
+  export type GameSessionParticipantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    answers?: boolean | GameSessionParticipantCountOutputTypeCountAnswersArgs
   }
 
   // Custom InputTypes
   /**
-   * GameParticipantCountOutputType without action
+   * GameSessionParticipantCountOutputType without action
    */
-  export type GameParticipantCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipantCountOutputType
+     * Select specific fields to fetch from the GameSessionParticipantCountOutputType
      */
-    select?: GameParticipantCountOutputTypeSelect<ExtArgs> | null
+    select?: GameSessionParticipantCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * GameParticipantCountOutputType without action
+   * GameSessionParticipantCountOutputType without action
    */
-  export type GameParticipantCountOutputTypeCountAnswersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ParticipantAnswerWhereInput
+  export type GameSessionParticipantCountOutputTypeCountAnswersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GameSessionParticipantAnswerWhereInput
   }
 
 
@@ -2858,7 +2779,7 @@ export namespace Prisma {
     objects: {
       quizzes: Prisma.$QuizPayload<ExtArgs>[]
       hostedGameSessions: Prisma.$GameSessionPayload<ExtArgs>[]
-      gameParticipations: Prisma.$GameParticipantPayload<ExtArgs>[]
+      gameParticipations: Prisma.$GameSessionParticipantPayload<ExtArgs>[]
       quizAttempts: Prisma.$QuizAttemptPayload<ExtArgs>[]
       notificationPreference: Prisma.$NotificationPreferencePayload<ExtArgs> | null
       privacySettings: Prisma.$PrivacySettingsPayload<ExtArgs> | null
@@ -3280,7 +3201,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     quizzes<T extends User$quizzesArgs<ExtArgs> = {}>(args?: Subset<T, User$quizzesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hostedGameSessions<T extends User$hostedGameSessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$hostedGameSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    gameParticipations<T extends User$gameParticipationsArgs<ExtArgs> = {}>(args?: Subset<T, User$gameParticipationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    gameParticipations<T extends User$gameParticipationsArgs<ExtArgs> = {}>(args?: Subset<T, User$gameParticipationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quizAttempts<T extends User$quizAttemptsArgs<ExtArgs> = {}>(args?: Subset<T, User$quizAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuizAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notificationPreference<T extends User$notificationPreferenceArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationPreferenceArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     privacySettings<T extends User$privacySettingsArgs<ExtArgs> = {}>(args?: Subset<T, User$privacySettingsArgs<ExtArgs>>): Prisma__PrivacySettingsClient<$Result.GetResult<Prisma.$PrivacySettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3773,23 +3694,23 @@ export namespace Prisma {
    */
   export type User$gameParticipationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
-    where?: GameParticipantWhereInput
-    orderBy?: GameParticipantOrderByWithRelationInput | GameParticipantOrderByWithRelationInput[]
-    cursor?: GameParticipantWhereUniqueInput
+    include?: GameSessionParticipantInclude<ExtArgs> | null
+    where?: GameSessionParticipantWhereInput
+    orderBy?: GameSessionParticipantOrderByWithRelationInput | GameSessionParticipantOrderByWithRelationInput[]
+    cursor?: GameSessionParticipantWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: GameParticipantScalarFieldEnum | GameParticipantScalarFieldEnum[]
+    distinct?: GameSessionParticipantScalarFieldEnum | GameSessionParticipantScalarFieldEnum[]
   }
 
   /**
@@ -7712,7 +7633,7 @@ export namespace Prisma {
     objects: {
       quiz: Prisma.$QuizPayload<ExtArgs>
       answerOptions: Prisma.$AnswerOptionPayload<ExtArgs>[]
-      participantAnswers: Prisma.$ParticipantAnswerPayload<ExtArgs>[]
+      participantAnswers: Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>[]
       attemptAnswers: Prisma.$AttemptAnswerPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -8120,7 +8041,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     quiz<T extends QuizDefaultArgs<ExtArgs> = {}>(args?: Subset<T, QuizDefaultArgs<ExtArgs>>): Prisma__QuizClient<$Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     answerOptions<T extends Question$answerOptionsArgs<ExtArgs> = {}>(args?: Subset<T, Question$answerOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnswerOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    participantAnswers<T extends Question$participantAnswersArgs<ExtArgs> = {}>(args?: Subset<T, Question$participantAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    participantAnswers<T extends Question$participantAnswersArgs<ExtArgs> = {}>(args?: Subset<T, Question$participantAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     attemptAnswers<T extends Question$attemptAnswersArgs<ExtArgs> = {}>(args?: Subset<T, Question$attemptAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttemptAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8583,23 +8504,23 @@ export namespace Prisma {
    */
   export type Question$participantAnswersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
-    where?: ParticipantAnswerWhereInput
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
-    cursor?: ParticipantAnswerWhereUniqueInput
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
+    where?: GameSessionParticipantAnswerWhereInput
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ParticipantAnswerScalarFieldEnum | ParticipantAnswerScalarFieldEnum[]
+    distinct?: GameSessionParticipantAnswerScalarFieldEnum | GameSessionParticipantAnswerScalarFieldEnum[]
   }
 
   /**
@@ -8904,7 +8825,7 @@ export namespace Prisma {
     name: "AnswerOption"
     objects: {
       question: Prisma.$QuestionPayload<ExtArgs>
-      participantAnswers: Prisma.$ParticipantAnswerPayload<ExtArgs>[]
+      participantAnswers: Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>[]
       attemptAnswers: Prisma.$AttemptAnswerPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -9309,7 +9230,7 @@ export namespace Prisma {
   export interface Prisma__AnswerOptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     question<T extends QuestionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, QuestionDefaultArgs<ExtArgs>>): Prisma__QuestionClient<$Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    participantAnswers<T extends AnswerOption$participantAnswersArgs<ExtArgs> = {}>(args?: Subset<T, AnswerOption$participantAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    participantAnswers<T extends AnswerOption$participantAnswersArgs<ExtArgs> = {}>(args?: Subset<T, AnswerOption$participantAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     attemptAnswers<T extends AnswerOption$attemptAnswersArgs<ExtArgs> = {}>(args?: Subset<T, AnswerOption$attemptAnswersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttemptAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9746,23 +9667,23 @@ export namespace Prisma {
    */
   export type AnswerOption$participantAnswersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
-    where?: ParticipantAnswerWhereInput
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
-    cursor?: ParticipantAnswerWhereUniqueInput
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
+    where?: GameSessionParticipantAnswerWhereInput
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ParticipantAnswerScalarFieldEnum | ParticipantAnswerScalarFieldEnum[]
+    distinct?: GameSessionParticipantAnswerScalarFieldEnum | GameSessionParticipantAnswerScalarFieldEnum[]
   }
 
   /**
@@ -9821,105 +9742,147 @@ export namespace Prisma {
   }
 
   export type GameSessionAvgAggregateOutputType = {
+    timePerQuestion: number | null
     currentQuestionIndex: number | null
+    maxPlayers: number | null
+    playersJoined: number | null
   }
 
   export type GameSessionSumAggregateOutputType = {
+    timePerQuestion: number | null
     currentQuestionIndex: number | null
+    maxPlayers: number | null
+    playersJoined: number | null
   }
 
   export type GameSessionMinAggregateOutputType = {
     id: string | null
     roomCode: string | null
+    roomName: string | null
     status: $Enums.GameStatus | null
+    pace: $Enums.GamePace | null
+    timePerQuestion: number | null
     currentQuestionIndex: number | null
-    isPublic: boolean | null
+    maxPlayers: number | null
+    playersJoined: number | null
+    quizName: string | null
+    hostName: string | null
     quizId: string | null
     hostId: string | null
+    createdAt: Date | null
     startedAt: Date | null
     endedAt: Date | null
-    createdAt: Date | null
-    updatedAt: Date | null
   }
 
   export type GameSessionMaxAggregateOutputType = {
     id: string | null
     roomCode: string | null
+    roomName: string | null
     status: $Enums.GameStatus | null
+    pace: $Enums.GamePace | null
+    timePerQuestion: number | null
     currentQuestionIndex: number | null
-    isPublic: boolean | null
+    maxPlayers: number | null
+    playersJoined: number | null
+    quizName: string | null
+    hostName: string | null
     quizId: string | null
     hostId: string | null
+    createdAt: Date | null
     startedAt: Date | null
     endedAt: Date | null
-    createdAt: Date | null
-    updatedAt: Date | null
   }
 
   export type GameSessionCountAggregateOutputType = {
     id: number
     roomCode: number
+    roomName: number
     status: number
+    pace: number
+    timePerQuestion: number
     currentQuestionIndex: number
-    isPublic: number
+    maxPlayers: number
+    playersJoined: number
+    quizName: number
+    hostName: number
     quizId: number
     hostId: number
+    createdAt: number
     startedAt: number
     endedAt: number
-    createdAt: number
-    updatedAt: number
     _all: number
   }
 
 
   export type GameSessionAvgAggregateInputType = {
+    timePerQuestion?: true
     currentQuestionIndex?: true
+    maxPlayers?: true
+    playersJoined?: true
   }
 
   export type GameSessionSumAggregateInputType = {
+    timePerQuestion?: true
     currentQuestionIndex?: true
+    maxPlayers?: true
+    playersJoined?: true
   }
 
   export type GameSessionMinAggregateInputType = {
     id?: true
     roomCode?: true
+    roomName?: true
     status?: true
+    pace?: true
+    timePerQuestion?: true
     currentQuestionIndex?: true
-    isPublic?: true
+    maxPlayers?: true
+    playersJoined?: true
+    quizName?: true
+    hostName?: true
     quizId?: true
     hostId?: true
+    createdAt?: true
     startedAt?: true
     endedAt?: true
-    createdAt?: true
-    updatedAt?: true
   }
 
   export type GameSessionMaxAggregateInputType = {
     id?: true
     roomCode?: true
+    roomName?: true
     status?: true
+    pace?: true
+    timePerQuestion?: true
     currentQuestionIndex?: true
-    isPublic?: true
+    maxPlayers?: true
+    playersJoined?: true
+    quizName?: true
+    hostName?: true
     quizId?: true
     hostId?: true
+    createdAt?: true
     startedAt?: true
     endedAt?: true
-    createdAt?: true
-    updatedAt?: true
   }
 
   export type GameSessionCountAggregateInputType = {
     id?: true
     roomCode?: true
+    roomName?: true
     status?: true
+    pace?: true
+    timePerQuestion?: true
     currentQuestionIndex?: true
-    isPublic?: true
+    maxPlayers?: true
+    playersJoined?: true
+    quizName?: true
+    hostName?: true
     quizId?: true
     hostId?: true
+    createdAt?: true
     startedAt?: true
     endedAt?: true
-    createdAt?: true
-    updatedAt?: true
     _all?: true
   }
 
@@ -10012,15 +9975,20 @@ export namespace Prisma {
   export type GameSessionGroupByOutputType = {
     id: string
     roomCode: string
+    roomName: string
     status: $Enums.GameStatus
+    pace: $Enums.GamePace
+    timePerQuestion: number | null
     currentQuestionIndex: number
-    isPublic: boolean
+    maxPlayers: number
+    playersJoined: number
+    quizName: string
+    hostName: string
     quizId: string
     hostId: string
+    createdAt: Date
     startedAt: Date | null
     endedAt: Date | null
-    createdAt: Date
-    updatedAt: Date
     _count: GameSessionCountAggregateOutputType | null
     _avg: GameSessionAvgAggregateOutputType | null
     _sum: GameSessionSumAggregateOutputType | null
@@ -10045,18 +10013,22 @@ export namespace Prisma {
   export type GameSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     roomCode?: boolean
+    roomName?: boolean
     status?: boolean
+    pace?: boolean
+    timePerQuestion?: boolean
     currentQuestionIndex?: boolean
-    isPublic?: boolean
+    maxPlayers?: boolean
+    playersJoined?: boolean
+    quizName?: boolean
+    hostName?: boolean
     quizId?: boolean
     hostId?: boolean
+    createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
-    settings?: boolean | GameSession$settingsArgs<ExtArgs>
     participants?: boolean | GameSession$participantsArgs<ExtArgs>
     _count?: boolean | GameSessionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["gameSession"]>
@@ -10064,15 +10036,20 @@ export namespace Prisma {
   export type GameSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     roomCode?: boolean
+    roomName?: boolean
     status?: boolean
+    pace?: boolean
+    timePerQuestion?: boolean
     currentQuestionIndex?: boolean
-    isPublic?: boolean
+    maxPlayers?: boolean
+    playersJoined?: boolean
+    quizName?: boolean
+    hostName?: boolean
     quizId?: boolean
     hostId?: boolean
+    createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["gameSession"]>
@@ -10080,15 +10057,20 @@ export namespace Prisma {
   export type GameSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     roomCode?: boolean
+    roomName?: boolean
     status?: boolean
+    pace?: boolean
+    timePerQuestion?: boolean
     currentQuestionIndex?: boolean
-    isPublic?: boolean
+    maxPlayers?: boolean
+    playersJoined?: boolean
+    quizName?: boolean
+    hostName?: boolean
     quizId?: boolean
     hostId?: boolean
+    createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["gameSession"]>
@@ -10096,22 +10078,26 @@ export namespace Prisma {
   export type GameSessionSelectScalar = {
     id?: boolean
     roomCode?: boolean
+    roomName?: boolean
     status?: boolean
+    pace?: boolean
+    timePerQuestion?: boolean
     currentQuestionIndex?: boolean
-    isPublic?: boolean
+    maxPlayers?: boolean
+    playersJoined?: boolean
+    quizName?: boolean
+    hostName?: boolean
     quizId?: boolean
     hostId?: boolean
+    createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
   }
 
-  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "status" | "currentQuestionIndex" | "isPublic" | "quizId" | "hostId" | "startedAt" | "endedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["gameSession"]>
+  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt", ExtArgs["result"]["gameSession"]>
   export type GameSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
-    settings?: boolean | GameSession$settingsArgs<ExtArgs>
     participants?: boolean | GameSession$participantsArgs<ExtArgs>
     _count?: boolean | GameSessionCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -10129,21 +10115,25 @@ export namespace Prisma {
     objects: {
       quiz: Prisma.$QuizPayload<ExtArgs>
       host: Prisma.$UserPayload<ExtArgs>
-      settings: Prisma.$GameSettingsPayload<ExtArgs> | null
-      participants: Prisma.$GameParticipantPayload<ExtArgs>[]
+      participants: Prisma.$GameSessionParticipantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       roomCode: string
+      roomName: string
       status: $Enums.GameStatus
+      pace: $Enums.GamePace
+      timePerQuestion: number | null
       currentQuestionIndex: number
-      isPublic: boolean
+      maxPlayers: number
+      playersJoined: number
+      quizName: string
+      hostName: string
       quizId: string
       hostId: string
+      createdAt: Date
       startedAt: Date | null
       endedAt: Date | null
-      createdAt: Date
-      updatedAt: Date
     }, ExtArgs["result"]["gameSession"]>
     composites: {}
   }
@@ -10540,8 +10530,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     quiz<T extends QuizDefaultArgs<ExtArgs> = {}>(args?: Subset<T, QuizDefaultArgs<ExtArgs>>): Prisma__QuizClient<$Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     host<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    settings<T extends GameSession$settingsArgs<ExtArgs> = {}>(args?: Subset<T, GameSession$settingsArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    participants<T extends GameSession$participantsArgs<ExtArgs> = {}>(args?: Subset<T, GameSession$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    participants<T extends GameSession$participantsArgs<ExtArgs> = {}>(args?: Subset<T, GameSession$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10573,15 +10562,20 @@ export namespace Prisma {
   interface GameSessionFieldRefs {
     readonly id: FieldRef<"GameSession", 'String'>
     readonly roomCode: FieldRef<"GameSession", 'String'>
+    readonly roomName: FieldRef<"GameSession", 'String'>
     readonly status: FieldRef<"GameSession", 'GameStatus'>
+    readonly pace: FieldRef<"GameSession", 'GamePace'>
+    readonly timePerQuestion: FieldRef<"GameSession", 'Int'>
     readonly currentQuestionIndex: FieldRef<"GameSession", 'Int'>
-    readonly isPublic: FieldRef<"GameSession", 'Boolean'>
+    readonly maxPlayers: FieldRef<"GameSession", 'Int'>
+    readonly playersJoined: FieldRef<"GameSession", 'Int'>
+    readonly quizName: FieldRef<"GameSession", 'String'>
+    readonly hostName: FieldRef<"GameSession", 'String'>
     readonly quizId: FieldRef<"GameSession", 'String'>
     readonly hostId: FieldRef<"GameSession", 'String'>
+    readonly createdAt: FieldRef<"GameSession", 'DateTime'>
     readonly startedAt: FieldRef<"GameSession", 'DateTime'>
     readonly endedAt: FieldRef<"GameSession", 'DateTime'>
-    readonly createdAt: FieldRef<"GameSession", 'DateTime'>
-    readonly updatedAt: FieldRef<"GameSession", 'DateTime'>
   }
     
 
@@ -10978,46 +10972,27 @@ export namespace Prisma {
   }
 
   /**
-   * GameSession.settings
-   */
-  export type GameSession$settingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    where?: GameSettingsWhereInput
-  }
-
-  /**
    * GameSession.participants
    */
   export type GameSession$participantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
-    where?: GameParticipantWhereInput
-    orderBy?: GameParticipantOrderByWithRelationInput | GameParticipantOrderByWithRelationInput[]
-    cursor?: GameParticipantWhereUniqueInput
+    include?: GameSessionParticipantInclude<ExtArgs> | null
+    where?: GameSessionParticipantWhereInput
+    orderBy?: GameSessionParticipantOrderByWithRelationInput | GameSessionParticipantOrderByWithRelationInput[]
+    cursor?: GameSessionParticipantWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: GameParticipantScalarFieldEnum | GameParticipantScalarFieldEnum[]
+    distinct?: GameSessionParticipantScalarFieldEnum | GameSessionParticipantScalarFieldEnum[]
   }
 
   /**
@@ -11040,1157 +11015,66 @@ export namespace Prisma {
 
 
   /**
-   * Model GameSettings
+   * Model GameSessionParticipant
    */
 
-  export type AggregateGameSettings = {
-    _count: GameSettingsCountAggregateOutputType | null
-    _avg: GameSettingsAvgAggregateOutputType | null
-    _sum: GameSettingsSumAggregateOutputType | null
-    _min: GameSettingsMinAggregateOutputType | null
-    _max: GameSettingsMaxAggregateOutputType | null
+  export type AggregateGameSessionParticipant = {
+    _count: GameSessionParticipantCountAggregateOutputType | null
+    _avg: GameSessionParticipantAvgAggregateOutputType | null
+    _sum: GameSessionParticipantSumAggregateOutputType | null
+    _min: GameSessionParticipantMinAggregateOutputType | null
+    _max: GameSessionParticipantMaxAggregateOutputType | null
   }
 
-  export type GameSettingsAvgAggregateOutputType = {
-    numQuestions: number | null
-    timerPerQuestion: number | null
-    maxPlayers: number | null
-  }
-
-  export type GameSettingsSumAggregateOutputType = {
-    numQuestions: number | null
-    timerPerQuestion: number | null
-    maxPlayers: number | null
-  }
-
-  export type GameSettingsMinAggregateOutputType = {
-    id: string | null
-    numQuestions: number | null
-    timerPerQuestion: number | null
-    maxPlayers: number | null
-    gameSessionId: string | null
-  }
-
-  export type GameSettingsMaxAggregateOutputType = {
-    id: string | null
-    numQuestions: number | null
-    timerPerQuestion: number | null
-    maxPlayers: number | null
-    gameSessionId: string | null
-  }
-
-  export type GameSettingsCountAggregateOutputType = {
-    id: number
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers: number
-    gameSessionId: number
-    _all: number
-  }
-
-
-  export type GameSettingsAvgAggregateInputType = {
-    numQuestions?: true
-    timerPerQuestion?: true
-    maxPlayers?: true
-  }
-
-  export type GameSettingsSumAggregateInputType = {
-    numQuestions?: true
-    timerPerQuestion?: true
-    maxPlayers?: true
-  }
-
-  export type GameSettingsMinAggregateInputType = {
-    id?: true
-    numQuestions?: true
-    timerPerQuestion?: true
-    maxPlayers?: true
-    gameSessionId?: true
-  }
-
-  export type GameSettingsMaxAggregateInputType = {
-    id?: true
-    numQuestions?: true
-    timerPerQuestion?: true
-    maxPlayers?: true
-    gameSessionId?: true
-  }
-
-  export type GameSettingsCountAggregateInputType = {
-    id?: true
-    numQuestions?: true
-    timerPerQuestion?: true
-    maxPlayers?: true
-    gameSessionId?: true
-    _all?: true
-  }
-
-  export type GameSettingsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which GameSettings to aggregate.
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GameSettings to fetch.
-     */
-    orderBy?: GameSettingsOrderByWithRelationInput | GameSettingsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: GameSettingsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GameSettings from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GameSettings.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned GameSettings
-    **/
-    _count?: true | GameSettingsCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: GameSettingsAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: GameSettingsSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: GameSettingsMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: GameSettingsMaxAggregateInputType
-  }
-
-  export type GetGameSettingsAggregateType<T extends GameSettingsAggregateArgs> = {
-        [P in keyof T & keyof AggregateGameSettings]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateGameSettings[P]>
-      : GetScalarType<T[P], AggregateGameSettings[P]>
-  }
-
-
-
-
-  export type GameSettingsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GameSettingsWhereInput
-    orderBy?: GameSettingsOrderByWithAggregationInput | GameSettingsOrderByWithAggregationInput[]
-    by: GameSettingsScalarFieldEnum[] | GameSettingsScalarFieldEnum
-    having?: GameSettingsScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: GameSettingsCountAggregateInputType | true
-    _avg?: GameSettingsAvgAggregateInputType
-    _sum?: GameSettingsSumAggregateInputType
-    _min?: GameSettingsMinAggregateInputType
-    _max?: GameSettingsMaxAggregateInputType
-  }
-
-  export type GameSettingsGroupByOutputType = {
-    id: string
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers: number
-    gameSessionId: string
-    _count: GameSettingsCountAggregateOutputType | null
-    _avg: GameSettingsAvgAggregateOutputType | null
-    _sum: GameSettingsSumAggregateOutputType | null
-    _min: GameSettingsMinAggregateOutputType | null
-    _max: GameSettingsMaxAggregateOutputType | null
-  }
-
-  type GetGameSettingsGroupByPayload<T extends GameSettingsGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<GameSettingsGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof GameSettingsGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], GameSettingsGroupByOutputType[P]>
-            : GetScalarType<T[P], GameSettingsGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type GameSettingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    numQuestions?: boolean
-    timerPerQuestion?: boolean
-    maxPlayers?: boolean
-    gameSessionId?: boolean
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["gameSettings"]>
-
-  export type GameSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    numQuestions?: boolean
-    timerPerQuestion?: boolean
-    maxPlayers?: boolean
-    gameSessionId?: boolean
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["gameSettings"]>
-
-  export type GameSettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    numQuestions?: boolean
-    timerPerQuestion?: boolean
-    maxPlayers?: boolean
-    gameSessionId?: boolean
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["gameSettings"]>
-
-  export type GameSettingsSelectScalar = {
-    id?: boolean
-    numQuestions?: boolean
-    timerPerQuestion?: boolean
-    maxPlayers?: boolean
-    gameSessionId?: boolean
-  }
-
-  export type GameSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "numQuestions" | "timerPerQuestion" | "maxPlayers" | "gameSessionId", ExtArgs["result"]["gameSettings"]>
-  export type GameSettingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
-  }
-  export type GameSettingsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
-  }
-  export type GameSettingsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
-  }
-
-  export type $GameSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "GameSettings"
-    objects: {
-      gameSession: Prisma.$GameSessionPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      numQuestions: number
-      timerPerQuestion: number
-      maxPlayers: number
-      gameSessionId: string
-    }, ExtArgs["result"]["gameSettings"]>
-    composites: {}
-  }
-
-  type GameSettingsGetPayload<S extends boolean | null | undefined | GameSettingsDefaultArgs> = $Result.GetResult<Prisma.$GameSettingsPayload, S>
-
-  type GameSettingsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<GameSettingsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: GameSettingsCountAggregateInputType | true
-    }
-
-  export interface GameSettingsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GameSettings'], meta: { name: 'GameSettings' } }
-    /**
-     * Find zero or one GameSettings that matches the filter.
-     * @param {GameSettingsFindUniqueArgs} args - Arguments to find a GameSettings
-     * @example
-     * // Get one GameSettings
-     * const gameSettings = await prisma.gameSettings.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends GameSettingsFindUniqueArgs>(args: SelectSubset<T, GameSettingsFindUniqueArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one GameSettings that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {GameSettingsFindUniqueOrThrowArgs} args - Arguments to find a GameSettings
-     * @example
-     * // Get one GameSettings
-     * const gameSettings = await prisma.gameSettings.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends GameSettingsFindUniqueOrThrowArgs>(args: SelectSubset<T, GameSettingsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first GameSettings that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsFindFirstArgs} args - Arguments to find a GameSettings
-     * @example
-     * // Get one GameSettings
-     * const gameSettings = await prisma.gameSettings.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends GameSettingsFindFirstArgs>(args?: SelectSubset<T, GameSettingsFindFirstArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first GameSettings that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsFindFirstOrThrowArgs} args - Arguments to find a GameSettings
-     * @example
-     * // Get one GameSettings
-     * const gameSettings = await prisma.gameSettings.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends GameSettingsFindFirstOrThrowArgs>(args?: SelectSubset<T, GameSettingsFindFirstOrThrowArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more GameSettings that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all GameSettings
-     * const gameSettings = await prisma.gameSettings.findMany()
-     * 
-     * // Get first 10 GameSettings
-     * const gameSettings = await prisma.gameSettings.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const gameSettingsWithIdOnly = await prisma.gameSettings.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends GameSettingsFindManyArgs>(args?: SelectSubset<T, GameSettingsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a GameSettings.
-     * @param {GameSettingsCreateArgs} args - Arguments to create a GameSettings.
-     * @example
-     * // Create one GameSettings
-     * const GameSettings = await prisma.gameSettings.create({
-     *   data: {
-     *     // ... data to create a GameSettings
-     *   }
-     * })
-     * 
-     */
-    create<T extends GameSettingsCreateArgs>(args: SelectSubset<T, GameSettingsCreateArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many GameSettings.
-     * @param {GameSettingsCreateManyArgs} args - Arguments to create many GameSettings.
-     * @example
-     * // Create many GameSettings
-     * const gameSettings = await prisma.gameSettings.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends GameSettingsCreateManyArgs>(args?: SelectSubset<T, GameSettingsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many GameSettings and returns the data saved in the database.
-     * @param {GameSettingsCreateManyAndReturnArgs} args - Arguments to create many GameSettings.
-     * @example
-     * // Create many GameSettings
-     * const gameSettings = await prisma.gameSettings.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many GameSettings and only return the `id`
-     * const gameSettingsWithIdOnly = await prisma.gameSettings.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends GameSettingsCreateManyAndReturnArgs>(args?: SelectSubset<T, GameSettingsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a GameSettings.
-     * @param {GameSettingsDeleteArgs} args - Arguments to delete one GameSettings.
-     * @example
-     * // Delete one GameSettings
-     * const GameSettings = await prisma.gameSettings.delete({
-     *   where: {
-     *     // ... filter to delete one GameSettings
-     *   }
-     * })
-     * 
-     */
-    delete<T extends GameSettingsDeleteArgs>(args: SelectSubset<T, GameSettingsDeleteArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one GameSettings.
-     * @param {GameSettingsUpdateArgs} args - Arguments to update one GameSettings.
-     * @example
-     * // Update one GameSettings
-     * const gameSettings = await prisma.gameSettings.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends GameSettingsUpdateArgs>(args: SelectSubset<T, GameSettingsUpdateArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more GameSettings.
-     * @param {GameSettingsDeleteManyArgs} args - Arguments to filter GameSettings to delete.
-     * @example
-     * // Delete a few GameSettings
-     * const { count } = await prisma.gameSettings.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends GameSettingsDeleteManyArgs>(args?: SelectSubset<T, GameSettingsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more GameSettings.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many GameSettings
-     * const gameSettings = await prisma.gameSettings.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends GameSettingsUpdateManyArgs>(args: SelectSubset<T, GameSettingsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more GameSettings and returns the data updated in the database.
-     * @param {GameSettingsUpdateManyAndReturnArgs} args - Arguments to update many GameSettings.
-     * @example
-     * // Update many GameSettings
-     * const gameSettings = await prisma.gameSettings.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more GameSettings and only return the `id`
-     * const gameSettingsWithIdOnly = await prisma.gameSettings.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends GameSettingsUpdateManyAndReturnArgs>(args: SelectSubset<T, GameSettingsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one GameSettings.
-     * @param {GameSettingsUpsertArgs} args - Arguments to update or create a GameSettings.
-     * @example
-     * // Update or create a GameSettings
-     * const gameSettings = await prisma.gameSettings.upsert({
-     *   create: {
-     *     // ... data to create a GameSettings
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the GameSettings we want to update
-     *   }
-     * })
-     */
-    upsert<T extends GameSettingsUpsertArgs>(args: SelectSubset<T, GameSettingsUpsertArgs<ExtArgs>>): Prisma__GameSettingsClient<$Result.GetResult<Prisma.$GameSettingsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of GameSettings.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsCountArgs} args - Arguments to filter GameSettings to count.
-     * @example
-     * // Count the number of GameSettings
-     * const count = await prisma.gameSettings.count({
-     *   where: {
-     *     // ... the filter for the GameSettings we want to count
-     *   }
-     * })
-    **/
-    count<T extends GameSettingsCountArgs>(
-      args?: Subset<T, GameSettingsCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], GameSettingsCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a GameSettings.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends GameSettingsAggregateArgs>(args: Subset<T, GameSettingsAggregateArgs>): Prisma.PrismaPromise<GetGameSettingsAggregateType<T>>
-
-    /**
-     * Group by GameSettings.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameSettingsGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends GameSettingsGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: GameSettingsGroupByArgs['orderBy'] }
-        : { orderBy?: GameSettingsGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, GameSettingsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGameSettingsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the GameSettings model
-   */
-  readonly fields: GameSettingsFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for GameSettings.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__GameSettingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    gameSession<T extends GameSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GameSessionDefaultArgs<ExtArgs>>): Prisma__GameSessionClient<$Result.GetResult<Prisma.$GameSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the GameSettings model
-   */
-  interface GameSettingsFieldRefs {
-    readonly id: FieldRef<"GameSettings", 'String'>
-    readonly numQuestions: FieldRef<"GameSettings", 'Int'>
-    readonly timerPerQuestion: FieldRef<"GameSettings", 'Int'>
-    readonly maxPlayers: FieldRef<"GameSettings", 'Int'>
-    readonly gameSessionId: FieldRef<"GameSettings", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * GameSettings findUnique
-   */
-  export type GameSettingsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * Filter, which GameSettings to fetch.
-     */
-    where: GameSettingsWhereUniqueInput
-  }
-
-  /**
-   * GameSettings findUniqueOrThrow
-   */
-  export type GameSettingsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * Filter, which GameSettings to fetch.
-     */
-    where: GameSettingsWhereUniqueInput
-  }
-
-  /**
-   * GameSettings findFirst
-   */
-  export type GameSettingsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * Filter, which GameSettings to fetch.
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GameSettings to fetch.
-     */
-    orderBy?: GameSettingsOrderByWithRelationInput | GameSettingsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for GameSettings.
-     */
-    cursor?: GameSettingsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GameSettings from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GameSettings.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GameSettings.
-     */
-    distinct?: GameSettingsScalarFieldEnum | GameSettingsScalarFieldEnum[]
-  }
-
-  /**
-   * GameSettings findFirstOrThrow
-   */
-  export type GameSettingsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * Filter, which GameSettings to fetch.
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GameSettings to fetch.
-     */
-    orderBy?: GameSettingsOrderByWithRelationInput | GameSettingsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for GameSettings.
-     */
-    cursor?: GameSettingsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GameSettings from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GameSettings.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GameSettings.
-     */
-    distinct?: GameSettingsScalarFieldEnum | GameSettingsScalarFieldEnum[]
-  }
-
-  /**
-   * GameSettings findMany
-   */
-  export type GameSettingsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * Filter, which GameSettings to fetch.
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GameSettings to fetch.
-     */
-    orderBy?: GameSettingsOrderByWithRelationInput | GameSettingsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing GameSettings.
-     */
-    cursor?: GameSettingsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GameSettings from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GameSettings.
-     */
-    skip?: number
-    distinct?: GameSettingsScalarFieldEnum | GameSettingsScalarFieldEnum[]
-  }
-
-  /**
-   * GameSettings create
-   */
-  export type GameSettingsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * The data needed to create a GameSettings.
-     */
-    data: XOR<GameSettingsCreateInput, GameSettingsUncheckedCreateInput>
-  }
-
-  /**
-   * GameSettings createMany
-   */
-  export type GameSettingsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many GameSettings.
-     */
-    data: GameSettingsCreateManyInput | GameSettingsCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * GameSettings createManyAndReturn
-   */
-  export type GameSettingsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * The data used to create many GameSettings.
-     */
-    data: GameSettingsCreateManyInput | GameSettingsCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * GameSettings update
-   */
-  export type GameSettingsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * The data needed to update a GameSettings.
-     */
-    data: XOR<GameSettingsUpdateInput, GameSettingsUncheckedUpdateInput>
-    /**
-     * Choose, which GameSettings to update.
-     */
-    where: GameSettingsWhereUniqueInput
-  }
-
-  /**
-   * GameSettings updateMany
-   */
-  export type GameSettingsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update GameSettings.
-     */
-    data: XOR<GameSettingsUpdateManyMutationInput, GameSettingsUncheckedUpdateManyInput>
-    /**
-     * Filter which GameSettings to update
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * Limit how many GameSettings to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * GameSettings updateManyAndReturn
-   */
-  export type GameSettingsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * The data used to update GameSettings.
-     */
-    data: XOR<GameSettingsUpdateManyMutationInput, GameSettingsUncheckedUpdateManyInput>
-    /**
-     * Filter which GameSettings to update
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * Limit how many GameSettings to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * GameSettings upsert
-   */
-  export type GameSettingsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * The filter to search for the GameSettings to update in case it exists.
-     */
-    where: GameSettingsWhereUniqueInput
-    /**
-     * In case the GameSettings found by the `where` argument doesn't exist, create a new GameSettings with this data.
-     */
-    create: XOR<GameSettingsCreateInput, GameSettingsUncheckedCreateInput>
-    /**
-     * In case the GameSettings was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<GameSettingsUpdateInput, GameSettingsUncheckedUpdateInput>
-  }
-
-  /**
-   * GameSettings delete
-   */
-  export type GameSettingsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-    /**
-     * Filter which GameSettings to delete.
-     */
-    where: GameSettingsWhereUniqueInput
-  }
-
-  /**
-   * GameSettings deleteMany
-   */
-  export type GameSettingsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which GameSettings to delete
-     */
-    where?: GameSettingsWhereInput
-    /**
-     * Limit how many GameSettings to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * GameSettings without action
-   */
-  export type GameSettingsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GameSettings
-     */
-    select?: GameSettingsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GameSettings
-     */
-    omit?: GameSettingsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GameSettingsInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model GameParticipant
-   */
-
-  export type AggregateGameParticipant = {
-    _count: GameParticipantCountAggregateOutputType | null
-    _avg: GameParticipantAvgAggregateOutputType | null
-    _sum: GameParticipantSumAggregateOutputType | null
-    _min: GameParticipantMinAggregateOutputType | null
-    _max: GameParticipantMaxAggregateOutputType | null
-  }
-
-  export type GameParticipantAvgAggregateOutputType = {
+  export type GameSessionParticipantAvgAggregateOutputType = {
     score: number | null
     streak: number | null
     rank: number | null
   }
 
-  export type GameParticipantSumAggregateOutputType = {
+  export type GameSessionParticipantSumAggregateOutputType = {
     score: number | null
     streak: number | null
     rank: number | null
   }
 
-  export type GameParticipantMinAggregateOutputType = {
+  export type GameSessionParticipantMinAggregateOutputType = {
     id: string | null
+    participantName: string | null
+    avatar: string | null
     score: number | null
     streak: number | null
     rank: number | null
-    gameSessionId: string | null
+    isConnected: boolean | null
+    sessionId: string | null
     userId: string | null
     joinedAt: Date | null
     updatedAt: Date | null
   }
 
-  export type GameParticipantMaxAggregateOutputType = {
+  export type GameSessionParticipantMaxAggregateOutputType = {
     id: string | null
+    participantName: string | null
+    avatar: string | null
     score: number | null
     streak: number | null
     rank: number | null
-    gameSessionId: string | null
+    isConnected: boolean | null
+    sessionId: string | null
     userId: string | null
     joinedAt: Date | null
     updatedAt: Date | null
   }
 
-  export type GameParticipantCountAggregateOutputType = {
+  export type GameSessionParticipantCountAggregateOutputType = {
     id: number
+    participantName: number
+    avatar: number
     score: number
     streak: number
     rank: number
-    gameSessionId: number
+    isConnected: number
+    sessionId: number
     userId: number
     joinedAt: number
     updatedAt: number
@@ -12198,382 +11082,409 @@ export namespace Prisma {
   }
 
 
-  export type GameParticipantAvgAggregateInputType = {
+  export type GameSessionParticipantAvgAggregateInputType = {
     score?: true
     streak?: true
     rank?: true
   }
 
-  export type GameParticipantSumAggregateInputType = {
+  export type GameSessionParticipantSumAggregateInputType = {
     score?: true
     streak?: true
     rank?: true
   }
 
-  export type GameParticipantMinAggregateInputType = {
+  export type GameSessionParticipantMinAggregateInputType = {
     id?: true
+    participantName?: true
+    avatar?: true
     score?: true
     streak?: true
     rank?: true
-    gameSessionId?: true
+    isConnected?: true
+    sessionId?: true
     userId?: true
     joinedAt?: true
     updatedAt?: true
   }
 
-  export type GameParticipantMaxAggregateInputType = {
+  export type GameSessionParticipantMaxAggregateInputType = {
     id?: true
+    participantName?: true
+    avatar?: true
     score?: true
     streak?: true
     rank?: true
-    gameSessionId?: true
+    isConnected?: true
+    sessionId?: true
     userId?: true
     joinedAt?: true
     updatedAt?: true
   }
 
-  export type GameParticipantCountAggregateInputType = {
+  export type GameSessionParticipantCountAggregateInputType = {
     id?: true
+    participantName?: true
+    avatar?: true
     score?: true
     streak?: true
     rank?: true
-    gameSessionId?: true
+    isConnected?: true
+    sessionId?: true
     userId?: true
     joinedAt?: true
     updatedAt?: true
     _all?: true
   }
 
-  export type GameParticipantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which GameParticipant to aggregate.
+     * Filter which GameSessionParticipant to aggregate.
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GameParticipants to fetch.
+     * Determine the order of GameSessionParticipants to fetch.
      */
-    orderBy?: GameParticipantOrderByWithRelationInput | GameParticipantOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantOrderByWithRelationInput | GameSessionParticipantOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: GameParticipantWhereUniqueInput
+    cursor?: GameSessionParticipantWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GameParticipants from the position of the cursor.
+     * Take `±n` GameSessionParticipants from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GameParticipants.
+     * Skip the first `n` GameSessionParticipants.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned GameParticipants
+     * Count returned GameSessionParticipants
     **/
-    _count?: true | GameParticipantCountAggregateInputType
+    _count?: true | GameSessionParticipantCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: GameParticipantAvgAggregateInputType
+    _avg?: GameSessionParticipantAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: GameParticipantSumAggregateInputType
+    _sum?: GameSessionParticipantSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: GameParticipantMinAggregateInputType
+    _min?: GameSessionParticipantMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: GameParticipantMaxAggregateInputType
+    _max?: GameSessionParticipantMaxAggregateInputType
   }
 
-  export type GetGameParticipantAggregateType<T extends GameParticipantAggregateArgs> = {
-        [P in keyof T & keyof AggregateGameParticipant]: P extends '_count' | 'count'
+  export type GetGameSessionParticipantAggregateType<T extends GameSessionParticipantAggregateArgs> = {
+        [P in keyof T & keyof AggregateGameSessionParticipant]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateGameParticipant[P]>
-      : GetScalarType<T[P], AggregateGameParticipant[P]>
+        : GetScalarType<T[P], AggregateGameSessionParticipant[P]>
+      : GetScalarType<T[P], AggregateGameSessionParticipant[P]>
   }
 
 
 
 
-  export type GameParticipantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GameParticipantWhereInput
-    orderBy?: GameParticipantOrderByWithAggregationInput | GameParticipantOrderByWithAggregationInput[]
-    by: GameParticipantScalarFieldEnum[] | GameParticipantScalarFieldEnum
-    having?: GameParticipantScalarWhereWithAggregatesInput
+  export type GameSessionParticipantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GameSessionParticipantWhereInput
+    orderBy?: GameSessionParticipantOrderByWithAggregationInput | GameSessionParticipantOrderByWithAggregationInput[]
+    by: GameSessionParticipantScalarFieldEnum[] | GameSessionParticipantScalarFieldEnum
+    having?: GameSessionParticipantScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: GameParticipantCountAggregateInputType | true
-    _avg?: GameParticipantAvgAggregateInputType
-    _sum?: GameParticipantSumAggregateInputType
-    _min?: GameParticipantMinAggregateInputType
-    _max?: GameParticipantMaxAggregateInputType
+    _count?: GameSessionParticipantCountAggregateInputType | true
+    _avg?: GameSessionParticipantAvgAggregateInputType
+    _sum?: GameSessionParticipantSumAggregateInputType
+    _min?: GameSessionParticipantMinAggregateInputType
+    _max?: GameSessionParticipantMaxAggregateInputType
   }
 
-  export type GameParticipantGroupByOutputType = {
+  export type GameSessionParticipantGroupByOutputType = {
     id: string
+    participantName: string
+    avatar: string | null
     score: number
     streak: number
     rank: number | null
-    gameSessionId: string
+    isConnected: boolean
+    sessionId: string
     userId: string
     joinedAt: Date
     updatedAt: Date
-    _count: GameParticipantCountAggregateOutputType | null
-    _avg: GameParticipantAvgAggregateOutputType | null
-    _sum: GameParticipantSumAggregateOutputType | null
-    _min: GameParticipantMinAggregateOutputType | null
-    _max: GameParticipantMaxAggregateOutputType | null
+    _count: GameSessionParticipantCountAggregateOutputType | null
+    _avg: GameSessionParticipantAvgAggregateOutputType | null
+    _sum: GameSessionParticipantSumAggregateOutputType | null
+    _min: GameSessionParticipantMinAggregateOutputType | null
+    _max: GameSessionParticipantMaxAggregateOutputType | null
   }
 
-  type GetGameParticipantGroupByPayload<T extends GameParticipantGroupByArgs> = Prisma.PrismaPromise<
+  type GetGameSessionParticipantGroupByPayload<T extends GameSessionParticipantGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<GameParticipantGroupByOutputType, T['by']> &
+      PickEnumerable<GameSessionParticipantGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof GameParticipantGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof GameSessionParticipantGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], GameParticipantGroupByOutputType[P]>
-            : GetScalarType<T[P], GameParticipantGroupByOutputType[P]>
+              : GetScalarType<T[P], GameSessionParticipantGroupByOutputType[P]>
+            : GetScalarType<T[P], GameSessionParticipantGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type GameParticipantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type GameSessionParticipantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    participantName?: boolean
+    avatar?: boolean
     score?: boolean
     streak?: boolean
     rank?: boolean
-    gameSessionId?: boolean
+    isConnected?: boolean
+    sessionId?: boolean
     userId?: boolean
     joinedAt?: boolean
     updatedAt?: boolean
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
+    session?: boolean | GameSessionDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
-    answers?: boolean | GameParticipant$answersArgs<ExtArgs>
-    _count?: boolean | GameParticipantCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["gameParticipant"]>
+    answers?: boolean | GameSessionParticipant$answersArgs<ExtArgs>
+    _count?: boolean | GameSessionParticipantCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["gameSessionParticipant"]>
 
-  export type GameParticipantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type GameSessionParticipantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    participantName?: boolean
+    avatar?: boolean
     score?: boolean
     streak?: boolean
     rank?: boolean
-    gameSessionId?: boolean
+    isConnected?: boolean
+    sessionId?: boolean
     userId?: boolean
     joinedAt?: boolean
     updatedAt?: boolean
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
+    session?: boolean | GameSessionDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["gameParticipant"]>
+  }, ExtArgs["result"]["gameSessionParticipant"]>
 
-  export type GameParticipantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type GameSessionParticipantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    participantName?: boolean
+    avatar?: boolean
     score?: boolean
     streak?: boolean
     rank?: boolean
-    gameSessionId?: boolean
+    isConnected?: boolean
+    sessionId?: boolean
     userId?: boolean
     joinedAt?: boolean
     updatedAt?: boolean
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
+    session?: boolean | GameSessionDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["gameParticipant"]>
+  }, ExtArgs["result"]["gameSessionParticipant"]>
 
-  export type GameParticipantSelectScalar = {
+  export type GameSessionParticipantSelectScalar = {
     id?: boolean
+    participantName?: boolean
+    avatar?: boolean
     score?: boolean
     streak?: boolean
     rank?: boolean
-    gameSessionId?: boolean
+    isConnected?: boolean
+    sessionId?: boolean
     userId?: boolean
     joinedAt?: boolean
     updatedAt?: boolean
   }
 
-  export type GameParticipantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "score" | "streak" | "rank" | "gameSessionId" | "userId" | "joinedAt" | "updatedAt", ExtArgs["result"]["gameParticipant"]>
-  export type GameParticipantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
+  export type GameSessionParticipantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "participantName" | "avatar" | "score" | "streak" | "rank" | "isConnected" | "sessionId" | "userId" | "joinedAt" | "updatedAt", ExtArgs["result"]["gameSessionParticipant"]>
+  export type GameSessionParticipantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | GameSessionDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
-    answers?: boolean | GameParticipant$answersArgs<ExtArgs>
-    _count?: boolean | GameParticipantCountOutputTypeDefaultArgs<ExtArgs>
+    answers?: boolean | GameSessionParticipant$answersArgs<ExtArgs>
+    _count?: boolean | GameSessionParticipantCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type GameParticipantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
+  export type GameSessionParticipantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | GameSessionDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
-  export type GameParticipantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    gameSession?: boolean | GameSessionDefaultArgs<ExtArgs>
+  export type GameSessionParticipantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | GameSessionDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
-  export type $GameParticipantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "GameParticipant"
+  export type $GameSessionParticipantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GameSessionParticipant"
     objects: {
-      gameSession: Prisma.$GameSessionPayload<ExtArgs>
+      session: Prisma.$GameSessionPayload<ExtArgs>
       user: Prisma.$UserPayload<ExtArgs>
-      answers: Prisma.$ParticipantAnswerPayload<ExtArgs>[]
+      answers: Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      participantName: string
+      avatar: string | null
       score: number
       streak: number
       rank: number | null
-      gameSessionId: string
+      isConnected: boolean
+      sessionId: string
       userId: string
       joinedAt: Date
       updatedAt: Date
-    }, ExtArgs["result"]["gameParticipant"]>
+    }, ExtArgs["result"]["gameSessionParticipant"]>
     composites: {}
   }
 
-  type GameParticipantGetPayload<S extends boolean | null | undefined | GameParticipantDefaultArgs> = $Result.GetResult<Prisma.$GameParticipantPayload, S>
+  type GameSessionParticipantGetPayload<S extends boolean | null | undefined | GameSessionParticipantDefaultArgs> = $Result.GetResult<Prisma.$GameSessionParticipantPayload, S>
 
-  type GameParticipantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<GameParticipantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: GameParticipantCountAggregateInputType | true
+  type GameSessionParticipantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GameSessionParticipantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GameSessionParticipantCountAggregateInputType | true
     }
 
-  export interface GameParticipantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GameParticipant'], meta: { name: 'GameParticipant' } }
+  export interface GameSessionParticipantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GameSessionParticipant'], meta: { name: 'GameSessionParticipant' } }
     /**
-     * Find zero or one GameParticipant that matches the filter.
-     * @param {GameParticipantFindUniqueArgs} args - Arguments to find a GameParticipant
+     * Find zero or one GameSessionParticipant that matches the filter.
+     * @param {GameSessionParticipantFindUniqueArgs} args - Arguments to find a GameSessionParticipant
      * @example
-     * // Get one GameParticipant
-     * const gameParticipant = await prisma.gameParticipant.findUnique({
+     * // Get one GameSessionParticipant
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends GameParticipantFindUniqueArgs>(args: SelectSubset<T, GameParticipantFindUniqueArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends GameSessionParticipantFindUniqueArgs>(args: SelectSubset<T, GameSessionParticipantFindUniqueArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one GameParticipant that matches the filter or throw an error with `error.code='P2025'`
+     * Find one GameSessionParticipant that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {GameParticipantFindUniqueOrThrowArgs} args - Arguments to find a GameParticipant
+     * @param {GameSessionParticipantFindUniqueOrThrowArgs} args - Arguments to find a GameSessionParticipant
      * @example
-     * // Get one GameParticipant
-     * const gameParticipant = await prisma.gameParticipant.findUniqueOrThrow({
+     * // Get one GameSessionParticipant
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends GameParticipantFindUniqueOrThrowArgs>(args: SelectSubset<T, GameParticipantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends GameSessionParticipantFindUniqueOrThrowArgs>(args: SelectSubset<T, GameSessionParticipantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first GameParticipant that matches the filter.
+     * Find the first GameSessionParticipant that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantFindFirstArgs} args - Arguments to find a GameParticipant
+     * @param {GameSessionParticipantFindFirstArgs} args - Arguments to find a GameSessionParticipant
      * @example
-     * // Get one GameParticipant
-     * const gameParticipant = await prisma.gameParticipant.findFirst({
+     * // Get one GameSessionParticipant
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends GameParticipantFindFirstArgs>(args?: SelectSubset<T, GameParticipantFindFirstArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends GameSessionParticipantFindFirstArgs>(args?: SelectSubset<T, GameSessionParticipantFindFirstArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first GameParticipant that matches the filter or
+     * Find the first GameSessionParticipant that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantFindFirstOrThrowArgs} args - Arguments to find a GameParticipant
+     * @param {GameSessionParticipantFindFirstOrThrowArgs} args - Arguments to find a GameSessionParticipant
      * @example
-     * // Get one GameParticipant
-     * const gameParticipant = await prisma.gameParticipant.findFirstOrThrow({
+     * // Get one GameSessionParticipant
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends GameParticipantFindFirstOrThrowArgs>(args?: SelectSubset<T, GameParticipantFindFirstOrThrowArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends GameSessionParticipantFindFirstOrThrowArgs>(args?: SelectSubset<T, GameSessionParticipantFindFirstOrThrowArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more GameParticipants that matches the filter.
+     * Find zero or more GameSessionParticipants that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {GameSessionParticipantFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all GameParticipants
-     * const gameParticipants = await prisma.gameParticipant.findMany()
+     * // Get all GameSessionParticipants
+     * const gameSessionParticipants = await prisma.gameSessionParticipant.findMany()
      * 
-     * // Get first 10 GameParticipants
-     * const gameParticipants = await prisma.gameParticipant.findMany({ take: 10 })
+     * // Get first 10 GameSessionParticipants
+     * const gameSessionParticipants = await prisma.gameSessionParticipant.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const gameParticipantWithIdOnly = await prisma.gameParticipant.findMany({ select: { id: true } })
+     * const gameSessionParticipantWithIdOnly = await prisma.gameSessionParticipant.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends GameParticipantFindManyArgs>(args?: SelectSubset<T, GameParticipantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends GameSessionParticipantFindManyArgs>(args?: SelectSubset<T, GameSessionParticipantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a GameParticipant.
-     * @param {GameParticipantCreateArgs} args - Arguments to create a GameParticipant.
+     * Create a GameSessionParticipant.
+     * @param {GameSessionParticipantCreateArgs} args - Arguments to create a GameSessionParticipant.
      * @example
-     * // Create one GameParticipant
-     * const GameParticipant = await prisma.gameParticipant.create({
+     * // Create one GameSessionParticipant
+     * const GameSessionParticipant = await prisma.gameSessionParticipant.create({
      *   data: {
-     *     // ... data to create a GameParticipant
+     *     // ... data to create a GameSessionParticipant
      *   }
      * })
      * 
      */
-    create<T extends GameParticipantCreateArgs>(args: SelectSubset<T, GameParticipantCreateArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends GameSessionParticipantCreateArgs>(args: SelectSubset<T, GameSessionParticipantCreateArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many GameParticipants.
-     * @param {GameParticipantCreateManyArgs} args - Arguments to create many GameParticipants.
+     * Create many GameSessionParticipants.
+     * @param {GameSessionParticipantCreateManyArgs} args - Arguments to create many GameSessionParticipants.
      * @example
-     * // Create many GameParticipants
-     * const gameParticipant = await prisma.gameParticipant.createMany({
+     * // Create many GameSessionParticipants
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends GameParticipantCreateManyArgs>(args?: SelectSubset<T, GameParticipantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends GameSessionParticipantCreateManyArgs>(args?: SelectSubset<T, GameSessionParticipantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many GameParticipants and returns the data saved in the database.
-     * @param {GameParticipantCreateManyAndReturnArgs} args - Arguments to create many GameParticipants.
+     * Create many GameSessionParticipants and returns the data saved in the database.
+     * @param {GameSessionParticipantCreateManyAndReturnArgs} args - Arguments to create many GameSessionParticipants.
      * @example
-     * // Create many GameParticipants
-     * const gameParticipant = await prisma.gameParticipant.createManyAndReturn({
+     * // Create many GameSessionParticipants
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many GameParticipants and only return the `id`
-     * const gameParticipantWithIdOnly = await prisma.gameParticipant.createManyAndReturn({
+     * // Create many GameSessionParticipants and only return the `id`
+     * const gameSessionParticipantWithIdOnly = await prisma.gameSessionParticipant.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -12583,28 +11494,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends GameParticipantCreateManyAndReturnArgs>(args?: SelectSubset<T, GameParticipantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends GameSessionParticipantCreateManyAndReturnArgs>(args?: SelectSubset<T, GameSessionParticipantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a GameParticipant.
-     * @param {GameParticipantDeleteArgs} args - Arguments to delete one GameParticipant.
+     * Delete a GameSessionParticipant.
+     * @param {GameSessionParticipantDeleteArgs} args - Arguments to delete one GameSessionParticipant.
      * @example
-     * // Delete one GameParticipant
-     * const GameParticipant = await prisma.gameParticipant.delete({
+     * // Delete one GameSessionParticipant
+     * const GameSessionParticipant = await prisma.gameSessionParticipant.delete({
      *   where: {
-     *     // ... filter to delete one GameParticipant
+     *     // ... filter to delete one GameSessionParticipant
      *   }
      * })
      * 
      */
-    delete<T extends GameParticipantDeleteArgs>(args: SelectSubset<T, GameParticipantDeleteArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends GameSessionParticipantDeleteArgs>(args: SelectSubset<T, GameSessionParticipantDeleteArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one GameParticipant.
-     * @param {GameParticipantUpdateArgs} args - Arguments to update one GameParticipant.
+     * Update one GameSessionParticipant.
+     * @param {GameSessionParticipantUpdateArgs} args - Arguments to update one GameSessionParticipant.
      * @example
-     * // Update one GameParticipant
-     * const gameParticipant = await prisma.gameParticipant.update({
+     * // Update one GameSessionParticipant
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -12614,30 +11525,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends GameParticipantUpdateArgs>(args: SelectSubset<T, GameParticipantUpdateArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends GameSessionParticipantUpdateArgs>(args: SelectSubset<T, GameSessionParticipantUpdateArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more GameParticipants.
-     * @param {GameParticipantDeleteManyArgs} args - Arguments to filter GameParticipants to delete.
+     * Delete zero or more GameSessionParticipants.
+     * @param {GameSessionParticipantDeleteManyArgs} args - Arguments to filter GameSessionParticipants to delete.
      * @example
-     * // Delete a few GameParticipants
-     * const { count } = await prisma.gameParticipant.deleteMany({
+     * // Delete a few GameSessionParticipants
+     * const { count } = await prisma.gameSessionParticipant.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends GameParticipantDeleteManyArgs>(args?: SelectSubset<T, GameParticipantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends GameSessionParticipantDeleteManyArgs>(args?: SelectSubset<T, GameSessionParticipantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more GameParticipants.
+     * Update zero or more GameSessionParticipants.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {GameSessionParticipantUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many GameParticipants
-     * const gameParticipant = await prisma.gameParticipant.updateMany({
+     * // Update many GameSessionParticipants
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -12647,14 +11558,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends GameParticipantUpdateManyArgs>(args: SelectSubset<T, GameParticipantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends GameSessionParticipantUpdateManyArgs>(args: SelectSubset<T, GameSessionParticipantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more GameParticipants and returns the data updated in the database.
-     * @param {GameParticipantUpdateManyAndReturnArgs} args - Arguments to update many GameParticipants.
+     * Update zero or more GameSessionParticipants and returns the data updated in the database.
+     * @param {GameSessionParticipantUpdateManyAndReturnArgs} args - Arguments to update many GameSessionParticipants.
      * @example
-     * // Update many GameParticipants
-     * const gameParticipant = await prisma.gameParticipant.updateManyAndReturn({
+     * // Update many GameSessionParticipants
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -12663,8 +11574,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more GameParticipants and only return the `id`
-     * const gameParticipantWithIdOnly = await prisma.gameParticipant.updateManyAndReturn({
+     * // Update zero or more GameSessionParticipants and only return the `id`
+     * const gameSessionParticipantWithIdOnly = await prisma.gameSessionParticipant.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -12677,56 +11588,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends GameParticipantUpdateManyAndReturnArgs>(args: SelectSubset<T, GameParticipantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends GameSessionParticipantUpdateManyAndReturnArgs>(args: SelectSubset<T, GameSessionParticipantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one GameParticipant.
-     * @param {GameParticipantUpsertArgs} args - Arguments to update or create a GameParticipant.
+     * Create or update one GameSessionParticipant.
+     * @param {GameSessionParticipantUpsertArgs} args - Arguments to update or create a GameSessionParticipant.
      * @example
-     * // Update or create a GameParticipant
-     * const gameParticipant = await prisma.gameParticipant.upsert({
+     * // Update or create a GameSessionParticipant
+     * const gameSessionParticipant = await prisma.gameSessionParticipant.upsert({
      *   create: {
-     *     // ... data to create a GameParticipant
+     *     // ... data to create a GameSessionParticipant
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the GameParticipant we want to update
+     *     // ... the filter for the GameSessionParticipant we want to update
      *   }
      * })
      */
-    upsert<T extends GameParticipantUpsertArgs>(args: SelectSubset<T, GameParticipantUpsertArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends GameSessionParticipantUpsertArgs>(args: SelectSubset<T, GameSessionParticipantUpsertArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of GameParticipants.
+     * Count the number of GameSessionParticipants.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantCountArgs} args - Arguments to filter GameParticipants to count.
+     * @param {GameSessionParticipantCountArgs} args - Arguments to filter GameSessionParticipants to count.
      * @example
-     * // Count the number of GameParticipants
-     * const count = await prisma.gameParticipant.count({
+     * // Count the number of GameSessionParticipants
+     * const count = await prisma.gameSessionParticipant.count({
      *   where: {
-     *     // ... the filter for the GameParticipants we want to count
+     *     // ... the filter for the GameSessionParticipants we want to count
      *   }
      * })
     **/
-    count<T extends GameParticipantCountArgs>(
-      args?: Subset<T, GameParticipantCountArgs>,
+    count<T extends GameSessionParticipantCountArgs>(
+      args?: Subset<T, GameSessionParticipantCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], GameParticipantCountAggregateOutputType>
+          : GetScalarType<T['select'], GameSessionParticipantCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a GameParticipant.
+     * Allows you to perform aggregations operations on a GameSessionParticipant.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {GameSessionParticipantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -12746,13 +11657,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends GameParticipantAggregateArgs>(args: Subset<T, GameParticipantAggregateArgs>): Prisma.PrismaPromise<GetGameParticipantAggregateType<T>>
+    aggregate<T extends GameSessionParticipantAggregateArgs>(args: Subset<T, GameSessionParticipantAggregateArgs>): Prisma.PrismaPromise<GetGameSessionParticipantAggregateType<T>>
 
     /**
-     * Group by GameParticipant.
+     * Group by GameSessionParticipant.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GameParticipantGroupByArgs} args - Group by arguments.
+     * @param {GameSessionParticipantGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -12767,14 +11678,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends GameParticipantGroupByArgs,
+      T extends GameSessionParticipantGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: GameParticipantGroupByArgs['orderBy'] }
-        : { orderBy?: GameParticipantGroupByArgs['orderBy'] },
+        ? { orderBy: GameSessionParticipantGroupByArgs['orderBy'] }
+        : { orderBy?: GameSessionParticipantGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -12823,24 +11734,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, GameParticipantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGameParticipantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, GameSessionParticipantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGameSessionParticipantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the GameParticipant model
+   * Fields of the GameSessionParticipant model
    */
-  readonly fields: GameParticipantFieldRefs;
+  readonly fields: GameSessionParticipantFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for GameParticipant.
+   * The delegate class that acts as a "Promise-like" for GameSessionParticipant.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__GameParticipantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__GameSessionParticipantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    gameSession<T extends GameSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GameSessionDefaultArgs<ExtArgs>>): Prisma__GameSessionClient<$Result.GetResult<Prisma.$GameSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    session<T extends GameSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GameSessionDefaultArgs<ExtArgs>>): Prisma__GameSessionClient<$Result.GetResult<Prisma.$GameSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    answers<T extends GameParticipant$answersArgs<ExtArgs> = {}>(args?: Subset<T, GameParticipant$answersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    answers<T extends GameSessionParticipant$answersArgs<ExtArgs> = {}>(args?: Subset<T, GameSessionParticipant$answersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12867,916 +11778,915 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the GameParticipant model
+   * Fields of the GameSessionParticipant model
    */
-  interface GameParticipantFieldRefs {
-    readonly id: FieldRef<"GameParticipant", 'String'>
-    readonly score: FieldRef<"GameParticipant", 'Int'>
-    readonly streak: FieldRef<"GameParticipant", 'Int'>
-    readonly rank: FieldRef<"GameParticipant", 'Int'>
-    readonly gameSessionId: FieldRef<"GameParticipant", 'String'>
-    readonly userId: FieldRef<"GameParticipant", 'String'>
-    readonly joinedAt: FieldRef<"GameParticipant", 'DateTime'>
-    readonly updatedAt: FieldRef<"GameParticipant", 'DateTime'>
+  interface GameSessionParticipantFieldRefs {
+    readonly id: FieldRef<"GameSessionParticipant", 'String'>
+    readonly participantName: FieldRef<"GameSessionParticipant", 'String'>
+    readonly avatar: FieldRef<"GameSessionParticipant", 'String'>
+    readonly score: FieldRef<"GameSessionParticipant", 'Int'>
+    readonly streak: FieldRef<"GameSessionParticipant", 'Int'>
+    readonly rank: FieldRef<"GameSessionParticipant", 'Int'>
+    readonly isConnected: FieldRef<"GameSessionParticipant", 'Boolean'>
+    readonly sessionId: FieldRef<"GameSessionParticipant", 'String'>
+    readonly userId: FieldRef<"GameSessionParticipant", 'String'>
+    readonly joinedAt: FieldRef<"GameSessionParticipant", 'DateTime'>
+    readonly updatedAt: FieldRef<"GameSessionParticipant", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * GameParticipant findUnique
+   * GameSessionParticipant findUnique
    */
-  export type GameParticipantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * Filter, which GameParticipant to fetch.
+     * Filter, which GameSessionParticipant to fetch.
      */
-    where: GameParticipantWhereUniqueInput
+    where: GameSessionParticipantWhereUniqueInput
   }
 
   /**
-   * GameParticipant findUniqueOrThrow
+   * GameSessionParticipant findUniqueOrThrow
    */
-  export type GameParticipantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * Filter, which GameParticipant to fetch.
+     * Filter, which GameSessionParticipant to fetch.
      */
-    where: GameParticipantWhereUniqueInput
+    where: GameSessionParticipantWhereUniqueInput
   }
 
   /**
-   * GameParticipant findFirst
+   * GameSessionParticipant findFirst
    */
-  export type GameParticipantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * Filter, which GameParticipant to fetch.
+     * Filter, which GameSessionParticipant to fetch.
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GameParticipants to fetch.
+     * Determine the order of GameSessionParticipants to fetch.
      */
-    orderBy?: GameParticipantOrderByWithRelationInput | GameParticipantOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantOrderByWithRelationInput | GameSessionParticipantOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for GameParticipants.
+     * Sets the position for searching for GameSessionParticipants.
      */
-    cursor?: GameParticipantWhereUniqueInput
+    cursor?: GameSessionParticipantWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GameParticipants from the position of the cursor.
+     * Take `±n` GameSessionParticipants from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GameParticipants.
+     * Skip the first `n` GameSessionParticipants.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of GameParticipants.
+     * Filter by unique combinations of GameSessionParticipants.
      */
-    distinct?: GameParticipantScalarFieldEnum | GameParticipantScalarFieldEnum[]
+    distinct?: GameSessionParticipantScalarFieldEnum | GameSessionParticipantScalarFieldEnum[]
   }
 
   /**
-   * GameParticipant findFirstOrThrow
+   * GameSessionParticipant findFirstOrThrow
    */
-  export type GameParticipantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * Filter, which GameParticipant to fetch.
+     * Filter, which GameSessionParticipant to fetch.
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GameParticipants to fetch.
+     * Determine the order of GameSessionParticipants to fetch.
      */
-    orderBy?: GameParticipantOrderByWithRelationInput | GameParticipantOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantOrderByWithRelationInput | GameSessionParticipantOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for GameParticipants.
+     * Sets the position for searching for GameSessionParticipants.
      */
-    cursor?: GameParticipantWhereUniqueInput
+    cursor?: GameSessionParticipantWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GameParticipants from the position of the cursor.
+     * Take `±n` GameSessionParticipants from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GameParticipants.
+     * Skip the first `n` GameSessionParticipants.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of GameParticipants.
+     * Filter by unique combinations of GameSessionParticipants.
      */
-    distinct?: GameParticipantScalarFieldEnum | GameParticipantScalarFieldEnum[]
+    distinct?: GameSessionParticipantScalarFieldEnum | GameSessionParticipantScalarFieldEnum[]
   }
 
   /**
-   * GameParticipant findMany
+   * GameSessionParticipant findMany
    */
-  export type GameParticipantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * Filter, which GameParticipants to fetch.
+     * Filter, which GameSessionParticipants to fetch.
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GameParticipants to fetch.
+     * Determine the order of GameSessionParticipants to fetch.
      */
-    orderBy?: GameParticipantOrderByWithRelationInput | GameParticipantOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantOrderByWithRelationInput | GameSessionParticipantOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing GameParticipants.
+     * Sets the position for listing GameSessionParticipants.
      */
-    cursor?: GameParticipantWhereUniqueInput
+    cursor?: GameSessionParticipantWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GameParticipants from the position of the cursor.
+     * Take `±n` GameSessionParticipants from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GameParticipants.
+     * Skip the first `n` GameSessionParticipants.
      */
     skip?: number
-    distinct?: GameParticipantScalarFieldEnum | GameParticipantScalarFieldEnum[]
+    distinct?: GameSessionParticipantScalarFieldEnum | GameSessionParticipantScalarFieldEnum[]
   }
 
   /**
-   * GameParticipant create
+   * GameSessionParticipant create
    */
-  export type GameParticipantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * The data needed to create a GameParticipant.
+     * The data needed to create a GameSessionParticipant.
      */
-    data: XOR<GameParticipantCreateInput, GameParticipantUncheckedCreateInput>
+    data: XOR<GameSessionParticipantCreateInput, GameSessionParticipantUncheckedCreateInput>
   }
 
   /**
-   * GameParticipant createMany
+   * GameSessionParticipant createMany
    */
-  export type GameParticipantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many GameParticipants.
+     * The data used to create many GameSessionParticipants.
      */
-    data: GameParticipantCreateManyInput | GameParticipantCreateManyInput[]
+    data: GameSessionParticipantCreateManyInput | GameSessionParticipantCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * GameParticipant createManyAndReturn
+   * GameSessionParticipant createManyAndReturn
    */
-  export type GameParticipantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelectCreateManyAndReturn<ExtArgs> | null
+    select?: GameSessionParticipantSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
-     * The data used to create many GameParticipants.
+     * The data used to create many GameSessionParticipants.
      */
-    data: GameParticipantCreateManyInput | GameParticipantCreateManyInput[]
+    data: GameSessionParticipantCreateManyInput | GameSessionParticipantCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: GameSessionParticipantIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * GameParticipant update
+   * GameSessionParticipant update
    */
-  export type GameParticipantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * The data needed to update a GameParticipant.
+     * The data needed to update a GameSessionParticipant.
      */
-    data: XOR<GameParticipantUpdateInput, GameParticipantUncheckedUpdateInput>
+    data: XOR<GameSessionParticipantUpdateInput, GameSessionParticipantUncheckedUpdateInput>
     /**
-     * Choose, which GameParticipant to update.
+     * Choose, which GameSessionParticipant to update.
      */
-    where: GameParticipantWhereUniqueInput
+    where: GameSessionParticipantWhereUniqueInput
   }
 
   /**
-   * GameParticipant updateMany
+   * GameSessionParticipant updateMany
    */
-  export type GameParticipantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update GameParticipants.
+     * The data used to update GameSessionParticipants.
      */
-    data: XOR<GameParticipantUpdateManyMutationInput, GameParticipantUncheckedUpdateManyInput>
+    data: XOR<GameSessionParticipantUpdateManyMutationInput, GameSessionParticipantUncheckedUpdateManyInput>
     /**
-     * Filter which GameParticipants to update
+     * Filter which GameSessionParticipants to update
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
-     * Limit how many GameParticipants to update.
+     * Limit how many GameSessionParticipants to update.
      */
     limit?: number
   }
 
   /**
-   * GameParticipant updateManyAndReturn
+   * GameSessionParticipant updateManyAndReturn
    */
-  export type GameParticipantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: GameSessionParticipantSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
-     * The data used to update GameParticipants.
+     * The data used to update GameSessionParticipants.
      */
-    data: XOR<GameParticipantUpdateManyMutationInput, GameParticipantUncheckedUpdateManyInput>
+    data: XOR<GameSessionParticipantUpdateManyMutationInput, GameSessionParticipantUncheckedUpdateManyInput>
     /**
-     * Filter which GameParticipants to update
+     * Filter which GameSessionParticipants to update
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
-     * Limit how many GameParticipants to update.
+     * Limit how many GameSessionParticipants to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: GameSessionParticipantIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * GameParticipant upsert
+   * GameSessionParticipant upsert
    */
-  export type GameParticipantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * The filter to search for the GameParticipant to update in case it exists.
+     * The filter to search for the GameSessionParticipant to update in case it exists.
      */
-    where: GameParticipantWhereUniqueInput
+    where: GameSessionParticipantWhereUniqueInput
     /**
-     * In case the GameParticipant found by the `where` argument doesn't exist, create a new GameParticipant with this data.
+     * In case the GameSessionParticipant found by the `where` argument doesn't exist, create a new GameSessionParticipant with this data.
      */
-    create: XOR<GameParticipantCreateInput, GameParticipantUncheckedCreateInput>
+    create: XOR<GameSessionParticipantCreateInput, GameSessionParticipantUncheckedCreateInput>
     /**
-     * In case the GameParticipant was found with the provided `where` argument, update it with this data.
+     * In case the GameSessionParticipant was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<GameParticipantUpdateInput, GameParticipantUncheckedUpdateInput>
+    update: XOR<GameSessionParticipantUpdateInput, GameSessionParticipantUncheckedUpdateInput>
   }
 
   /**
-   * GameParticipant delete
+   * GameSessionParticipant delete
    */
-  export type GameParticipantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
     /**
-     * Filter which GameParticipant to delete.
+     * Filter which GameSessionParticipant to delete.
      */
-    where: GameParticipantWhereUniqueInput
+    where: GameSessionParticipantWhereUniqueInput
   }
 
   /**
-   * GameParticipant deleteMany
+   * GameSessionParticipant deleteMany
    */
-  export type GameParticipantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which GameParticipants to delete
+     * Filter which GameSessionParticipants to delete
      */
-    where?: GameParticipantWhereInput
+    where?: GameSessionParticipantWhereInput
     /**
-     * Limit how many GameParticipants to delete.
+     * Limit how many GameSessionParticipants to delete.
      */
     limit?: number
   }
 
   /**
-   * GameParticipant.answers
+   * GameSessionParticipant.answers
    */
-  export type GameParticipant$answersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipant$answersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
-    where?: ParticipantAnswerWhereInput
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
-    cursor?: ParticipantAnswerWhereUniqueInput
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
+    where?: GameSessionParticipantAnswerWhereInput
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ParticipantAnswerScalarFieldEnum | ParticipantAnswerScalarFieldEnum[]
+    distinct?: GameSessionParticipantAnswerScalarFieldEnum | GameSessionParticipantAnswerScalarFieldEnum[]
   }
 
   /**
-   * GameParticipant without action
+   * GameSessionParticipant without action
    */
-  export type GameParticipantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GameParticipant
+     * Select specific fields to fetch from the GameSessionParticipant
      */
-    select?: GameParticipantSelect<ExtArgs> | null
+    select?: GameSessionParticipantSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the GameParticipant
+     * Omit specific fields from the GameSessionParticipant
      */
-    omit?: GameParticipantOmit<ExtArgs> | null
+    omit?: GameSessionParticipantOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: GameParticipantInclude<ExtArgs> | null
+    include?: GameSessionParticipantInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model ParticipantAnswer
+   * Model GameSessionParticipantAnswer
    */
 
-  export type AggregateParticipantAnswer = {
-    _count: ParticipantAnswerCountAggregateOutputType | null
-    _avg: ParticipantAnswerAvgAggregateOutputType | null
-    _sum: ParticipantAnswerSumAggregateOutputType | null
-    _min: ParticipantAnswerMinAggregateOutputType | null
-    _max: ParticipantAnswerMaxAggregateOutputType | null
+  export type AggregateGameSessionParticipantAnswer = {
+    _count: GameSessionParticipantAnswerCountAggregateOutputType | null
+    _avg: GameSessionParticipantAnswerAvgAggregateOutputType | null
+    _sum: GameSessionParticipantAnswerSumAggregateOutputType | null
+    _min: GameSessionParticipantAnswerMinAggregateOutputType | null
+    _max: GameSessionParticipantAnswerMaxAggregateOutputType | null
   }
 
-  export type ParticipantAnswerAvgAggregateOutputType = {
-    pointsEarned: number | null
-    timeToAnswer: number | null
+  export type GameSessionParticipantAnswerAvgAggregateOutputType = {
+    pointsAwarded: number | null
   }
 
-  export type ParticipantAnswerSumAggregateOutputType = {
-    pointsEarned: number | null
-    timeToAnswer: number | null
+  export type GameSessionParticipantAnswerSumAggregateOutputType = {
+    pointsAwarded: number | null
   }
 
-  export type ParticipantAnswerMinAggregateOutputType = {
+  export type GameSessionParticipantAnswerMinAggregateOutputType = {
     id: string | null
     isCorrect: boolean | null
-    pointsEarned: number | null
-    timeToAnswer: number | null
+    pointsAwarded: number | null
     participantId: string | null
+    sessionId: string | null
     questionId: string | null
     selectedOptionId: string | null
     textResponse: string | null
-    answeredAt: Date | null
+    submittedAt: Date | null
   }
 
-  export type ParticipantAnswerMaxAggregateOutputType = {
+  export type GameSessionParticipantAnswerMaxAggregateOutputType = {
     id: string | null
     isCorrect: boolean | null
-    pointsEarned: number | null
-    timeToAnswer: number | null
+    pointsAwarded: number | null
     participantId: string | null
+    sessionId: string | null
     questionId: string | null
     selectedOptionId: string | null
     textResponse: string | null
-    answeredAt: Date | null
+    submittedAt: Date | null
   }
 
-  export type ParticipantAnswerCountAggregateOutputType = {
+  export type GameSessionParticipantAnswerCountAggregateOutputType = {
     id: number
     isCorrect: number
-    pointsEarned: number
-    timeToAnswer: number
+    pointsAwarded: number
     participantId: number
+    sessionId: number
     questionId: number
     selectedOptionId: number
     selectedOptionIds: number
     textResponse: number
     responseJson: number
-    answeredAt: number
+    submittedAt: number
     _all: number
   }
 
 
-  export type ParticipantAnswerAvgAggregateInputType = {
-    pointsEarned?: true
-    timeToAnswer?: true
+  export type GameSessionParticipantAnswerAvgAggregateInputType = {
+    pointsAwarded?: true
   }
 
-  export type ParticipantAnswerSumAggregateInputType = {
-    pointsEarned?: true
-    timeToAnswer?: true
+  export type GameSessionParticipantAnswerSumAggregateInputType = {
+    pointsAwarded?: true
   }
 
-  export type ParticipantAnswerMinAggregateInputType = {
+  export type GameSessionParticipantAnswerMinAggregateInputType = {
     id?: true
     isCorrect?: true
-    pointsEarned?: true
-    timeToAnswer?: true
+    pointsAwarded?: true
     participantId?: true
+    sessionId?: true
     questionId?: true
     selectedOptionId?: true
     textResponse?: true
-    answeredAt?: true
+    submittedAt?: true
   }
 
-  export type ParticipantAnswerMaxAggregateInputType = {
+  export type GameSessionParticipantAnswerMaxAggregateInputType = {
     id?: true
     isCorrect?: true
-    pointsEarned?: true
-    timeToAnswer?: true
+    pointsAwarded?: true
     participantId?: true
+    sessionId?: true
     questionId?: true
     selectedOptionId?: true
     textResponse?: true
-    answeredAt?: true
+    submittedAt?: true
   }
 
-  export type ParticipantAnswerCountAggregateInputType = {
+  export type GameSessionParticipantAnswerCountAggregateInputType = {
     id?: true
     isCorrect?: true
-    pointsEarned?: true
-    timeToAnswer?: true
+    pointsAwarded?: true
     participantId?: true
+    sessionId?: true
     questionId?: true
     selectedOptionId?: true
     selectedOptionIds?: true
     textResponse?: true
     responseJson?: true
-    answeredAt?: true
+    submittedAt?: true
     _all?: true
   }
 
-  export type ParticipantAnswerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ParticipantAnswer to aggregate.
+     * Filter which GameSessionParticipantAnswer to aggregate.
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ParticipantAnswers to fetch.
+     * Determine the order of GameSessionParticipantAnswers to fetch.
      */
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: ParticipantAnswerWhereUniqueInput
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ParticipantAnswers from the position of the cursor.
+     * Take `±n` GameSessionParticipantAnswers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ParticipantAnswers.
+     * Skip the first `n` GameSessionParticipantAnswers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned ParticipantAnswers
+     * Count returned GameSessionParticipantAnswers
     **/
-    _count?: true | ParticipantAnswerCountAggregateInputType
+    _count?: true | GameSessionParticipantAnswerCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: ParticipantAnswerAvgAggregateInputType
+    _avg?: GameSessionParticipantAnswerAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: ParticipantAnswerSumAggregateInputType
+    _sum?: GameSessionParticipantAnswerSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: ParticipantAnswerMinAggregateInputType
+    _min?: GameSessionParticipantAnswerMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: ParticipantAnswerMaxAggregateInputType
+    _max?: GameSessionParticipantAnswerMaxAggregateInputType
   }
 
-  export type GetParticipantAnswerAggregateType<T extends ParticipantAnswerAggregateArgs> = {
-        [P in keyof T & keyof AggregateParticipantAnswer]: P extends '_count' | 'count'
+  export type GetGameSessionParticipantAnswerAggregateType<T extends GameSessionParticipantAnswerAggregateArgs> = {
+        [P in keyof T & keyof AggregateGameSessionParticipantAnswer]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateParticipantAnswer[P]>
-      : GetScalarType<T[P], AggregateParticipantAnswer[P]>
+        : GetScalarType<T[P], AggregateGameSessionParticipantAnswer[P]>
+      : GetScalarType<T[P], AggregateGameSessionParticipantAnswer[P]>
   }
 
 
 
 
-  export type ParticipantAnswerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ParticipantAnswerWhereInput
-    orderBy?: ParticipantAnswerOrderByWithAggregationInput | ParticipantAnswerOrderByWithAggregationInput[]
-    by: ParticipantAnswerScalarFieldEnum[] | ParticipantAnswerScalarFieldEnum
-    having?: ParticipantAnswerScalarWhereWithAggregatesInput
+  export type GameSessionParticipantAnswerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GameSessionParticipantAnswerWhereInput
+    orderBy?: GameSessionParticipantAnswerOrderByWithAggregationInput | GameSessionParticipantAnswerOrderByWithAggregationInput[]
+    by: GameSessionParticipantAnswerScalarFieldEnum[] | GameSessionParticipantAnswerScalarFieldEnum
+    having?: GameSessionParticipantAnswerScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: ParticipantAnswerCountAggregateInputType | true
-    _avg?: ParticipantAnswerAvgAggregateInputType
-    _sum?: ParticipantAnswerSumAggregateInputType
-    _min?: ParticipantAnswerMinAggregateInputType
-    _max?: ParticipantAnswerMaxAggregateInputType
+    _count?: GameSessionParticipantAnswerCountAggregateInputType | true
+    _avg?: GameSessionParticipantAnswerAvgAggregateInputType
+    _sum?: GameSessionParticipantAnswerSumAggregateInputType
+    _min?: GameSessionParticipantAnswerMinAggregateInputType
+    _max?: GameSessionParticipantAnswerMaxAggregateInputType
   }
 
-  export type ParticipantAnswerGroupByOutputType = {
+  export type GameSessionParticipantAnswerGroupByOutputType = {
     id: string
     isCorrect: boolean
-    pointsEarned: number
-    timeToAnswer: number | null
+    pointsAwarded: number
     participantId: string
+    sessionId: string
     questionId: string
     selectedOptionId: string | null
     selectedOptionIds: string[]
     textResponse: string | null
     responseJson: JsonValue | null
-    answeredAt: Date
-    _count: ParticipantAnswerCountAggregateOutputType | null
-    _avg: ParticipantAnswerAvgAggregateOutputType | null
-    _sum: ParticipantAnswerSumAggregateOutputType | null
-    _min: ParticipantAnswerMinAggregateOutputType | null
-    _max: ParticipantAnswerMaxAggregateOutputType | null
+    submittedAt: Date
+    _count: GameSessionParticipantAnswerCountAggregateOutputType | null
+    _avg: GameSessionParticipantAnswerAvgAggregateOutputType | null
+    _sum: GameSessionParticipantAnswerSumAggregateOutputType | null
+    _min: GameSessionParticipantAnswerMinAggregateOutputType | null
+    _max: GameSessionParticipantAnswerMaxAggregateOutputType | null
   }
 
-  type GetParticipantAnswerGroupByPayload<T extends ParticipantAnswerGroupByArgs> = Prisma.PrismaPromise<
+  type GetGameSessionParticipantAnswerGroupByPayload<T extends GameSessionParticipantAnswerGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<ParticipantAnswerGroupByOutputType, T['by']> &
+      PickEnumerable<GameSessionParticipantAnswerGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof ParticipantAnswerGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof GameSessionParticipantAnswerGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], ParticipantAnswerGroupByOutputType[P]>
-            : GetScalarType<T[P], ParticipantAnswerGroupByOutputType[P]>
+              : GetScalarType<T[P], GameSessionParticipantAnswerGroupByOutputType[P]>
+            : GetScalarType<T[P], GameSessionParticipantAnswerGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type ParticipantAnswerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type GameSessionParticipantAnswerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     isCorrect?: boolean
-    pointsEarned?: boolean
-    timeToAnswer?: boolean
+    pointsAwarded?: boolean
     participantId?: boolean
+    sessionId?: boolean
     questionId?: boolean
     selectedOptionId?: boolean
     selectedOptionIds?: boolean
     textResponse?: boolean
     responseJson?: boolean
-    answeredAt?: boolean
-    participant?: boolean | GameParticipantDefaultArgs<ExtArgs>
+    submittedAt?: boolean
+    participant?: boolean | GameSessionParticipantDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
-    selectedOption?: boolean | ParticipantAnswer$selectedOptionArgs<ExtArgs>
-  }, ExtArgs["result"]["participantAnswer"]>
+    selectedOption?: boolean | GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>
+  }, ExtArgs["result"]["gameSessionParticipantAnswer"]>
 
-  export type ParticipantAnswerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type GameSessionParticipantAnswerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     isCorrect?: boolean
-    pointsEarned?: boolean
-    timeToAnswer?: boolean
+    pointsAwarded?: boolean
     participantId?: boolean
+    sessionId?: boolean
     questionId?: boolean
     selectedOptionId?: boolean
     selectedOptionIds?: boolean
     textResponse?: boolean
     responseJson?: boolean
-    answeredAt?: boolean
-    participant?: boolean | GameParticipantDefaultArgs<ExtArgs>
+    submittedAt?: boolean
+    participant?: boolean | GameSessionParticipantDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
-    selectedOption?: boolean | ParticipantAnswer$selectedOptionArgs<ExtArgs>
-  }, ExtArgs["result"]["participantAnswer"]>
+    selectedOption?: boolean | GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>
+  }, ExtArgs["result"]["gameSessionParticipantAnswer"]>
 
-  export type ParticipantAnswerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type GameSessionParticipantAnswerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     isCorrect?: boolean
-    pointsEarned?: boolean
-    timeToAnswer?: boolean
+    pointsAwarded?: boolean
     participantId?: boolean
+    sessionId?: boolean
     questionId?: boolean
     selectedOptionId?: boolean
     selectedOptionIds?: boolean
     textResponse?: boolean
     responseJson?: boolean
-    answeredAt?: boolean
-    participant?: boolean | GameParticipantDefaultArgs<ExtArgs>
+    submittedAt?: boolean
+    participant?: boolean | GameSessionParticipantDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
-    selectedOption?: boolean | ParticipantAnswer$selectedOptionArgs<ExtArgs>
-  }, ExtArgs["result"]["participantAnswer"]>
+    selectedOption?: boolean | GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>
+  }, ExtArgs["result"]["gameSessionParticipantAnswer"]>
 
-  export type ParticipantAnswerSelectScalar = {
+  export type GameSessionParticipantAnswerSelectScalar = {
     id?: boolean
     isCorrect?: boolean
-    pointsEarned?: boolean
-    timeToAnswer?: boolean
+    pointsAwarded?: boolean
     participantId?: boolean
+    sessionId?: boolean
     questionId?: boolean
     selectedOptionId?: boolean
     selectedOptionIds?: boolean
     textResponse?: boolean
     responseJson?: boolean
-    answeredAt?: boolean
+    submittedAt?: boolean
   }
 
-  export type ParticipantAnswerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "isCorrect" | "pointsEarned" | "timeToAnswer" | "participantId" | "questionId" | "selectedOptionId" | "selectedOptionIds" | "textResponse" | "responseJson" | "answeredAt", ExtArgs["result"]["participantAnswer"]>
-  export type ParticipantAnswerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    participant?: boolean | GameParticipantDefaultArgs<ExtArgs>
+  export type GameSessionParticipantAnswerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "isCorrect" | "pointsAwarded" | "participantId" | "sessionId" | "questionId" | "selectedOptionId" | "selectedOptionIds" | "textResponse" | "responseJson" | "submittedAt", ExtArgs["result"]["gameSessionParticipantAnswer"]>
+  export type GameSessionParticipantAnswerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    participant?: boolean | GameSessionParticipantDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
-    selectedOption?: boolean | ParticipantAnswer$selectedOptionArgs<ExtArgs>
+    selectedOption?: boolean | GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>
   }
-  export type ParticipantAnswerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    participant?: boolean | GameParticipantDefaultArgs<ExtArgs>
+  export type GameSessionParticipantAnswerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    participant?: boolean | GameSessionParticipantDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
-    selectedOption?: boolean | ParticipantAnswer$selectedOptionArgs<ExtArgs>
+    selectedOption?: boolean | GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>
   }
-  export type ParticipantAnswerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    participant?: boolean | GameParticipantDefaultArgs<ExtArgs>
+  export type GameSessionParticipantAnswerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    participant?: boolean | GameSessionParticipantDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
-    selectedOption?: boolean | ParticipantAnswer$selectedOptionArgs<ExtArgs>
+    selectedOption?: boolean | GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>
   }
 
-  export type $ParticipantAnswerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ParticipantAnswer"
+  export type $GameSessionParticipantAnswerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GameSessionParticipantAnswer"
     objects: {
-      participant: Prisma.$GameParticipantPayload<ExtArgs>
+      participant: Prisma.$GameSessionParticipantPayload<ExtArgs>
       question: Prisma.$QuestionPayload<ExtArgs>
       selectedOption: Prisma.$AnswerOptionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       isCorrect: boolean
-      pointsEarned: number
-      timeToAnswer: number | null
+      pointsAwarded: number
       participantId: string
+      sessionId: string
       questionId: string
       selectedOptionId: string | null
       selectedOptionIds: string[]
       textResponse: string | null
       responseJson: Prisma.JsonValue | null
-      answeredAt: Date
-    }, ExtArgs["result"]["participantAnswer"]>
+      submittedAt: Date
+    }, ExtArgs["result"]["gameSessionParticipantAnswer"]>
     composites: {}
   }
 
-  type ParticipantAnswerGetPayload<S extends boolean | null | undefined | ParticipantAnswerDefaultArgs> = $Result.GetResult<Prisma.$ParticipantAnswerPayload, S>
+  type GameSessionParticipantAnswerGetPayload<S extends boolean | null | undefined | GameSessionParticipantAnswerDefaultArgs> = $Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload, S>
 
-  type ParticipantAnswerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<ParticipantAnswerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: ParticipantAnswerCountAggregateInputType | true
+  type GameSessionParticipantAnswerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GameSessionParticipantAnswerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GameSessionParticipantAnswerCountAggregateInputType | true
     }
 
-  export interface ParticipantAnswerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ParticipantAnswer'], meta: { name: 'ParticipantAnswer' } }
+  export interface GameSessionParticipantAnswerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GameSessionParticipantAnswer'], meta: { name: 'GameSessionParticipantAnswer' } }
     /**
-     * Find zero or one ParticipantAnswer that matches the filter.
-     * @param {ParticipantAnswerFindUniqueArgs} args - Arguments to find a ParticipantAnswer
+     * Find zero or one GameSessionParticipantAnswer that matches the filter.
+     * @param {GameSessionParticipantAnswerFindUniqueArgs} args - Arguments to find a GameSessionParticipantAnswer
      * @example
-     * // Get one ParticipantAnswer
-     * const participantAnswer = await prisma.participantAnswer.findUnique({
+     * // Get one GameSessionParticipantAnswer
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends ParticipantAnswerFindUniqueArgs>(args: SelectSubset<T, ParticipantAnswerFindUniqueArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends GameSessionParticipantAnswerFindUniqueArgs>(args: SelectSubset<T, GameSessionParticipantAnswerFindUniqueArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one ParticipantAnswer that matches the filter or throw an error with `error.code='P2025'`
+     * Find one GameSessionParticipantAnswer that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {ParticipantAnswerFindUniqueOrThrowArgs} args - Arguments to find a ParticipantAnswer
+     * @param {GameSessionParticipantAnswerFindUniqueOrThrowArgs} args - Arguments to find a GameSessionParticipantAnswer
      * @example
-     * // Get one ParticipantAnswer
-     * const participantAnswer = await prisma.participantAnswer.findUniqueOrThrow({
+     * // Get one GameSessionParticipantAnswer
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ParticipantAnswerFindUniqueOrThrowArgs>(args: SelectSubset<T, ParticipantAnswerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends GameSessionParticipantAnswerFindUniqueOrThrowArgs>(args: SelectSubset<T, GameSessionParticipantAnswerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ParticipantAnswer that matches the filter.
+     * Find the first GameSessionParticipantAnswer that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerFindFirstArgs} args - Arguments to find a ParticipantAnswer
+     * @param {GameSessionParticipantAnswerFindFirstArgs} args - Arguments to find a GameSessionParticipantAnswer
      * @example
-     * // Get one ParticipantAnswer
-     * const participantAnswer = await prisma.participantAnswer.findFirst({
+     * // Get one GameSessionParticipantAnswer
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends ParticipantAnswerFindFirstArgs>(args?: SelectSubset<T, ParticipantAnswerFindFirstArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends GameSessionParticipantAnswerFindFirstArgs>(args?: SelectSubset<T, GameSessionParticipantAnswerFindFirstArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first ParticipantAnswer that matches the filter or
+     * Find the first GameSessionParticipantAnswer that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerFindFirstOrThrowArgs} args - Arguments to find a ParticipantAnswer
+     * @param {GameSessionParticipantAnswerFindFirstOrThrowArgs} args - Arguments to find a GameSessionParticipantAnswer
      * @example
-     * // Get one ParticipantAnswer
-     * const participantAnswer = await prisma.participantAnswer.findFirstOrThrow({
+     * // Get one GameSessionParticipantAnswer
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends ParticipantAnswerFindFirstOrThrowArgs>(args?: SelectSubset<T, ParticipantAnswerFindFirstOrThrowArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends GameSessionParticipantAnswerFindFirstOrThrowArgs>(args?: SelectSubset<T, GameSessionParticipantAnswerFindFirstOrThrowArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more ParticipantAnswers that matches the filter.
+     * Find zero or more GameSessionParticipantAnswers that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {GameSessionParticipantAnswerFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all ParticipantAnswers
-     * const participantAnswers = await prisma.participantAnswer.findMany()
+     * // Get all GameSessionParticipantAnswers
+     * const gameSessionParticipantAnswers = await prisma.gameSessionParticipantAnswer.findMany()
      * 
-     * // Get first 10 ParticipantAnswers
-     * const participantAnswers = await prisma.participantAnswer.findMany({ take: 10 })
+     * // Get first 10 GameSessionParticipantAnswers
+     * const gameSessionParticipantAnswers = await prisma.gameSessionParticipantAnswer.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const participantAnswerWithIdOnly = await prisma.participantAnswer.findMany({ select: { id: true } })
+     * const gameSessionParticipantAnswerWithIdOnly = await prisma.gameSessionParticipantAnswer.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ParticipantAnswerFindManyArgs>(args?: SelectSubset<T, ParticipantAnswerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends GameSessionParticipantAnswerFindManyArgs>(args?: SelectSubset<T, GameSessionParticipantAnswerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a ParticipantAnswer.
-     * @param {ParticipantAnswerCreateArgs} args - Arguments to create a ParticipantAnswer.
+     * Create a GameSessionParticipantAnswer.
+     * @param {GameSessionParticipantAnswerCreateArgs} args - Arguments to create a GameSessionParticipantAnswer.
      * @example
-     * // Create one ParticipantAnswer
-     * const ParticipantAnswer = await prisma.participantAnswer.create({
+     * // Create one GameSessionParticipantAnswer
+     * const GameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.create({
      *   data: {
-     *     // ... data to create a ParticipantAnswer
+     *     // ... data to create a GameSessionParticipantAnswer
      *   }
      * })
      * 
      */
-    create<T extends ParticipantAnswerCreateArgs>(args: SelectSubset<T, ParticipantAnswerCreateArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends GameSessionParticipantAnswerCreateArgs>(args: SelectSubset<T, GameSessionParticipantAnswerCreateArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many ParticipantAnswers.
-     * @param {ParticipantAnswerCreateManyArgs} args - Arguments to create many ParticipantAnswers.
+     * Create many GameSessionParticipantAnswers.
+     * @param {GameSessionParticipantAnswerCreateManyArgs} args - Arguments to create many GameSessionParticipantAnswers.
      * @example
-     * // Create many ParticipantAnswers
-     * const participantAnswer = await prisma.participantAnswer.createMany({
+     * // Create many GameSessionParticipantAnswers
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends ParticipantAnswerCreateManyArgs>(args?: SelectSubset<T, ParticipantAnswerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends GameSessionParticipantAnswerCreateManyArgs>(args?: SelectSubset<T, GameSessionParticipantAnswerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many ParticipantAnswers and returns the data saved in the database.
-     * @param {ParticipantAnswerCreateManyAndReturnArgs} args - Arguments to create many ParticipantAnswers.
+     * Create many GameSessionParticipantAnswers and returns the data saved in the database.
+     * @param {GameSessionParticipantAnswerCreateManyAndReturnArgs} args - Arguments to create many GameSessionParticipantAnswers.
      * @example
-     * // Create many ParticipantAnswers
-     * const participantAnswer = await prisma.participantAnswer.createManyAndReturn({
+     * // Create many GameSessionParticipantAnswers
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many ParticipantAnswers and only return the `id`
-     * const participantAnswerWithIdOnly = await prisma.participantAnswer.createManyAndReturn({
+     * // Create many GameSessionParticipantAnswers and only return the `id`
+     * const gameSessionParticipantAnswerWithIdOnly = await prisma.gameSessionParticipantAnswer.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -13786,28 +12696,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends ParticipantAnswerCreateManyAndReturnArgs>(args?: SelectSubset<T, ParticipantAnswerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends GameSessionParticipantAnswerCreateManyAndReturnArgs>(args?: SelectSubset<T, GameSessionParticipantAnswerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a ParticipantAnswer.
-     * @param {ParticipantAnswerDeleteArgs} args - Arguments to delete one ParticipantAnswer.
+     * Delete a GameSessionParticipantAnswer.
+     * @param {GameSessionParticipantAnswerDeleteArgs} args - Arguments to delete one GameSessionParticipantAnswer.
      * @example
-     * // Delete one ParticipantAnswer
-     * const ParticipantAnswer = await prisma.participantAnswer.delete({
+     * // Delete one GameSessionParticipantAnswer
+     * const GameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.delete({
      *   where: {
-     *     // ... filter to delete one ParticipantAnswer
+     *     // ... filter to delete one GameSessionParticipantAnswer
      *   }
      * })
      * 
      */
-    delete<T extends ParticipantAnswerDeleteArgs>(args: SelectSubset<T, ParticipantAnswerDeleteArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends GameSessionParticipantAnswerDeleteArgs>(args: SelectSubset<T, GameSessionParticipantAnswerDeleteArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one ParticipantAnswer.
-     * @param {ParticipantAnswerUpdateArgs} args - Arguments to update one ParticipantAnswer.
+     * Update one GameSessionParticipantAnswer.
+     * @param {GameSessionParticipantAnswerUpdateArgs} args - Arguments to update one GameSessionParticipantAnswer.
      * @example
-     * // Update one ParticipantAnswer
-     * const participantAnswer = await prisma.participantAnswer.update({
+     * // Update one GameSessionParticipantAnswer
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -13817,30 +12727,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ParticipantAnswerUpdateArgs>(args: SelectSubset<T, ParticipantAnswerUpdateArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends GameSessionParticipantAnswerUpdateArgs>(args: SelectSubset<T, GameSessionParticipantAnswerUpdateArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more ParticipantAnswers.
-     * @param {ParticipantAnswerDeleteManyArgs} args - Arguments to filter ParticipantAnswers to delete.
+     * Delete zero or more GameSessionParticipantAnswers.
+     * @param {GameSessionParticipantAnswerDeleteManyArgs} args - Arguments to filter GameSessionParticipantAnswers to delete.
      * @example
-     * // Delete a few ParticipantAnswers
-     * const { count } = await prisma.participantAnswer.deleteMany({
+     * // Delete a few GameSessionParticipantAnswers
+     * const { count } = await prisma.gameSessionParticipantAnswer.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends ParticipantAnswerDeleteManyArgs>(args?: SelectSubset<T, ParticipantAnswerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends GameSessionParticipantAnswerDeleteManyArgs>(args?: SelectSubset<T, GameSessionParticipantAnswerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ParticipantAnswers.
+     * Update zero or more GameSessionParticipantAnswers.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {GameSessionParticipantAnswerUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many ParticipantAnswers
-     * const participantAnswer = await prisma.participantAnswer.updateMany({
+     * // Update many GameSessionParticipantAnswers
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -13850,14 +12760,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends ParticipantAnswerUpdateManyArgs>(args: SelectSubset<T, ParticipantAnswerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends GameSessionParticipantAnswerUpdateManyArgs>(args: SelectSubset<T, GameSessionParticipantAnswerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ParticipantAnswers and returns the data updated in the database.
-     * @param {ParticipantAnswerUpdateManyAndReturnArgs} args - Arguments to update many ParticipantAnswers.
+     * Update zero or more GameSessionParticipantAnswers and returns the data updated in the database.
+     * @param {GameSessionParticipantAnswerUpdateManyAndReturnArgs} args - Arguments to update many GameSessionParticipantAnswers.
      * @example
-     * // Update many ParticipantAnswers
-     * const participantAnswer = await prisma.participantAnswer.updateManyAndReturn({
+     * // Update many GameSessionParticipantAnswers
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -13866,8 +12776,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ParticipantAnswers and only return the `id`
-     * const participantAnswerWithIdOnly = await prisma.participantAnswer.updateManyAndReturn({
+     * // Update zero or more GameSessionParticipantAnswers and only return the `id`
+     * const gameSessionParticipantAnswerWithIdOnly = await prisma.gameSessionParticipantAnswer.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -13880,56 +12790,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends ParticipantAnswerUpdateManyAndReturnArgs>(args: SelectSubset<T, ParticipantAnswerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends GameSessionParticipantAnswerUpdateManyAndReturnArgs>(args: SelectSubset<T, GameSessionParticipantAnswerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one ParticipantAnswer.
-     * @param {ParticipantAnswerUpsertArgs} args - Arguments to update or create a ParticipantAnswer.
+     * Create or update one GameSessionParticipantAnswer.
+     * @param {GameSessionParticipantAnswerUpsertArgs} args - Arguments to update or create a GameSessionParticipantAnswer.
      * @example
-     * // Update or create a ParticipantAnswer
-     * const participantAnswer = await prisma.participantAnswer.upsert({
+     * // Update or create a GameSessionParticipantAnswer
+     * const gameSessionParticipantAnswer = await prisma.gameSessionParticipantAnswer.upsert({
      *   create: {
-     *     // ... data to create a ParticipantAnswer
+     *     // ... data to create a GameSessionParticipantAnswer
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the ParticipantAnswer we want to update
+     *     // ... the filter for the GameSessionParticipantAnswer we want to update
      *   }
      * })
      */
-    upsert<T extends ParticipantAnswerUpsertArgs>(args: SelectSubset<T, ParticipantAnswerUpsertArgs<ExtArgs>>): Prisma__ParticipantAnswerClient<$Result.GetResult<Prisma.$ParticipantAnswerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends GameSessionParticipantAnswerUpsertArgs>(args: SelectSubset<T, GameSessionParticipantAnswerUpsertArgs<ExtArgs>>): Prisma__GameSessionParticipantAnswerClient<$Result.GetResult<Prisma.$GameSessionParticipantAnswerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of ParticipantAnswers.
+     * Count the number of GameSessionParticipantAnswers.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerCountArgs} args - Arguments to filter ParticipantAnswers to count.
+     * @param {GameSessionParticipantAnswerCountArgs} args - Arguments to filter GameSessionParticipantAnswers to count.
      * @example
-     * // Count the number of ParticipantAnswers
-     * const count = await prisma.participantAnswer.count({
+     * // Count the number of GameSessionParticipantAnswers
+     * const count = await prisma.gameSessionParticipantAnswer.count({
      *   where: {
-     *     // ... the filter for the ParticipantAnswers we want to count
+     *     // ... the filter for the GameSessionParticipantAnswers we want to count
      *   }
      * })
     **/
-    count<T extends ParticipantAnswerCountArgs>(
-      args?: Subset<T, ParticipantAnswerCountArgs>,
+    count<T extends GameSessionParticipantAnswerCountArgs>(
+      args?: Subset<T, GameSessionParticipantAnswerCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], ParticipantAnswerCountAggregateOutputType>
+          : GetScalarType<T['select'], GameSessionParticipantAnswerCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a ParticipantAnswer.
+     * Allows you to perform aggregations operations on a GameSessionParticipantAnswer.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {GameSessionParticipantAnswerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -13949,13 +12859,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends ParticipantAnswerAggregateArgs>(args: Subset<T, ParticipantAnswerAggregateArgs>): Prisma.PrismaPromise<GetParticipantAnswerAggregateType<T>>
+    aggregate<T extends GameSessionParticipantAnswerAggregateArgs>(args: Subset<T, GameSessionParticipantAnswerAggregateArgs>): Prisma.PrismaPromise<GetGameSessionParticipantAnswerAggregateType<T>>
 
     /**
-     * Group by ParticipantAnswer.
+     * Group by GameSessionParticipantAnswer.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ParticipantAnswerGroupByArgs} args - Group by arguments.
+     * @param {GameSessionParticipantAnswerGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -13970,14 +12880,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends ParticipantAnswerGroupByArgs,
+      T extends GameSessionParticipantAnswerGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ParticipantAnswerGroupByArgs['orderBy'] }
-        : { orderBy?: ParticipantAnswerGroupByArgs['orderBy'] },
+        ? { orderBy: GameSessionParticipantAnswerGroupByArgs['orderBy'] }
+        : { orderBy?: GameSessionParticipantAnswerGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -14026,24 +12936,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, ParticipantAnswerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetParticipantAnswerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, GameSessionParticipantAnswerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGameSessionParticipantAnswerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the ParticipantAnswer model
+   * Fields of the GameSessionParticipantAnswer model
    */
-  readonly fields: ParticipantAnswerFieldRefs;
+  readonly fields: GameSessionParticipantAnswerFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for ParticipantAnswer.
+   * The delegate class that acts as a "Promise-like" for GameSessionParticipantAnswer.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ParticipantAnswerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__GameSessionParticipantAnswerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    participant<T extends GameParticipantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GameParticipantDefaultArgs<ExtArgs>>): Prisma__GameParticipantClient<$Result.GetResult<Prisma.$GameParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    participant<T extends GameSessionParticipantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GameSessionParticipantDefaultArgs<ExtArgs>>): Prisma__GameSessionParticipantClient<$Result.GetResult<Prisma.$GameSessionParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     question<T extends QuestionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, QuestionDefaultArgs<ExtArgs>>): Prisma__QuestionClient<$Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    selectedOption<T extends ParticipantAnswer$selectedOptionArgs<ExtArgs> = {}>(args?: Subset<T, ParticipantAnswer$selectedOptionArgs<ExtArgs>>): Prisma__AnswerOptionClient<$Result.GetResult<Prisma.$AnswerOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    selectedOption<T extends GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs> = {}>(args?: Subset<T, GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs>>): Prisma__AnswerOptionClient<$Result.GetResult<Prisma.$AnswerOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14070,419 +12980,419 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the ParticipantAnswer model
+   * Fields of the GameSessionParticipantAnswer model
    */
-  interface ParticipantAnswerFieldRefs {
-    readonly id: FieldRef<"ParticipantAnswer", 'String'>
-    readonly isCorrect: FieldRef<"ParticipantAnswer", 'Boolean'>
-    readonly pointsEarned: FieldRef<"ParticipantAnswer", 'Int'>
-    readonly timeToAnswer: FieldRef<"ParticipantAnswer", 'Int'>
-    readonly participantId: FieldRef<"ParticipantAnswer", 'String'>
-    readonly questionId: FieldRef<"ParticipantAnswer", 'String'>
-    readonly selectedOptionId: FieldRef<"ParticipantAnswer", 'String'>
-    readonly selectedOptionIds: FieldRef<"ParticipantAnswer", 'String[]'>
-    readonly textResponse: FieldRef<"ParticipantAnswer", 'String'>
-    readonly responseJson: FieldRef<"ParticipantAnswer", 'Json'>
-    readonly answeredAt: FieldRef<"ParticipantAnswer", 'DateTime'>
+  interface GameSessionParticipantAnswerFieldRefs {
+    readonly id: FieldRef<"GameSessionParticipantAnswer", 'String'>
+    readonly isCorrect: FieldRef<"GameSessionParticipantAnswer", 'Boolean'>
+    readonly pointsAwarded: FieldRef<"GameSessionParticipantAnswer", 'Int'>
+    readonly participantId: FieldRef<"GameSessionParticipantAnswer", 'String'>
+    readonly sessionId: FieldRef<"GameSessionParticipantAnswer", 'String'>
+    readonly questionId: FieldRef<"GameSessionParticipantAnswer", 'String'>
+    readonly selectedOptionId: FieldRef<"GameSessionParticipantAnswer", 'String'>
+    readonly selectedOptionIds: FieldRef<"GameSessionParticipantAnswer", 'String[]'>
+    readonly textResponse: FieldRef<"GameSessionParticipantAnswer", 'String'>
+    readonly responseJson: FieldRef<"GameSessionParticipantAnswer", 'Json'>
+    readonly submittedAt: FieldRef<"GameSessionParticipantAnswer", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * ParticipantAnswer findUnique
+   * GameSessionParticipantAnswer findUnique
    */
-  export type ParticipantAnswerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * Filter, which ParticipantAnswer to fetch.
+     * Filter, which GameSessionParticipantAnswer to fetch.
      */
-    where: ParticipantAnswerWhereUniqueInput
+    where: GameSessionParticipantAnswerWhereUniqueInput
   }
 
   /**
-   * ParticipantAnswer findUniqueOrThrow
+   * GameSessionParticipantAnswer findUniqueOrThrow
    */
-  export type ParticipantAnswerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * Filter, which ParticipantAnswer to fetch.
+     * Filter, which GameSessionParticipantAnswer to fetch.
      */
-    where: ParticipantAnswerWhereUniqueInput
+    where: GameSessionParticipantAnswerWhereUniqueInput
   }
 
   /**
-   * ParticipantAnswer findFirst
+   * GameSessionParticipantAnswer findFirst
    */
-  export type ParticipantAnswerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * Filter, which ParticipantAnswer to fetch.
+     * Filter, which GameSessionParticipantAnswer to fetch.
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ParticipantAnswers to fetch.
+     * Determine the order of GameSessionParticipantAnswers to fetch.
      */
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ParticipantAnswers.
+     * Sets the position for searching for GameSessionParticipantAnswers.
      */
-    cursor?: ParticipantAnswerWhereUniqueInput
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ParticipantAnswers from the position of the cursor.
+     * Take `±n` GameSessionParticipantAnswers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ParticipantAnswers.
+     * Skip the first `n` GameSessionParticipantAnswers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ParticipantAnswers.
+     * Filter by unique combinations of GameSessionParticipantAnswers.
      */
-    distinct?: ParticipantAnswerScalarFieldEnum | ParticipantAnswerScalarFieldEnum[]
+    distinct?: GameSessionParticipantAnswerScalarFieldEnum | GameSessionParticipantAnswerScalarFieldEnum[]
   }
 
   /**
-   * ParticipantAnswer findFirstOrThrow
+   * GameSessionParticipantAnswer findFirstOrThrow
    */
-  export type ParticipantAnswerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * Filter, which ParticipantAnswer to fetch.
+     * Filter, which GameSessionParticipantAnswer to fetch.
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ParticipantAnswers to fetch.
+     * Determine the order of GameSessionParticipantAnswers to fetch.
      */
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ParticipantAnswers.
+     * Sets the position for searching for GameSessionParticipantAnswers.
      */
-    cursor?: ParticipantAnswerWhereUniqueInput
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ParticipantAnswers from the position of the cursor.
+     * Take `±n` GameSessionParticipantAnswers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ParticipantAnswers.
+     * Skip the first `n` GameSessionParticipantAnswers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ParticipantAnswers.
+     * Filter by unique combinations of GameSessionParticipantAnswers.
      */
-    distinct?: ParticipantAnswerScalarFieldEnum | ParticipantAnswerScalarFieldEnum[]
+    distinct?: GameSessionParticipantAnswerScalarFieldEnum | GameSessionParticipantAnswerScalarFieldEnum[]
   }
 
   /**
-   * ParticipantAnswer findMany
+   * GameSessionParticipantAnswer findMany
    */
-  export type ParticipantAnswerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * Filter, which ParticipantAnswers to fetch.
+     * Filter, which GameSessionParticipantAnswers to fetch.
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ParticipantAnswers to fetch.
+     * Determine the order of GameSessionParticipantAnswers to fetch.
      */
-    orderBy?: ParticipantAnswerOrderByWithRelationInput | ParticipantAnswerOrderByWithRelationInput[]
+    orderBy?: GameSessionParticipantAnswerOrderByWithRelationInput | GameSessionParticipantAnswerOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing ParticipantAnswers.
+     * Sets the position for listing GameSessionParticipantAnswers.
      */
-    cursor?: ParticipantAnswerWhereUniqueInput
+    cursor?: GameSessionParticipantAnswerWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ParticipantAnswers from the position of the cursor.
+     * Take `±n` GameSessionParticipantAnswers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ParticipantAnswers.
+     * Skip the first `n` GameSessionParticipantAnswers.
      */
     skip?: number
-    distinct?: ParticipantAnswerScalarFieldEnum | ParticipantAnswerScalarFieldEnum[]
+    distinct?: GameSessionParticipantAnswerScalarFieldEnum | GameSessionParticipantAnswerScalarFieldEnum[]
   }
 
   /**
-   * ParticipantAnswer create
+   * GameSessionParticipantAnswer create
    */
-  export type ParticipantAnswerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * The data needed to create a ParticipantAnswer.
+     * The data needed to create a GameSessionParticipantAnswer.
      */
-    data: XOR<ParticipantAnswerCreateInput, ParticipantAnswerUncheckedCreateInput>
+    data: XOR<GameSessionParticipantAnswerCreateInput, GameSessionParticipantAnswerUncheckedCreateInput>
   }
 
   /**
-   * ParticipantAnswer createMany
+   * GameSessionParticipantAnswer createMany
    */
-  export type ParticipantAnswerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many ParticipantAnswers.
+     * The data used to create many GameSessionParticipantAnswers.
      */
-    data: ParticipantAnswerCreateManyInput | ParticipantAnswerCreateManyInput[]
+    data: GameSessionParticipantAnswerCreateManyInput | GameSessionParticipantAnswerCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * ParticipantAnswer createManyAndReturn
+   * GameSessionParticipantAnswer createManyAndReturn
    */
-  export type ParticipantAnswerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelectCreateManyAndReturn<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
-     * The data used to create many ParticipantAnswers.
+     * The data used to create many GameSessionParticipantAnswers.
      */
-    data: ParticipantAnswerCreateManyInput | ParticipantAnswerCreateManyInput[]
+    data: GameSessionParticipantAnswerCreateManyInput | GameSessionParticipantAnswerCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: GameSessionParticipantAnswerIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ParticipantAnswer update
+   * GameSessionParticipantAnswer update
    */
-  export type ParticipantAnswerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * The data needed to update a ParticipantAnswer.
+     * The data needed to update a GameSessionParticipantAnswer.
      */
-    data: XOR<ParticipantAnswerUpdateInput, ParticipantAnswerUncheckedUpdateInput>
+    data: XOR<GameSessionParticipantAnswerUpdateInput, GameSessionParticipantAnswerUncheckedUpdateInput>
     /**
-     * Choose, which ParticipantAnswer to update.
+     * Choose, which GameSessionParticipantAnswer to update.
      */
-    where: ParticipantAnswerWhereUniqueInput
+    where: GameSessionParticipantAnswerWhereUniqueInput
   }
 
   /**
-   * ParticipantAnswer updateMany
+   * GameSessionParticipantAnswer updateMany
    */
-  export type ParticipantAnswerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update ParticipantAnswers.
+     * The data used to update GameSessionParticipantAnswers.
      */
-    data: XOR<ParticipantAnswerUpdateManyMutationInput, ParticipantAnswerUncheckedUpdateManyInput>
+    data: XOR<GameSessionParticipantAnswerUpdateManyMutationInput, GameSessionParticipantAnswerUncheckedUpdateManyInput>
     /**
-     * Filter which ParticipantAnswers to update
+     * Filter which GameSessionParticipantAnswers to update
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
-     * Limit how many ParticipantAnswers to update.
+     * Limit how many GameSessionParticipantAnswers to update.
      */
     limit?: number
   }
 
   /**
-   * ParticipantAnswer updateManyAndReturn
+   * GameSessionParticipantAnswer updateManyAndReturn
    */
-  export type ParticipantAnswerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
-     * The data used to update ParticipantAnswers.
+     * The data used to update GameSessionParticipantAnswers.
      */
-    data: XOR<ParticipantAnswerUpdateManyMutationInput, ParticipantAnswerUncheckedUpdateManyInput>
+    data: XOR<GameSessionParticipantAnswerUpdateManyMutationInput, GameSessionParticipantAnswerUncheckedUpdateManyInput>
     /**
-     * Filter which ParticipantAnswers to update
+     * Filter which GameSessionParticipantAnswers to update
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
-     * Limit how many ParticipantAnswers to update.
+     * Limit how many GameSessionParticipantAnswers to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: GameSessionParticipantAnswerIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * ParticipantAnswer upsert
+   * GameSessionParticipantAnswer upsert
    */
-  export type ParticipantAnswerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * The filter to search for the ParticipantAnswer to update in case it exists.
+     * The filter to search for the GameSessionParticipantAnswer to update in case it exists.
      */
-    where: ParticipantAnswerWhereUniqueInput
+    where: GameSessionParticipantAnswerWhereUniqueInput
     /**
-     * In case the ParticipantAnswer found by the `where` argument doesn't exist, create a new ParticipantAnswer with this data.
+     * In case the GameSessionParticipantAnswer found by the `where` argument doesn't exist, create a new GameSessionParticipantAnswer with this data.
      */
-    create: XOR<ParticipantAnswerCreateInput, ParticipantAnswerUncheckedCreateInput>
+    create: XOR<GameSessionParticipantAnswerCreateInput, GameSessionParticipantAnswerUncheckedCreateInput>
     /**
-     * In case the ParticipantAnswer was found with the provided `where` argument, update it with this data.
+     * In case the GameSessionParticipantAnswer was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<ParticipantAnswerUpdateInput, ParticipantAnswerUncheckedUpdateInput>
+    update: XOR<GameSessionParticipantAnswerUpdateInput, GameSessionParticipantAnswerUncheckedUpdateInput>
   }
 
   /**
-   * ParticipantAnswer delete
+   * GameSessionParticipantAnswer delete
    */
-  export type ParticipantAnswerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
     /**
-     * Filter which ParticipantAnswer to delete.
+     * Filter which GameSessionParticipantAnswer to delete.
      */
-    where: ParticipantAnswerWhereUniqueInput
+    where: GameSessionParticipantAnswerWhereUniqueInput
   }
 
   /**
-   * ParticipantAnswer deleteMany
+   * GameSessionParticipantAnswer deleteMany
    */
-  export type ParticipantAnswerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ParticipantAnswers to delete
+     * Filter which GameSessionParticipantAnswers to delete
      */
-    where?: ParticipantAnswerWhereInput
+    where?: GameSessionParticipantAnswerWhereInput
     /**
-     * Limit how many ParticipantAnswers to delete.
+     * Limit how many GameSessionParticipantAnswers to delete.
      */
     limit?: number
   }
 
   /**
-   * ParticipantAnswer.selectedOption
+   * GameSessionParticipantAnswer.selectedOption
    */
-  export type ParticipantAnswer$selectedOptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswer$selectedOptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the AnswerOption
      */
@@ -14499,21 +13409,21 @@ export namespace Prisma {
   }
 
   /**
-   * ParticipantAnswer without action
+   * GameSessionParticipantAnswer without action
    */
-  export type ParticipantAnswerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type GameSessionParticipantAnswerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ParticipantAnswer
+     * Select specific fields to fetch from the GameSessionParticipantAnswer
      */
-    select?: ParticipantAnswerSelect<ExtArgs> | null
+    select?: GameSessionParticipantAnswerSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the ParticipantAnswer
+     * Omit specific fields from the GameSessionParticipantAnswer
      */
-    omit?: ParticipantAnswerOmit<ExtArgs> | null
+    omit?: GameSessionParticipantAnswerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ParticipantAnswerInclude<ExtArgs> | null
+    include?: GameSessionParticipantAnswerInclude<ExtArgs> | null
   }
 
 
@@ -19089,60 +17999,57 @@ export namespace Prisma {
   export const GameSessionScalarFieldEnum: {
     id: 'id',
     roomCode: 'roomCode',
+    roomName: 'roomName',
     status: 'status',
+    pace: 'pace',
+    timePerQuestion: 'timePerQuestion',
     currentQuestionIndex: 'currentQuestionIndex',
-    isPublic: 'isPublic',
+    maxPlayers: 'maxPlayers',
+    playersJoined: 'playersJoined',
+    quizName: 'quizName',
+    hostName: 'hostName',
     quizId: 'quizId',
     hostId: 'hostId',
-    startedAt: 'startedAt',
-    endedAt: 'endedAt',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    startedAt: 'startedAt',
+    endedAt: 'endedAt'
   };
 
   export type GameSessionScalarFieldEnum = (typeof GameSessionScalarFieldEnum)[keyof typeof GameSessionScalarFieldEnum]
 
 
-  export const GameSettingsScalarFieldEnum: {
+  export const GameSessionParticipantScalarFieldEnum: {
     id: 'id',
-    numQuestions: 'numQuestions',
-    timerPerQuestion: 'timerPerQuestion',
-    maxPlayers: 'maxPlayers',
-    gameSessionId: 'gameSessionId'
-  };
-
-  export type GameSettingsScalarFieldEnum = (typeof GameSettingsScalarFieldEnum)[keyof typeof GameSettingsScalarFieldEnum]
-
-
-  export const GameParticipantScalarFieldEnum: {
-    id: 'id',
+    participantName: 'participantName',
+    avatar: 'avatar',
     score: 'score',
     streak: 'streak',
     rank: 'rank',
-    gameSessionId: 'gameSessionId',
+    isConnected: 'isConnected',
+    sessionId: 'sessionId',
     userId: 'userId',
     joinedAt: 'joinedAt',
     updatedAt: 'updatedAt'
   };
 
-  export type GameParticipantScalarFieldEnum = (typeof GameParticipantScalarFieldEnum)[keyof typeof GameParticipantScalarFieldEnum]
+  export type GameSessionParticipantScalarFieldEnum = (typeof GameSessionParticipantScalarFieldEnum)[keyof typeof GameSessionParticipantScalarFieldEnum]
 
 
-  export const ParticipantAnswerScalarFieldEnum: {
+  export const GameSessionParticipantAnswerScalarFieldEnum: {
     id: 'id',
     isCorrect: 'isCorrect',
-    pointsEarned: 'pointsEarned',
-    timeToAnswer: 'timeToAnswer',
+    pointsAwarded: 'pointsAwarded',
     participantId: 'participantId',
+    sessionId: 'sessionId',
     questionId: 'questionId',
     selectedOptionId: 'selectedOptionId',
     selectedOptionIds: 'selectedOptionIds',
     textResponse: 'textResponse',
     responseJson: 'responseJson',
-    answeredAt: 'answeredAt'
+    submittedAt: 'submittedAt'
   };
 
-  export type ParticipantAnswerScalarFieldEnum = (typeof ParticipantAnswerScalarFieldEnum)[keyof typeof ParticipantAnswerScalarFieldEnum]
+  export type GameSessionParticipantAnswerScalarFieldEnum = (typeof GameSessionParticipantAnswerScalarFieldEnum)[keyof typeof GameSessionParticipantAnswerScalarFieldEnum]
 
 
   export const QuizAttemptScalarFieldEnum: {
@@ -19350,6 +18257,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'GamePace'
+   */
+  export type EnumGamePaceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GamePace'>
+    
+
+
+  /**
+   * Reference to a field of type 'GamePace[]'
+   */
+  export type ListEnumGamePaceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GamePace[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -19405,7 +18326,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     quizzes?: QuizListRelationFilter
     hostedGameSessions?: GameSessionListRelationFilter
-    gameParticipations?: GameParticipantListRelationFilter
+    gameParticipations?: GameSessionParticipantListRelationFilter
     quizAttempts?: QuizAttemptListRelationFilter
     notificationPreference?: XOR<NotificationPreferenceNullableScalarRelationFilter, NotificationPreferenceWhereInput> | null
     privacySettings?: XOR<PrivacySettingsNullableScalarRelationFilter, PrivacySettingsWhereInput> | null
@@ -19434,7 +18355,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     quizzes?: QuizOrderByRelationAggregateInput
     hostedGameSessions?: GameSessionOrderByRelationAggregateInput
-    gameParticipations?: GameParticipantOrderByRelationAggregateInput
+    gameParticipations?: GameSessionParticipantOrderByRelationAggregateInput
     quizAttempts?: QuizAttemptOrderByRelationAggregateInput
     notificationPreference?: NotificationPreferenceOrderByWithRelationInput
     privacySettings?: PrivacySettingsOrderByWithRelationInput
@@ -19466,7 +18387,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     quizzes?: QuizListRelationFilter
     hostedGameSessions?: GameSessionListRelationFilter
-    gameParticipations?: GameParticipantListRelationFilter
+    gameParticipations?: GameSessionParticipantListRelationFilter
     quizAttempts?: QuizAttemptListRelationFilter
     notificationPreference?: XOR<NotificationPreferenceNullableScalarRelationFilter, NotificationPreferenceWhereInput> | null
     privacySettings?: XOR<PrivacySettingsNullableScalarRelationFilter, PrivacySettingsWhereInput> | null
@@ -19782,7 +18703,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Question"> | Date | string
     quiz?: XOR<QuizScalarRelationFilter, QuizWhereInput>
     answerOptions?: AnswerOptionListRelationFilter
-    participantAnswers?: ParticipantAnswerListRelationFilter
+    participantAnswers?: GameSessionParticipantAnswerListRelationFilter
     attemptAnswers?: AttemptAnswerListRelationFilter
   }
 
@@ -19797,7 +18718,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     quiz?: QuizOrderByWithRelationInput
     answerOptions?: AnswerOptionOrderByRelationAggregateInput
-    participantAnswers?: ParticipantAnswerOrderByRelationAggregateInput
+    participantAnswers?: GameSessionParticipantAnswerOrderByRelationAggregateInput
     attemptAnswers?: AttemptAnswerOrderByRelationAggregateInput
   }
 
@@ -19816,7 +18737,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Question"> | Date | string
     quiz?: XOR<QuizScalarRelationFilter, QuizWhereInput>
     answerOptions?: AnswerOptionListRelationFilter
-    participantAnswers?: ParticipantAnswerListRelationFilter
+    participantAnswers?: GameSessionParticipantAnswerListRelationFilter
     attemptAnswers?: AttemptAnswerListRelationFilter
   }, "id" | "quizId_order">
 
@@ -19861,7 +18782,7 @@ export namespace Prisma {
     order?: IntFilter<"AnswerOption"> | number
     questionId?: StringFilter<"AnswerOption"> | string
     question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
-    participantAnswers?: ParticipantAnswerListRelationFilter
+    participantAnswers?: GameSessionParticipantAnswerListRelationFilter
     attemptAnswers?: AttemptAnswerListRelationFilter
   }
 
@@ -19873,7 +18794,7 @@ export namespace Prisma {
     order?: SortOrder
     questionId?: SortOrder
     question?: QuestionOrderByWithRelationInput
-    participantAnswers?: ParticipantAnswerOrderByRelationAggregateInput
+    participantAnswers?: GameSessionParticipantAnswerOrderByRelationAggregateInput
     attemptAnswers?: AttemptAnswerOrderByRelationAggregateInput
   }
 
@@ -19889,7 +18810,7 @@ export namespace Prisma {
     order?: IntFilter<"AnswerOption"> | number
     questionId?: StringFilter<"AnswerOption"> | string
     question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
-    participantAnswers?: ParticipantAnswerListRelationFilter
+    participantAnswers?: GameSessionParticipantAnswerListRelationFilter
     attemptAnswers?: AttemptAnswerListRelationFilter
   }, "id" | "questionId_order">
 
@@ -19925,37 +18846,45 @@ export namespace Prisma {
     NOT?: GameSessionWhereInput | GameSessionWhereInput[]
     id?: StringFilter<"GameSession"> | string
     roomCode?: StringFilter<"GameSession"> | string
+    roomName?: StringFilter<"GameSession"> | string
     status?: EnumGameStatusFilter<"GameSession"> | $Enums.GameStatus
+    pace?: EnumGamePaceFilter<"GameSession"> | $Enums.GamePace
+    timePerQuestion?: IntNullableFilter<"GameSession"> | number | null
     currentQuestionIndex?: IntFilter<"GameSession"> | number
-    isPublic?: BoolFilter<"GameSession"> | boolean
+    maxPlayers?: IntFilter<"GameSession"> | number
+    playersJoined?: IntFilter<"GameSession"> | number
+    quizName?: StringFilter<"GameSession"> | string
+    hostName?: StringFilter<"GameSession"> | string
     quizId?: StringFilter<"GameSession"> | string
     hostId?: StringFilter<"GameSession"> | string
+    createdAt?: DateTimeFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
-    createdAt?: DateTimeFilter<"GameSession"> | Date | string
-    updatedAt?: DateTimeFilter<"GameSession"> | Date | string
     quiz?: XOR<QuizScalarRelationFilter, QuizWhereInput>
     host?: XOR<UserScalarRelationFilter, UserWhereInput>
-    settings?: XOR<GameSettingsNullableScalarRelationFilter, GameSettingsWhereInput> | null
-    participants?: GameParticipantListRelationFilter
+    participants?: GameSessionParticipantListRelationFilter
   }
 
   export type GameSessionOrderByWithRelationInput = {
     id?: SortOrder
     roomCode?: SortOrder
+    roomName?: SortOrder
     status?: SortOrder
+    pace?: SortOrder
+    timePerQuestion?: SortOrderInput | SortOrder
     currentQuestionIndex?: SortOrder
-    isPublic?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
+    quizName?: SortOrder
+    hostName?: SortOrder
     quizId?: SortOrder
     hostId?: SortOrder
+    createdAt?: SortOrder
     startedAt?: SortOrderInput | SortOrder
     endedAt?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
     quiz?: QuizOrderByWithRelationInput
     host?: UserOrderByWithRelationInput
-    settings?: GameSettingsOrderByWithRelationInput
-    participants?: GameParticipantOrderByRelationAggregateInput
+    participants?: GameSessionParticipantOrderByRelationAggregateInput
   }
 
   export type GameSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -19964,33 +18893,42 @@ export namespace Prisma {
     AND?: GameSessionWhereInput | GameSessionWhereInput[]
     OR?: GameSessionWhereInput[]
     NOT?: GameSessionWhereInput | GameSessionWhereInput[]
+    roomName?: StringFilter<"GameSession"> | string
     status?: EnumGameStatusFilter<"GameSession"> | $Enums.GameStatus
+    pace?: EnumGamePaceFilter<"GameSession"> | $Enums.GamePace
+    timePerQuestion?: IntNullableFilter<"GameSession"> | number | null
     currentQuestionIndex?: IntFilter<"GameSession"> | number
-    isPublic?: BoolFilter<"GameSession"> | boolean
+    maxPlayers?: IntFilter<"GameSession"> | number
+    playersJoined?: IntFilter<"GameSession"> | number
+    quizName?: StringFilter<"GameSession"> | string
+    hostName?: StringFilter<"GameSession"> | string
     quizId?: StringFilter<"GameSession"> | string
     hostId?: StringFilter<"GameSession"> | string
+    createdAt?: DateTimeFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
-    createdAt?: DateTimeFilter<"GameSession"> | Date | string
-    updatedAt?: DateTimeFilter<"GameSession"> | Date | string
     quiz?: XOR<QuizScalarRelationFilter, QuizWhereInput>
     host?: XOR<UserScalarRelationFilter, UserWhereInput>
-    settings?: XOR<GameSettingsNullableScalarRelationFilter, GameSettingsWhereInput> | null
-    participants?: GameParticipantListRelationFilter
+    participants?: GameSessionParticipantListRelationFilter
   }, "id" | "roomCode">
 
   export type GameSessionOrderByWithAggregationInput = {
     id?: SortOrder
     roomCode?: SortOrder
+    roomName?: SortOrder
     status?: SortOrder
+    pace?: SortOrder
+    timePerQuestion?: SortOrderInput | SortOrder
     currentQuestionIndex?: SortOrder
-    isPublic?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
+    quizName?: SortOrder
+    hostName?: SortOrder
     quizId?: SortOrder
     hostId?: SortOrder
+    createdAt?: SortOrder
     startedAt?: SortOrderInput | SortOrder
     endedAt?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
     _count?: GameSessionCountOrderByAggregateInput
     _avg?: GameSessionAvgOrderByAggregateInput
     _max?: GameSessionMaxOrderByAggregateInput
@@ -20004,245 +18942,209 @@ export namespace Prisma {
     NOT?: GameSessionScalarWhereWithAggregatesInput | GameSessionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"GameSession"> | string
     roomCode?: StringWithAggregatesFilter<"GameSession"> | string
+    roomName?: StringWithAggregatesFilter<"GameSession"> | string
     status?: EnumGameStatusWithAggregatesFilter<"GameSession"> | $Enums.GameStatus
+    pace?: EnumGamePaceWithAggregatesFilter<"GameSession"> | $Enums.GamePace
+    timePerQuestion?: IntNullableWithAggregatesFilter<"GameSession"> | number | null
     currentQuestionIndex?: IntWithAggregatesFilter<"GameSession"> | number
-    isPublic?: BoolWithAggregatesFilter<"GameSession"> | boolean
+    maxPlayers?: IntWithAggregatesFilter<"GameSession"> | number
+    playersJoined?: IntWithAggregatesFilter<"GameSession"> | number
+    quizName?: StringWithAggregatesFilter<"GameSession"> | string
+    hostName?: StringWithAggregatesFilter<"GameSession"> | string
     quizId?: StringWithAggregatesFilter<"GameSession"> | string
     hostId?: StringWithAggregatesFilter<"GameSession"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableWithAggregatesFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableWithAggregatesFilter<"GameSession"> | Date | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"GameSession"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"GameSession"> | Date | string
   }
 
-  export type GameSettingsWhereInput = {
-    AND?: GameSettingsWhereInput | GameSettingsWhereInput[]
-    OR?: GameSettingsWhereInput[]
-    NOT?: GameSettingsWhereInput | GameSettingsWhereInput[]
-    id?: StringFilter<"GameSettings"> | string
-    numQuestions?: IntFilter<"GameSettings"> | number
-    timerPerQuestion?: IntFilter<"GameSettings"> | number
-    maxPlayers?: IntFilter<"GameSettings"> | number
-    gameSessionId?: StringFilter<"GameSettings"> | string
-    gameSession?: XOR<GameSessionScalarRelationFilter, GameSessionWhereInput>
-  }
-
-  export type GameSettingsOrderByWithRelationInput = {
-    id?: SortOrder
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-    gameSessionId?: SortOrder
-    gameSession?: GameSessionOrderByWithRelationInput
-  }
-
-  export type GameSettingsWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    gameSessionId?: string
-    AND?: GameSettingsWhereInput | GameSettingsWhereInput[]
-    OR?: GameSettingsWhereInput[]
-    NOT?: GameSettingsWhereInput | GameSettingsWhereInput[]
-    numQuestions?: IntFilter<"GameSettings"> | number
-    timerPerQuestion?: IntFilter<"GameSettings"> | number
-    maxPlayers?: IntFilter<"GameSettings"> | number
-    gameSession?: XOR<GameSessionScalarRelationFilter, GameSessionWhereInput>
-  }, "id" | "gameSessionId">
-
-  export type GameSettingsOrderByWithAggregationInput = {
-    id?: SortOrder
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-    gameSessionId?: SortOrder
-    _count?: GameSettingsCountOrderByAggregateInput
-    _avg?: GameSettingsAvgOrderByAggregateInput
-    _max?: GameSettingsMaxOrderByAggregateInput
-    _min?: GameSettingsMinOrderByAggregateInput
-    _sum?: GameSettingsSumOrderByAggregateInput
-  }
-
-  export type GameSettingsScalarWhereWithAggregatesInput = {
-    AND?: GameSettingsScalarWhereWithAggregatesInput | GameSettingsScalarWhereWithAggregatesInput[]
-    OR?: GameSettingsScalarWhereWithAggregatesInput[]
-    NOT?: GameSettingsScalarWhereWithAggregatesInput | GameSettingsScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"GameSettings"> | string
-    numQuestions?: IntWithAggregatesFilter<"GameSettings"> | number
-    timerPerQuestion?: IntWithAggregatesFilter<"GameSettings"> | number
-    maxPlayers?: IntWithAggregatesFilter<"GameSettings"> | number
-    gameSessionId?: StringWithAggregatesFilter<"GameSettings"> | string
-  }
-
-  export type GameParticipantWhereInput = {
-    AND?: GameParticipantWhereInput | GameParticipantWhereInput[]
-    OR?: GameParticipantWhereInput[]
-    NOT?: GameParticipantWhereInput | GameParticipantWhereInput[]
-    id?: StringFilter<"GameParticipant"> | string
-    score?: IntFilter<"GameParticipant"> | number
-    streak?: IntFilter<"GameParticipant"> | number
-    rank?: IntNullableFilter<"GameParticipant"> | number | null
-    gameSessionId?: StringFilter<"GameParticipant"> | string
-    userId?: StringFilter<"GameParticipant"> | string
-    joinedAt?: DateTimeFilter<"GameParticipant"> | Date | string
-    updatedAt?: DateTimeFilter<"GameParticipant"> | Date | string
-    gameSession?: XOR<GameSessionScalarRelationFilter, GameSessionWhereInput>
+  export type GameSessionParticipantWhereInput = {
+    AND?: GameSessionParticipantWhereInput | GameSessionParticipantWhereInput[]
+    OR?: GameSessionParticipantWhereInput[]
+    NOT?: GameSessionParticipantWhereInput | GameSessionParticipantWhereInput[]
+    id?: StringFilter<"GameSessionParticipant"> | string
+    participantName?: StringFilter<"GameSessionParticipant"> | string
+    avatar?: StringNullableFilter<"GameSessionParticipant"> | string | null
+    score?: IntFilter<"GameSessionParticipant"> | number
+    streak?: IntFilter<"GameSessionParticipant"> | number
+    rank?: IntNullableFilter<"GameSessionParticipant"> | number | null
+    isConnected?: BoolFilter<"GameSessionParticipant"> | boolean
+    sessionId?: StringFilter<"GameSessionParticipant"> | string
+    userId?: StringFilter<"GameSessionParticipant"> | string
+    joinedAt?: DateTimeFilter<"GameSessionParticipant"> | Date | string
+    updatedAt?: DateTimeFilter<"GameSessionParticipant"> | Date | string
+    session?: XOR<GameSessionScalarRelationFilter, GameSessionWhereInput>
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    answers?: ParticipantAnswerListRelationFilter
+    answers?: GameSessionParticipantAnswerListRelationFilter
   }
 
-  export type GameParticipantOrderByWithRelationInput = {
+  export type GameSessionParticipantOrderByWithRelationInput = {
     id?: SortOrder
+    participantName?: SortOrder
+    avatar?: SortOrderInput | SortOrder
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrderInput | SortOrder
-    gameSessionId?: SortOrder
+    isConnected?: SortOrder
+    sessionId?: SortOrder
     userId?: SortOrder
     joinedAt?: SortOrder
     updatedAt?: SortOrder
-    gameSession?: GameSessionOrderByWithRelationInput
+    session?: GameSessionOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
-    answers?: ParticipantAnswerOrderByRelationAggregateInput
+    answers?: GameSessionParticipantAnswerOrderByRelationAggregateInput
   }
 
-  export type GameParticipantWhereUniqueInput = Prisma.AtLeast<{
+  export type GameSessionParticipantWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    gameSessionId_userId?: GameParticipantGameSessionIdUserIdCompoundUniqueInput
-    AND?: GameParticipantWhereInput | GameParticipantWhereInput[]
-    OR?: GameParticipantWhereInput[]
-    NOT?: GameParticipantWhereInput | GameParticipantWhereInput[]
-    score?: IntFilter<"GameParticipant"> | number
-    streak?: IntFilter<"GameParticipant"> | number
-    rank?: IntNullableFilter<"GameParticipant"> | number | null
-    gameSessionId?: StringFilter<"GameParticipant"> | string
-    userId?: StringFilter<"GameParticipant"> | string
-    joinedAt?: DateTimeFilter<"GameParticipant"> | Date | string
-    updatedAt?: DateTimeFilter<"GameParticipant"> | Date | string
-    gameSession?: XOR<GameSessionScalarRelationFilter, GameSessionWhereInput>
+    sessionId_userId?: GameSessionParticipantSessionIdUserIdCompoundUniqueInput
+    id_sessionId?: GameSessionParticipantIdSessionIdCompoundUniqueInput
+    AND?: GameSessionParticipantWhereInput | GameSessionParticipantWhereInput[]
+    OR?: GameSessionParticipantWhereInput[]
+    NOT?: GameSessionParticipantWhereInput | GameSessionParticipantWhereInput[]
+    participantName?: StringFilter<"GameSessionParticipant"> | string
+    avatar?: StringNullableFilter<"GameSessionParticipant"> | string | null
+    score?: IntFilter<"GameSessionParticipant"> | number
+    streak?: IntFilter<"GameSessionParticipant"> | number
+    rank?: IntNullableFilter<"GameSessionParticipant"> | number | null
+    isConnected?: BoolFilter<"GameSessionParticipant"> | boolean
+    sessionId?: StringFilter<"GameSessionParticipant"> | string
+    userId?: StringFilter<"GameSessionParticipant"> | string
+    joinedAt?: DateTimeFilter<"GameSessionParticipant"> | Date | string
+    updatedAt?: DateTimeFilter<"GameSessionParticipant"> | Date | string
+    session?: XOR<GameSessionScalarRelationFilter, GameSessionWhereInput>
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    answers?: ParticipantAnswerListRelationFilter
-  }, "id" | "gameSessionId_userId">
+    answers?: GameSessionParticipantAnswerListRelationFilter
+  }, "id" | "sessionId_userId" | "id_sessionId">
 
-  export type GameParticipantOrderByWithAggregationInput = {
+  export type GameSessionParticipantOrderByWithAggregationInput = {
     id?: SortOrder
+    participantName?: SortOrder
+    avatar?: SortOrderInput | SortOrder
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrderInput | SortOrder
-    gameSessionId?: SortOrder
+    isConnected?: SortOrder
+    sessionId?: SortOrder
     userId?: SortOrder
     joinedAt?: SortOrder
     updatedAt?: SortOrder
-    _count?: GameParticipantCountOrderByAggregateInput
-    _avg?: GameParticipantAvgOrderByAggregateInput
-    _max?: GameParticipantMaxOrderByAggregateInput
-    _min?: GameParticipantMinOrderByAggregateInput
-    _sum?: GameParticipantSumOrderByAggregateInput
+    _count?: GameSessionParticipantCountOrderByAggregateInput
+    _avg?: GameSessionParticipantAvgOrderByAggregateInput
+    _max?: GameSessionParticipantMaxOrderByAggregateInput
+    _min?: GameSessionParticipantMinOrderByAggregateInput
+    _sum?: GameSessionParticipantSumOrderByAggregateInput
   }
 
-  export type GameParticipantScalarWhereWithAggregatesInput = {
-    AND?: GameParticipantScalarWhereWithAggregatesInput | GameParticipantScalarWhereWithAggregatesInput[]
-    OR?: GameParticipantScalarWhereWithAggregatesInput[]
-    NOT?: GameParticipantScalarWhereWithAggregatesInput | GameParticipantScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"GameParticipant"> | string
-    score?: IntWithAggregatesFilter<"GameParticipant"> | number
-    streak?: IntWithAggregatesFilter<"GameParticipant"> | number
-    rank?: IntNullableWithAggregatesFilter<"GameParticipant"> | number | null
-    gameSessionId?: StringWithAggregatesFilter<"GameParticipant"> | string
-    userId?: StringWithAggregatesFilter<"GameParticipant"> | string
-    joinedAt?: DateTimeWithAggregatesFilter<"GameParticipant"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"GameParticipant"> | Date | string
+  export type GameSessionParticipantScalarWhereWithAggregatesInput = {
+    AND?: GameSessionParticipantScalarWhereWithAggregatesInput | GameSessionParticipantScalarWhereWithAggregatesInput[]
+    OR?: GameSessionParticipantScalarWhereWithAggregatesInput[]
+    NOT?: GameSessionParticipantScalarWhereWithAggregatesInput | GameSessionParticipantScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GameSessionParticipant"> | string
+    participantName?: StringWithAggregatesFilter<"GameSessionParticipant"> | string
+    avatar?: StringNullableWithAggregatesFilter<"GameSessionParticipant"> | string | null
+    score?: IntWithAggregatesFilter<"GameSessionParticipant"> | number
+    streak?: IntWithAggregatesFilter<"GameSessionParticipant"> | number
+    rank?: IntNullableWithAggregatesFilter<"GameSessionParticipant"> | number | null
+    isConnected?: BoolWithAggregatesFilter<"GameSessionParticipant"> | boolean
+    sessionId?: StringWithAggregatesFilter<"GameSessionParticipant"> | string
+    userId?: StringWithAggregatesFilter<"GameSessionParticipant"> | string
+    joinedAt?: DateTimeWithAggregatesFilter<"GameSessionParticipant"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"GameSessionParticipant"> | Date | string
   }
 
-  export type ParticipantAnswerWhereInput = {
-    AND?: ParticipantAnswerWhereInput | ParticipantAnswerWhereInput[]
-    OR?: ParticipantAnswerWhereInput[]
-    NOT?: ParticipantAnswerWhereInput | ParticipantAnswerWhereInput[]
-    id?: StringFilter<"ParticipantAnswer"> | string
-    isCorrect?: BoolFilter<"ParticipantAnswer"> | boolean
-    pointsEarned?: IntFilter<"ParticipantAnswer"> | number
-    timeToAnswer?: IntNullableFilter<"ParticipantAnswer"> | number | null
-    participantId?: StringFilter<"ParticipantAnswer"> | string
-    questionId?: StringFilter<"ParticipantAnswer"> | string
-    selectedOptionId?: StringNullableFilter<"ParticipantAnswer"> | string | null
-    selectedOptionIds?: StringNullableListFilter<"ParticipantAnswer">
-    textResponse?: StringNullableFilter<"ParticipantAnswer"> | string | null
-    responseJson?: JsonNullableFilter<"ParticipantAnswer">
-    answeredAt?: DateTimeFilter<"ParticipantAnswer"> | Date | string
-    participant?: XOR<GameParticipantScalarRelationFilter, GameParticipantWhereInput>
+  export type GameSessionParticipantAnswerWhereInput = {
+    AND?: GameSessionParticipantAnswerWhereInput | GameSessionParticipantAnswerWhereInput[]
+    OR?: GameSessionParticipantAnswerWhereInput[]
+    NOT?: GameSessionParticipantAnswerWhereInput | GameSessionParticipantAnswerWhereInput[]
+    id?: StringFilter<"GameSessionParticipantAnswer"> | string
+    isCorrect?: BoolFilter<"GameSessionParticipantAnswer"> | boolean
+    pointsAwarded?: IntFilter<"GameSessionParticipantAnswer"> | number
+    participantId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    sessionId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    questionId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    selectedOptionId?: StringNullableFilter<"GameSessionParticipantAnswer"> | string | null
+    selectedOptionIds?: StringNullableListFilter<"GameSessionParticipantAnswer">
+    textResponse?: StringNullableFilter<"GameSessionParticipantAnswer"> | string | null
+    responseJson?: JsonNullableFilter<"GameSessionParticipantAnswer">
+    submittedAt?: DateTimeFilter<"GameSessionParticipantAnswer"> | Date | string
+    participant?: XOR<GameSessionParticipantScalarRelationFilter, GameSessionParticipantWhereInput>
     question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
     selectedOption?: XOR<AnswerOptionNullableScalarRelationFilter, AnswerOptionWhereInput> | null
   }
 
-  export type ParticipantAnswerOrderByWithRelationInput = {
+  export type GameSessionParticipantAnswerOrderByWithRelationInput = {
     id?: SortOrder
     isCorrect?: SortOrder
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrderInput | SortOrder
+    pointsAwarded?: SortOrder
     participantId?: SortOrder
+    sessionId?: SortOrder
     questionId?: SortOrder
     selectedOptionId?: SortOrderInput | SortOrder
     selectedOptionIds?: SortOrder
     textResponse?: SortOrderInput | SortOrder
     responseJson?: SortOrderInput | SortOrder
-    answeredAt?: SortOrder
-    participant?: GameParticipantOrderByWithRelationInput
+    submittedAt?: SortOrder
+    participant?: GameSessionParticipantOrderByWithRelationInput
     question?: QuestionOrderByWithRelationInput
     selectedOption?: AnswerOptionOrderByWithRelationInput
   }
 
-  export type ParticipantAnswerWhereUniqueInput = Prisma.AtLeast<{
+  export type GameSessionParticipantAnswerWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    participantId_questionId?: ParticipantAnswerParticipantIdQuestionIdCompoundUniqueInput
-    AND?: ParticipantAnswerWhereInput | ParticipantAnswerWhereInput[]
-    OR?: ParticipantAnswerWhereInput[]
-    NOT?: ParticipantAnswerWhereInput | ParticipantAnswerWhereInput[]
-    isCorrect?: BoolFilter<"ParticipantAnswer"> | boolean
-    pointsEarned?: IntFilter<"ParticipantAnswer"> | number
-    timeToAnswer?: IntNullableFilter<"ParticipantAnswer"> | number | null
-    participantId?: StringFilter<"ParticipantAnswer"> | string
-    questionId?: StringFilter<"ParticipantAnswer"> | string
-    selectedOptionId?: StringNullableFilter<"ParticipantAnswer"> | string | null
-    selectedOptionIds?: StringNullableListFilter<"ParticipantAnswer">
-    textResponse?: StringNullableFilter<"ParticipantAnswer"> | string | null
-    responseJson?: JsonNullableFilter<"ParticipantAnswer">
-    answeredAt?: DateTimeFilter<"ParticipantAnswer"> | Date | string
-    participant?: XOR<GameParticipantScalarRelationFilter, GameParticipantWhereInput>
+    participantId_questionId?: GameSessionParticipantAnswerParticipantIdQuestionIdCompoundUniqueInput
+    AND?: GameSessionParticipantAnswerWhereInput | GameSessionParticipantAnswerWhereInput[]
+    OR?: GameSessionParticipantAnswerWhereInput[]
+    NOT?: GameSessionParticipantAnswerWhereInput | GameSessionParticipantAnswerWhereInput[]
+    isCorrect?: BoolFilter<"GameSessionParticipantAnswer"> | boolean
+    pointsAwarded?: IntFilter<"GameSessionParticipantAnswer"> | number
+    participantId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    sessionId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    questionId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    selectedOptionId?: StringNullableFilter<"GameSessionParticipantAnswer"> | string | null
+    selectedOptionIds?: StringNullableListFilter<"GameSessionParticipantAnswer">
+    textResponse?: StringNullableFilter<"GameSessionParticipantAnswer"> | string | null
+    responseJson?: JsonNullableFilter<"GameSessionParticipantAnswer">
+    submittedAt?: DateTimeFilter<"GameSessionParticipantAnswer"> | Date | string
+    participant?: XOR<GameSessionParticipantScalarRelationFilter, GameSessionParticipantWhereInput>
     question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
     selectedOption?: XOR<AnswerOptionNullableScalarRelationFilter, AnswerOptionWhereInput> | null
   }, "id" | "participantId_questionId">
 
-  export type ParticipantAnswerOrderByWithAggregationInput = {
+  export type GameSessionParticipantAnswerOrderByWithAggregationInput = {
     id?: SortOrder
     isCorrect?: SortOrder
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrderInput | SortOrder
+    pointsAwarded?: SortOrder
     participantId?: SortOrder
+    sessionId?: SortOrder
     questionId?: SortOrder
     selectedOptionId?: SortOrderInput | SortOrder
     selectedOptionIds?: SortOrder
     textResponse?: SortOrderInput | SortOrder
     responseJson?: SortOrderInput | SortOrder
-    answeredAt?: SortOrder
-    _count?: ParticipantAnswerCountOrderByAggregateInput
-    _avg?: ParticipantAnswerAvgOrderByAggregateInput
-    _max?: ParticipantAnswerMaxOrderByAggregateInput
-    _min?: ParticipantAnswerMinOrderByAggregateInput
-    _sum?: ParticipantAnswerSumOrderByAggregateInput
+    submittedAt?: SortOrder
+    _count?: GameSessionParticipantAnswerCountOrderByAggregateInput
+    _avg?: GameSessionParticipantAnswerAvgOrderByAggregateInput
+    _max?: GameSessionParticipantAnswerMaxOrderByAggregateInput
+    _min?: GameSessionParticipantAnswerMinOrderByAggregateInput
+    _sum?: GameSessionParticipantAnswerSumOrderByAggregateInput
   }
 
-  export type ParticipantAnswerScalarWhereWithAggregatesInput = {
-    AND?: ParticipantAnswerScalarWhereWithAggregatesInput | ParticipantAnswerScalarWhereWithAggregatesInput[]
-    OR?: ParticipantAnswerScalarWhereWithAggregatesInput[]
-    NOT?: ParticipantAnswerScalarWhereWithAggregatesInput | ParticipantAnswerScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ParticipantAnswer"> | string
-    isCorrect?: BoolWithAggregatesFilter<"ParticipantAnswer"> | boolean
-    pointsEarned?: IntWithAggregatesFilter<"ParticipantAnswer"> | number
-    timeToAnswer?: IntNullableWithAggregatesFilter<"ParticipantAnswer"> | number | null
-    participantId?: StringWithAggregatesFilter<"ParticipantAnswer"> | string
-    questionId?: StringWithAggregatesFilter<"ParticipantAnswer"> | string
-    selectedOptionId?: StringNullableWithAggregatesFilter<"ParticipantAnswer"> | string | null
-    selectedOptionIds?: StringNullableListFilter<"ParticipantAnswer">
-    textResponse?: StringNullableWithAggregatesFilter<"ParticipantAnswer"> | string | null
-    responseJson?: JsonNullableWithAggregatesFilter<"ParticipantAnswer">
-    answeredAt?: DateTimeWithAggregatesFilter<"ParticipantAnswer"> | Date | string
+  export type GameSessionParticipantAnswerScalarWhereWithAggregatesInput = {
+    AND?: GameSessionParticipantAnswerScalarWhereWithAggregatesInput | GameSessionParticipantAnswerScalarWhereWithAggregatesInput[]
+    OR?: GameSessionParticipantAnswerScalarWhereWithAggregatesInput[]
+    NOT?: GameSessionParticipantAnswerScalarWhereWithAggregatesInput | GameSessionParticipantAnswerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GameSessionParticipantAnswer"> | string
+    isCorrect?: BoolWithAggregatesFilter<"GameSessionParticipantAnswer"> | boolean
+    pointsAwarded?: IntWithAggregatesFilter<"GameSessionParticipantAnswer"> | number
+    participantId?: StringWithAggregatesFilter<"GameSessionParticipantAnswer"> | string
+    sessionId?: StringWithAggregatesFilter<"GameSessionParticipantAnswer"> | string
+    questionId?: StringWithAggregatesFilter<"GameSessionParticipantAnswer"> | string
+    selectedOptionId?: StringNullableWithAggregatesFilter<"GameSessionParticipantAnswer"> | string | null
+    selectedOptionIds?: StringNullableListFilter<"GameSessionParticipantAnswer">
+    textResponse?: StringNullableWithAggregatesFilter<"GameSessionParticipantAnswer"> | string | null
+    responseJson?: JsonNullableWithAggregatesFilter<"GameSessionParticipantAnswer">
+    submittedAt?: DateTimeWithAggregatesFilter<"GameSessionParticipantAnswer"> | Date | string
   }
 
   export type QuizAttemptWhereInput = {
@@ -20547,7 +19449,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsCreateNestedOneWithoutUserInput
@@ -20576,7 +19478,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizUncheckedCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionUncheckedCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
@@ -20605,7 +19507,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUpdateOneWithoutUserNestedInput
@@ -20634,7 +19536,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUncheckedUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUncheckedUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
@@ -20978,7 +19880,7 @@ export namespace Prisma {
     createdAt?: Date | string
     quiz: QuizCreateNestedOneWithoutQuestionsInput
     answerOptions?: AnswerOptionCreateNestedManyWithoutQuestionInput
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutQuestionInput
     attemptAnswers?: AttemptAnswerCreateNestedManyWithoutQuestionInput
   }
 
@@ -20992,7 +19894,7 @@ export namespace Prisma {
     quizId: string
     createdAt?: Date | string
     answerOptions?: AnswerOptionUncheckedCreateNestedManyWithoutQuestionInput
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
     attemptAnswers?: AttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput
   }
 
@@ -21006,7 +19908,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneRequiredWithoutQuestionsNestedInput
     answerOptions?: AnswerOptionUpdateManyWithoutQuestionNestedInput
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutQuestionNestedInput
     attemptAnswers?: AttemptAnswerUpdateManyWithoutQuestionNestedInput
   }
 
@@ -21020,7 +19922,7 @@ export namespace Prisma {
     quizId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answerOptions?: AnswerOptionUncheckedUpdateManyWithoutQuestionNestedInput
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
     attemptAnswers?: AttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
@@ -21063,7 +19965,7 @@ export namespace Prisma {
     matchText?: string | null
     order: number
     question: QuestionCreateNestedOneWithoutAnswerOptionsInput
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutSelectedOptionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutSelectedOptionInput
     attemptAnswers?: AttemptAnswerCreateNestedManyWithoutSelectedOptionInput
   }
 
@@ -21074,7 +19976,7 @@ export namespace Prisma {
     matchText?: string | null
     order: number
     questionId: string
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
     attemptAnswers?: AttemptAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
   }
 
@@ -21085,7 +19987,7 @@ export namespace Prisma {
     matchText?: NullableStringFieldUpdateOperationsInput | string | null
     order?: IntFieldUpdateOperationsInput | number
     question?: QuestionUpdateOneRequiredWithoutAnswerOptionsNestedInput
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput
     attemptAnswers?: AttemptAnswerUpdateManyWithoutSelectedOptionNestedInput
   }
 
@@ -21096,7 +19998,7 @@ export namespace Prisma {
     matchText?: NullableStringFieldUpdateOperationsInput | string | null
     order?: IntFieldUpdateOperationsInput | number
     questionId?: StringFieldUpdateOperationsInput | string
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
     attemptAnswers?: AttemptAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
   }
 
@@ -21129,334 +20031,328 @@ export namespace Prisma {
   export type GameSessionCreateInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     quiz: QuizCreateNestedOneWithoutGameSessionsInput
     host: UserCreateNestedOneWithoutHostedGameSessionsInput
-    settings?: GameSettingsCreateNestedOneWithoutGameSessionInput
-    participants?: GameParticipantCreateNestedManyWithoutGameSessionInput
+    participants?: GameSessionParticipantCreateNestedManyWithoutSessionInput
   }
 
   export type GameSessionUncheckedCreateInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     quizId: string
     hostId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    settings?: GameSettingsUncheckedCreateNestedOneWithoutGameSessionInput
-    participants?: GameParticipantUncheckedCreateNestedManyWithoutGameSessionInput
+    participants?: GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput
   }
 
   export type GameSessionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
     host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
-    settings?: GameSettingsUpdateOneWithoutGameSessionNestedInput
-    participants?: GameParticipantUpdateManyWithoutGameSessionNestedInput
+    participants?: GameSessionParticipantUpdateManyWithoutSessionNestedInput
   }
 
   export type GameSessionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    settings?: GameSettingsUncheckedUpdateOneWithoutGameSessionNestedInput
-    participants?: GameParticipantUncheckedUpdateManyWithoutGameSessionNestedInput
+    participants?: GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput
   }
 
   export type GameSessionCreateManyInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     quizId: string
     hostId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
   export type GameSessionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type GameSessionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type GameSettingsCreateInput = {
+  export type GameSessionParticipantCreateInput = {
     id?: string
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers?: number
-    gameSession: GameSessionCreateNestedOneWithoutSettingsInput
-  }
-
-  export type GameSettingsUncheckedCreateInput = {
-    id?: string
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers?: number
-    gameSessionId: string
-  }
-
-  export type GameSettingsUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    numQuestions?: IntFieldUpdateOperationsInput | number
-    timerPerQuestion?: IntFieldUpdateOperationsInput | number
-    maxPlayers?: IntFieldUpdateOperationsInput | number
-    gameSession?: GameSessionUpdateOneRequiredWithoutSettingsNestedInput
-  }
-
-  export type GameSettingsUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    numQuestions?: IntFieldUpdateOperationsInput | number
-    timerPerQuestion?: IntFieldUpdateOperationsInput | number
-    maxPlayers?: IntFieldUpdateOperationsInput | number
-    gameSessionId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GameSettingsCreateManyInput = {
-    id?: string
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers?: number
-    gameSessionId: string
-  }
-
-  export type GameSettingsUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    numQuestions?: IntFieldUpdateOperationsInput | number
-    timerPerQuestion?: IntFieldUpdateOperationsInput | number
-    maxPlayers?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type GameSettingsUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    numQuestions?: IntFieldUpdateOperationsInput | number
-    timerPerQuestion?: IntFieldUpdateOperationsInput | number
-    maxPlayers?: IntFieldUpdateOperationsInput | number
-    gameSessionId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GameParticipantCreateInput = {
-    id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
+    isConnected?: boolean
     joinedAt?: Date | string
     updatedAt?: Date | string
-    gameSession: GameSessionCreateNestedOneWithoutParticipantsInput
+    session: GameSessionCreateNestedOneWithoutParticipantsInput
     user: UserCreateNestedOneWithoutGameParticipationsInput
-    answers?: ParticipantAnswerCreateNestedManyWithoutParticipantInput
+    answers?: GameSessionParticipantAnswerCreateNestedManyWithoutParticipantInput
   }
 
-  export type GameParticipantUncheckedCreateInput = {
+  export type GameSessionParticipantUncheckedCreateInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
-    gameSessionId: string
+    isConnected?: boolean
+    sessionId: string
     userId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
-    answers?: ParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput
+    answers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput
   }
 
-  export type GameParticipantUpdateInput = {
+  export type GameSessionParticipantUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    gameSession?: GameSessionUpdateOneRequiredWithoutParticipantsNestedInput
+    session?: GameSessionUpdateOneRequiredWithoutParticipantsNestedInput
     user?: UserUpdateOneRequiredWithoutGameParticipationsNestedInput
-    answers?: ParticipantAnswerUpdateManyWithoutParticipantNestedInput
+    answers?: GameSessionParticipantAnswerUpdateManyWithoutParticipantNestedInput
   }
 
-  export type GameParticipantUncheckedUpdateInput = {
+  export type GameSessionParticipantUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
-    gameSessionId?: StringFieldUpdateOperationsInput | string
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
+    sessionId?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    answers?: ParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput
+    answers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput
   }
 
-  export type GameParticipantCreateManyInput = {
+  export type GameSessionParticipantCreateManyInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
-    gameSessionId: string
+    isConnected?: boolean
+    sessionId: string
     userId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type GameParticipantUpdateManyMutationInput = {
+  export type GameSessionParticipantUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type GameParticipantUncheckedUpdateManyInput = {
+  export type GameSessionParticipantUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
-    gameSessionId?: StringFieldUpdateOperationsInput | string
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
+    sessionId?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerCreateInput = {
+  export type GameSessionParticipantAnswerCreateInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    pointsAwarded?: number
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
-    participant: GameParticipantCreateNestedOneWithoutAnswersInput
+    submittedAt?: Date | string
+    participant: GameSessionParticipantCreateNestedOneWithoutAnswersInput
     question: QuestionCreateNestedOneWithoutParticipantAnswersInput
     selectedOption?: AnswerOptionCreateNestedOneWithoutParticipantAnswersInput
   }
 
-  export type ParticipantAnswerUncheckedCreateInput = {
+  export type GameSessionParticipantAnswerUncheckedCreateInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     participantId: string
+    sessionId: string
     questionId: string
     selectedOptionId?: string | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
-  export type ParticipantAnswerUpdateInput = {
+  export type GameSessionParticipantAnswerUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    participant?: GameParticipantUpdateOneRequiredWithoutAnswersNestedInput
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    participant?: GameSessionParticipantUpdateOneRequiredWithoutAnswersNestedInput
     question?: QuestionUpdateOneRequiredWithoutParticipantAnswersNestedInput
     selectedOption?: AnswerOptionUpdateOneWithoutParticipantAnswersNestedInput
   }
 
-  export type ParticipantAnswerUncheckedUpdateInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     participantId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     questionId?: StringFieldUpdateOperationsInput | string
     selectedOptionId?: NullableStringFieldUpdateOperationsInput | string | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerCreateManyInput = {
+  export type GameSessionParticipantAnswerCreateManyInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     participantId: string
+    sessionId: string
     questionId: string
     selectedOptionId?: string | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
-  export type ParticipantAnswerUpdateManyMutationInput = {
+  export type GameSessionParticipantAnswerUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     participantId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     questionId?: StringFieldUpdateOperationsInput | string
     selectedOptionId?: NullableStringFieldUpdateOperationsInput | string | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type QuizAttemptCreateInput = {
@@ -21818,10 +20714,10 @@ export namespace Prisma {
     none?: GameSessionWhereInput
   }
 
-  export type GameParticipantListRelationFilter = {
-    every?: GameParticipantWhereInput
-    some?: GameParticipantWhereInput
-    none?: GameParticipantWhereInput
+  export type GameSessionParticipantListRelationFilter = {
+    every?: GameSessionParticipantWhereInput
+    some?: GameSessionParticipantWhereInput
+    none?: GameSessionParticipantWhereInput
   }
 
   export type QuizAttemptListRelationFilter = {
@@ -21859,7 +20755,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type GameParticipantOrderByRelationAggregateInput = {
+  export type GameSessionParticipantOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -22279,10 +21175,10 @@ export namespace Prisma {
     none?: AnswerOptionWhereInput
   }
 
-  export type ParticipantAnswerListRelationFilter = {
-    every?: ParticipantAnswerWhereInput
-    some?: ParticipantAnswerWhereInput
-    none?: ParticipantAnswerWhereInput
+  export type GameSessionParticipantAnswerListRelationFilter = {
+    every?: GameSessionParticipantAnswerWhereInput
+    some?: GameSessionParticipantAnswerWhereInput
+    none?: GameSessionParticipantAnswerWhereInput
   }
 
   export type AttemptAnswerListRelationFilter = {
@@ -22295,7 +21191,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type ParticipantAnswerOrderByRelationAggregateInput = {
+  export type GameSessionParticipantAnswerOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -22409,59 +21305,82 @@ export namespace Prisma {
     not?: NestedEnumGameStatusFilter<$PrismaModel> | $Enums.GameStatus
   }
 
-  export type GameSettingsNullableScalarRelationFilter = {
-    is?: GameSettingsWhereInput | null
-    isNot?: GameSettingsWhereInput | null
+  export type EnumGamePaceFilter<$PrismaModel = never> = {
+    equals?: $Enums.GamePace | EnumGamePaceFieldRefInput<$PrismaModel>
+    in?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    not?: NestedEnumGamePaceFilter<$PrismaModel> | $Enums.GamePace
   }
 
   export type GameSessionCountOrderByAggregateInput = {
     id?: SortOrder
     roomCode?: SortOrder
+    roomName?: SortOrder
     status?: SortOrder
+    pace?: SortOrder
+    timePerQuestion?: SortOrder
     currentQuestionIndex?: SortOrder
-    isPublic?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
+    quizName?: SortOrder
+    hostName?: SortOrder
     quizId?: SortOrder
     hostId?: SortOrder
+    createdAt?: SortOrder
     startedAt?: SortOrder
     endedAt?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type GameSessionAvgOrderByAggregateInput = {
+    timePerQuestion?: SortOrder
     currentQuestionIndex?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
   }
 
   export type GameSessionMaxOrderByAggregateInput = {
     id?: SortOrder
     roomCode?: SortOrder
+    roomName?: SortOrder
     status?: SortOrder
+    pace?: SortOrder
+    timePerQuestion?: SortOrder
     currentQuestionIndex?: SortOrder
-    isPublic?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
+    quizName?: SortOrder
+    hostName?: SortOrder
     quizId?: SortOrder
     hostId?: SortOrder
+    createdAt?: SortOrder
     startedAt?: SortOrder
     endedAt?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type GameSessionMinOrderByAggregateInput = {
     id?: SortOrder
     roomCode?: SortOrder
+    roomName?: SortOrder
     status?: SortOrder
+    pace?: SortOrder
+    timePerQuestion?: SortOrder
     currentQuestionIndex?: SortOrder
-    isPublic?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
+    quizName?: SortOrder
+    hostName?: SortOrder
     quizId?: SortOrder
     hostId?: SortOrder
+    createdAt?: SortOrder
     startedAt?: SortOrder
     endedAt?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type GameSessionSumOrderByAggregateInput = {
+    timePerQuestion?: SortOrder
     currentQuestionIndex?: SortOrder
+    maxPlayers?: SortOrder
+    playersJoined?: SortOrder
   }
 
   export type EnumGameStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -22474,92 +21393,80 @@ export namespace Prisma {
     _max?: NestedEnumGameStatusFilter<$PrismaModel>
   }
 
+  export type EnumGamePaceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GamePace | EnumGamePaceFieldRefInput<$PrismaModel>
+    in?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    not?: NestedEnumGamePaceWithAggregatesFilter<$PrismaModel> | $Enums.GamePace
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGamePaceFilter<$PrismaModel>
+    _max?: NestedEnumGamePaceFilter<$PrismaModel>
+  }
+
   export type GameSessionScalarRelationFilter = {
     is?: GameSessionWhereInput
     isNot?: GameSessionWhereInput
   }
 
-  export type GameSettingsCountOrderByAggregateInput = {
-    id?: SortOrder
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-    gameSessionId?: SortOrder
-  }
-
-  export type GameSettingsAvgOrderByAggregateInput = {
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-  }
-
-  export type GameSettingsMaxOrderByAggregateInput = {
-    id?: SortOrder
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-    gameSessionId?: SortOrder
-  }
-
-  export type GameSettingsMinOrderByAggregateInput = {
-    id?: SortOrder
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-    gameSessionId?: SortOrder
-  }
-
-  export type GameSettingsSumOrderByAggregateInput = {
-    numQuestions?: SortOrder
-    timerPerQuestion?: SortOrder
-    maxPlayers?: SortOrder
-  }
-
-  export type GameParticipantGameSessionIdUserIdCompoundUniqueInput = {
-    gameSessionId: string
+  export type GameSessionParticipantSessionIdUserIdCompoundUniqueInput = {
+    sessionId: string
     userId: string
   }
 
-  export type GameParticipantCountOrderByAggregateInput = {
+  export type GameSessionParticipantIdSessionIdCompoundUniqueInput = {
+    id: string
+    sessionId: string
+  }
+
+  export type GameSessionParticipantCountOrderByAggregateInput = {
     id?: SortOrder
+    participantName?: SortOrder
+    avatar?: SortOrder
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrder
-    gameSessionId?: SortOrder
+    isConnected?: SortOrder
+    sessionId?: SortOrder
     userId?: SortOrder
     joinedAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type GameParticipantAvgOrderByAggregateInput = {
+  export type GameSessionParticipantAvgOrderByAggregateInput = {
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrder
   }
 
-  export type GameParticipantMaxOrderByAggregateInput = {
+  export type GameSessionParticipantMaxOrderByAggregateInput = {
     id?: SortOrder
+    participantName?: SortOrder
+    avatar?: SortOrder
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrder
-    gameSessionId?: SortOrder
+    isConnected?: SortOrder
+    sessionId?: SortOrder
     userId?: SortOrder
     joinedAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type GameParticipantMinOrderByAggregateInput = {
+  export type GameSessionParticipantMinOrderByAggregateInput = {
     id?: SortOrder
+    participantName?: SortOrder
+    avatar?: SortOrder
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrder
-    gameSessionId?: SortOrder
+    isConnected?: SortOrder
+    sessionId?: SortOrder
     userId?: SortOrder
     joinedAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type GameParticipantSumOrderByAggregateInput = {
+  export type GameSessionParticipantSumOrderByAggregateInput = {
     score?: SortOrder
     streak?: SortOrder
     rank?: SortOrder
@@ -22588,9 +21495,9 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type GameParticipantScalarRelationFilter = {
-    is?: GameParticipantWhereInput
-    isNot?: GameParticipantWhereInput
+  export type GameSessionParticipantScalarRelationFilter = {
+    is?: GameSessionParticipantWhereInput
+    isNot?: GameSessionParticipantWhereInput
   }
 
   export type AnswerOptionNullableScalarRelationFilter = {
@@ -22598,57 +21505,55 @@ export namespace Prisma {
     isNot?: AnswerOptionWhereInput | null
   }
 
-  export type ParticipantAnswerParticipantIdQuestionIdCompoundUniqueInput = {
+  export type GameSessionParticipantAnswerParticipantIdQuestionIdCompoundUniqueInput = {
     participantId: string
     questionId: string
   }
 
-  export type ParticipantAnswerCountOrderByAggregateInput = {
+  export type GameSessionParticipantAnswerCountOrderByAggregateInput = {
     id?: SortOrder
     isCorrect?: SortOrder
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrder
+    pointsAwarded?: SortOrder
     participantId?: SortOrder
+    sessionId?: SortOrder
     questionId?: SortOrder
     selectedOptionId?: SortOrder
     selectedOptionIds?: SortOrder
     textResponse?: SortOrder
     responseJson?: SortOrder
-    answeredAt?: SortOrder
+    submittedAt?: SortOrder
   }
 
-  export type ParticipantAnswerAvgOrderByAggregateInput = {
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrder
+  export type GameSessionParticipantAnswerAvgOrderByAggregateInput = {
+    pointsAwarded?: SortOrder
   }
 
-  export type ParticipantAnswerMaxOrderByAggregateInput = {
+  export type GameSessionParticipantAnswerMaxOrderByAggregateInput = {
     id?: SortOrder
     isCorrect?: SortOrder
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrder
+    pointsAwarded?: SortOrder
     participantId?: SortOrder
+    sessionId?: SortOrder
     questionId?: SortOrder
     selectedOptionId?: SortOrder
     textResponse?: SortOrder
-    answeredAt?: SortOrder
+    submittedAt?: SortOrder
   }
 
-  export type ParticipantAnswerMinOrderByAggregateInput = {
+  export type GameSessionParticipantAnswerMinOrderByAggregateInput = {
     id?: SortOrder
     isCorrect?: SortOrder
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrder
+    pointsAwarded?: SortOrder
     participantId?: SortOrder
+    sessionId?: SortOrder
     questionId?: SortOrder
     selectedOptionId?: SortOrder
     textResponse?: SortOrder
-    answeredAt?: SortOrder
+    submittedAt?: SortOrder
   }
 
-  export type ParticipantAnswerSumOrderByAggregateInput = {
-    pointsEarned?: SortOrder
-    timeToAnswer?: SortOrder
+  export type GameSessionParticipantAnswerSumOrderByAggregateInput = {
+    pointsAwarded?: SortOrder
   }
   export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -22861,11 +21766,11 @@ export namespace Prisma {
     connect?: GameSessionWhereUniqueInput | GameSessionWhereUniqueInput[]
   }
 
-  export type GameParticipantCreateNestedManyWithoutUserInput = {
-    create?: XOR<GameParticipantCreateWithoutUserInput, GameParticipantUncheckedCreateWithoutUserInput> | GameParticipantCreateWithoutUserInput[] | GameParticipantUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutUserInput | GameParticipantCreateOrConnectWithoutUserInput[]
-    createMany?: GameParticipantCreateManyUserInputEnvelope
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
+  export type GameSessionParticipantCreateNestedManyWithoutUserInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutUserInput, GameSessionParticipantUncheckedCreateWithoutUserInput> | GameSessionParticipantCreateWithoutUserInput[] | GameSessionParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutUserInput | GameSessionParticipantCreateOrConnectWithoutUserInput[]
+    createMany?: GameSessionParticipantCreateManyUserInputEnvelope
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
   }
 
   export type QuizAttemptCreateNestedManyWithoutUserInput = {
@@ -22908,11 +21813,11 @@ export namespace Prisma {
     connect?: GameSessionWhereUniqueInput | GameSessionWhereUniqueInput[]
   }
 
-  export type GameParticipantUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<GameParticipantCreateWithoutUserInput, GameParticipantUncheckedCreateWithoutUserInput> | GameParticipantCreateWithoutUserInput[] | GameParticipantUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutUserInput | GameParticipantCreateOrConnectWithoutUserInput[]
-    createMany?: GameParticipantCreateManyUserInputEnvelope
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
+  export type GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutUserInput, GameSessionParticipantUncheckedCreateWithoutUserInput> | GameSessionParticipantCreateWithoutUserInput[] | GameSessionParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutUserInput | GameSessionParticipantCreateOrConnectWithoutUserInput[]
+    createMany?: GameSessionParticipantCreateManyUserInputEnvelope
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
   }
 
   export type QuizAttemptUncheckedCreateNestedManyWithoutUserInput = {
@@ -22993,18 +21898,18 @@ export namespace Prisma {
     deleteMany?: GameSessionScalarWhereInput | GameSessionScalarWhereInput[]
   }
 
-  export type GameParticipantUpdateManyWithoutUserNestedInput = {
-    create?: XOR<GameParticipantCreateWithoutUserInput, GameParticipantUncheckedCreateWithoutUserInput> | GameParticipantCreateWithoutUserInput[] | GameParticipantUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutUserInput | GameParticipantCreateOrConnectWithoutUserInput[]
-    upsert?: GameParticipantUpsertWithWhereUniqueWithoutUserInput | GameParticipantUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: GameParticipantCreateManyUserInputEnvelope
-    set?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    disconnect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    delete?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    update?: GameParticipantUpdateWithWhereUniqueWithoutUserInput | GameParticipantUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: GameParticipantUpdateManyWithWhereWithoutUserInput | GameParticipantUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: GameParticipantScalarWhereInput | GameParticipantScalarWhereInput[]
+  export type GameSessionParticipantUpdateManyWithoutUserNestedInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutUserInput, GameSessionParticipantUncheckedCreateWithoutUserInput> | GameSessionParticipantCreateWithoutUserInput[] | GameSessionParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutUserInput | GameSessionParticipantCreateOrConnectWithoutUserInput[]
+    upsert?: GameSessionParticipantUpsertWithWhereUniqueWithoutUserInput | GameSessionParticipantUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: GameSessionParticipantCreateManyUserInputEnvelope
+    set?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    disconnect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    delete?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    update?: GameSessionParticipantUpdateWithWhereUniqueWithoutUserInput | GameSessionParticipantUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: GameSessionParticipantUpdateManyWithWhereWithoutUserInput | GameSessionParticipantUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: GameSessionParticipantScalarWhereInput | GameSessionParticipantScalarWhereInput[]
   }
 
   export type QuizAttemptUpdateManyWithoutUserNestedInput = {
@@ -23083,18 +21988,18 @@ export namespace Prisma {
     deleteMany?: GameSessionScalarWhereInput | GameSessionScalarWhereInput[]
   }
 
-  export type GameParticipantUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<GameParticipantCreateWithoutUserInput, GameParticipantUncheckedCreateWithoutUserInput> | GameParticipantCreateWithoutUserInput[] | GameParticipantUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutUserInput | GameParticipantCreateOrConnectWithoutUserInput[]
-    upsert?: GameParticipantUpsertWithWhereUniqueWithoutUserInput | GameParticipantUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: GameParticipantCreateManyUserInputEnvelope
-    set?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    disconnect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    delete?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    update?: GameParticipantUpdateWithWhereUniqueWithoutUserInput | GameParticipantUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: GameParticipantUpdateManyWithWhereWithoutUserInput | GameParticipantUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: GameParticipantScalarWhereInput | GameParticipantScalarWhereInput[]
+  export type GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutUserInput, GameSessionParticipantUncheckedCreateWithoutUserInput> | GameSessionParticipantCreateWithoutUserInput[] | GameSessionParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutUserInput | GameSessionParticipantCreateOrConnectWithoutUserInput[]
+    upsert?: GameSessionParticipantUpsertWithWhereUniqueWithoutUserInput | GameSessionParticipantUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: GameSessionParticipantCreateManyUserInputEnvelope
+    set?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    disconnect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    delete?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    update?: GameSessionParticipantUpdateWithWhereUniqueWithoutUserInput | GameSessionParticipantUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: GameSessionParticipantUpdateManyWithWhereWithoutUserInput | GameSessionParticipantUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: GameSessionParticipantScalarWhereInput | GameSessionParticipantScalarWhereInput[]
   }
 
   export type QuizAttemptUncheckedUpdateManyWithoutUserNestedInput = {
@@ -23448,11 +22353,11 @@ export namespace Prisma {
     connect?: AnswerOptionWhereUniqueInput | AnswerOptionWhereUniqueInput[]
   }
 
-  export type ParticipantAnswerCreateNestedManyWithoutQuestionInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutQuestionInput, ParticipantAnswerUncheckedCreateWithoutQuestionInput> | ParticipantAnswerCreateWithoutQuestionInput[] | ParticipantAnswerUncheckedCreateWithoutQuestionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutQuestionInput | ParticipantAnswerCreateOrConnectWithoutQuestionInput[]
-    createMany?: ParticipantAnswerCreateManyQuestionInputEnvelope
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
+  export type GameSessionParticipantAnswerCreateNestedManyWithoutQuestionInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput> | GameSessionParticipantAnswerCreateWithoutQuestionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput | GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyQuestionInputEnvelope
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
   }
 
   export type AttemptAnswerCreateNestedManyWithoutQuestionInput = {
@@ -23469,11 +22374,11 @@ export namespace Prisma {
     connect?: AnswerOptionWhereUniqueInput | AnswerOptionWhereUniqueInput[]
   }
 
-  export type ParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutQuestionInput, ParticipantAnswerUncheckedCreateWithoutQuestionInput> | ParticipantAnswerCreateWithoutQuestionInput[] | ParticipantAnswerUncheckedCreateWithoutQuestionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutQuestionInput | ParticipantAnswerCreateOrConnectWithoutQuestionInput[]
-    createMany?: ParticipantAnswerCreateManyQuestionInputEnvelope
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
+  export type GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput> | GameSessionParticipantAnswerCreateWithoutQuestionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput | GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyQuestionInputEnvelope
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
   }
 
   export type AttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput = {
@@ -23514,18 +22419,18 @@ export namespace Prisma {
     deleteMany?: AnswerOptionScalarWhereInput | AnswerOptionScalarWhereInput[]
   }
 
-  export type ParticipantAnswerUpdateManyWithoutQuestionNestedInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutQuestionInput, ParticipantAnswerUncheckedCreateWithoutQuestionInput> | ParticipantAnswerCreateWithoutQuestionInput[] | ParticipantAnswerUncheckedCreateWithoutQuestionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutQuestionInput | ParticipantAnswerCreateOrConnectWithoutQuestionInput[]
-    upsert?: ParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput | ParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput[]
-    createMany?: ParticipantAnswerCreateManyQuestionInputEnvelope
-    set?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    disconnect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    delete?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    update?: ParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput | ParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput[]
-    updateMany?: ParticipantAnswerUpdateManyWithWhereWithoutQuestionInput | ParticipantAnswerUpdateManyWithWhereWithoutQuestionInput[]
-    deleteMany?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
+  export type GameSessionParticipantAnswerUpdateManyWithoutQuestionNestedInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput> | GameSessionParticipantAnswerCreateWithoutQuestionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput | GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput[]
+    upsert?: GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput | GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyQuestionInputEnvelope
+    set?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    disconnect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    delete?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    update?: GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput | GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput[]
+    updateMany?: GameSessionParticipantAnswerUpdateManyWithWhereWithoutQuestionInput | GameSessionParticipantAnswerUpdateManyWithWhereWithoutQuestionInput[]
+    deleteMany?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
   }
 
   export type AttemptAnswerUpdateManyWithoutQuestionNestedInput = {
@@ -23556,18 +22461,18 @@ export namespace Prisma {
     deleteMany?: AnswerOptionScalarWhereInput | AnswerOptionScalarWhereInput[]
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutQuestionInput, ParticipantAnswerUncheckedCreateWithoutQuestionInput> | ParticipantAnswerCreateWithoutQuestionInput[] | ParticipantAnswerUncheckedCreateWithoutQuestionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutQuestionInput | ParticipantAnswerCreateOrConnectWithoutQuestionInput[]
-    upsert?: ParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput | ParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput[]
-    createMany?: ParticipantAnswerCreateManyQuestionInputEnvelope
-    set?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    disconnect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    delete?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    update?: ParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput | ParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput[]
-    updateMany?: ParticipantAnswerUpdateManyWithWhereWithoutQuestionInput | ParticipantAnswerUpdateManyWithWhereWithoutQuestionInput[]
-    deleteMany?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
+  export type GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput> | GameSessionParticipantAnswerCreateWithoutQuestionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput | GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput[]
+    upsert?: GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput | GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyQuestionInputEnvelope
+    set?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    disconnect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    delete?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    update?: GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput | GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput[]
+    updateMany?: GameSessionParticipantAnswerUpdateManyWithWhereWithoutQuestionInput | GameSessionParticipantAnswerUpdateManyWithWhereWithoutQuestionInput[]
+    deleteMany?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
   }
 
   export type AttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput = {
@@ -23590,11 +22495,11 @@ export namespace Prisma {
     connect?: QuestionWhereUniqueInput
   }
 
-  export type ParticipantAnswerCreateNestedManyWithoutSelectedOptionInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutSelectedOptionInput, ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | ParticipantAnswerCreateWithoutSelectedOptionInput[] | ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
-    createMany?: ParticipantAnswerCreateManySelectedOptionInputEnvelope
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
+  export type GameSessionParticipantAnswerCreateNestedManyWithoutSelectedOptionInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | GameSessionParticipantAnswerCreateWithoutSelectedOptionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManySelectedOptionInputEnvelope
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
   }
 
   export type AttemptAnswerCreateNestedManyWithoutSelectedOptionInput = {
@@ -23604,11 +22509,11 @@ export namespace Prisma {
     connect?: AttemptAnswerWhereUniqueInput | AttemptAnswerWhereUniqueInput[]
   }
 
-  export type ParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutSelectedOptionInput, ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | ParticipantAnswerCreateWithoutSelectedOptionInput[] | ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
-    createMany?: ParticipantAnswerCreateManySelectedOptionInputEnvelope
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
+  export type GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | GameSessionParticipantAnswerCreateWithoutSelectedOptionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManySelectedOptionInputEnvelope
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
   }
 
   export type AttemptAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput = {
@@ -23626,18 +22531,18 @@ export namespace Prisma {
     update?: XOR<XOR<QuestionUpdateToOneWithWhereWithoutAnswerOptionsInput, QuestionUpdateWithoutAnswerOptionsInput>, QuestionUncheckedUpdateWithoutAnswerOptionsInput>
   }
 
-  export type ParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutSelectedOptionInput, ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | ParticipantAnswerCreateWithoutSelectedOptionInput[] | ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
-    upsert?: ParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput | ParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput[]
-    createMany?: ParticipantAnswerCreateManySelectedOptionInputEnvelope
-    set?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    disconnect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    delete?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    update?: ParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput | ParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput[]
-    updateMany?: ParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput | ParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput[]
-    deleteMany?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
+  export type GameSessionParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | GameSessionParticipantAnswerCreateWithoutSelectedOptionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
+    upsert?: GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput | GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManySelectedOptionInputEnvelope
+    set?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    disconnect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    delete?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    update?: GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput | GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput[]
+    updateMany?: GameSessionParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput | GameSessionParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput[]
+    deleteMany?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
   }
 
   export type AttemptAnswerUpdateManyWithoutSelectedOptionNestedInput = {
@@ -23654,18 +22559,18 @@ export namespace Prisma {
     deleteMany?: AttemptAnswerScalarWhereInput | AttemptAnswerScalarWhereInput[]
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutSelectedOptionInput, ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | ParticipantAnswerCreateWithoutSelectedOptionInput[] | ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
-    upsert?: ParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput | ParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput[]
-    createMany?: ParticipantAnswerCreateManySelectedOptionInputEnvelope
-    set?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    disconnect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    delete?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    update?: ParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput | ParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput[]
-    updateMany?: ParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput | ParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput[]
-    deleteMany?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
+  export type GameSessionParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput> | GameSessionParticipantAnswerCreateWithoutSelectedOptionInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput | GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput[]
+    upsert?: GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput | GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput[]
+    createMany?: GameSessionParticipantAnswerCreateManySelectedOptionInputEnvelope
+    set?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    disconnect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    delete?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    update?: GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput | GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput[]
+    updateMany?: GameSessionParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput | GameSessionParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput[]
+    deleteMany?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
   }
 
   export type AttemptAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput = {
@@ -23694,34 +22599,26 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type GameSettingsCreateNestedOneWithoutGameSessionInput = {
-    create?: XOR<GameSettingsCreateWithoutGameSessionInput, GameSettingsUncheckedCreateWithoutGameSessionInput>
-    connectOrCreate?: GameSettingsCreateOrConnectWithoutGameSessionInput
-    connect?: GameSettingsWhereUniqueInput
+  export type GameSessionParticipantCreateNestedManyWithoutSessionInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutSessionInput, GameSessionParticipantUncheckedCreateWithoutSessionInput> | GameSessionParticipantCreateWithoutSessionInput[] | GameSessionParticipantUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutSessionInput | GameSessionParticipantCreateOrConnectWithoutSessionInput[]
+    createMany?: GameSessionParticipantCreateManySessionInputEnvelope
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
   }
 
-  export type GameParticipantCreateNestedManyWithoutGameSessionInput = {
-    create?: XOR<GameParticipantCreateWithoutGameSessionInput, GameParticipantUncheckedCreateWithoutGameSessionInput> | GameParticipantCreateWithoutGameSessionInput[] | GameParticipantUncheckedCreateWithoutGameSessionInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutGameSessionInput | GameParticipantCreateOrConnectWithoutGameSessionInput[]
-    createMany?: GameParticipantCreateManyGameSessionInputEnvelope
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-  }
-
-  export type GameSettingsUncheckedCreateNestedOneWithoutGameSessionInput = {
-    create?: XOR<GameSettingsCreateWithoutGameSessionInput, GameSettingsUncheckedCreateWithoutGameSessionInput>
-    connectOrCreate?: GameSettingsCreateOrConnectWithoutGameSessionInput
-    connect?: GameSettingsWhereUniqueInput
-  }
-
-  export type GameParticipantUncheckedCreateNestedManyWithoutGameSessionInput = {
-    create?: XOR<GameParticipantCreateWithoutGameSessionInput, GameParticipantUncheckedCreateWithoutGameSessionInput> | GameParticipantCreateWithoutGameSessionInput[] | GameParticipantUncheckedCreateWithoutGameSessionInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutGameSessionInput | GameParticipantCreateOrConnectWithoutGameSessionInput[]
-    createMany?: GameParticipantCreateManyGameSessionInputEnvelope
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
+  export type GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutSessionInput, GameSessionParticipantUncheckedCreateWithoutSessionInput> | GameSessionParticipantCreateWithoutSessionInput[] | GameSessionParticipantUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutSessionInput | GameSessionParticipantCreateOrConnectWithoutSessionInput[]
+    createMany?: GameSessionParticipantCreateManySessionInputEnvelope
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
   }
 
   export type EnumGameStatusFieldUpdateOperationsInput = {
     set?: $Enums.GameStatus
+  }
+
+  export type EnumGamePaceFieldUpdateOperationsInput = {
+    set?: $Enums.GamePace
   }
 
   export type QuizUpdateOneRequiredWithoutGameSessionsNestedInput = {
@@ -23740,66 +22637,32 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHostedGameSessionsInput, UserUpdateWithoutHostedGameSessionsInput>, UserUncheckedUpdateWithoutHostedGameSessionsInput>
   }
 
-  export type GameSettingsUpdateOneWithoutGameSessionNestedInput = {
-    create?: XOR<GameSettingsCreateWithoutGameSessionInput, GameSettingsUncheckedCreateWithoutGameSessionInput>
-    connectOrCreate?: GameSettingsCreateOrConnectWithoutGameSessionInput
-    upsert?: GameSettingsUpsertWithoutGameSessionInput
-    disconnect?: GameSettingsWhereInput | boolean
-    delete?: GameSettingsWhereInput | boolean
-    connect?: GameSettingsWhereUniqueInput
-    update?: XOR<XOR<GameSettingsUpdateToOneWithWhereWithoutGameSessionInput, GameSettingsUpdateWithoutGameSessionInput>, GameSettingsUncheckedUpdateWithoutGameSessionInput>
+  export type GameSessionParticipantUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutSessionInput, GameSessionParticipantUncheckedCreateWithoutSessionInput> | GameSessionParticipantCreateWithoutSessionInput[] | GameSessionParticipantUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutSessionInput | GameSessionParticipantCreateOrConnectWithoutSessionInput[]
+    upsert?: GameSessionParticipantUpsertWithWhereUniqueWithoutSessionInput | GameSessionParticipantUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: GameSessionParticipantCreateManySessionInputEnvelope
+    set?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    disconnect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    delete?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    update?: GameSessionParticipantUpdateWithWhereUniqueWithoutSessionInput | GameSessionParticipantUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: GameSessionParticipantUpdateManyWithWhereWithoutSessionInput | GameSessionParticipantUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: GameSessionParticipantScalarWhereInput | GameSessionParticipantScalarWhereInput[]
   }
 
-  export type GameParticipantUpdateManyWithoutGameSessionNestedInput = {
-    create?: XOR<GameParticipantCreateWithoutGameSessionInput, GameParticipantUncheckedCreateWithoutGameSessionInput> | GameParticipantCreateWithoutGameSessionInput[] | GameParticipantUncheckedCreateWithoutGameSessionInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutGameSessionInput | GameParticipantCreateOrConnectWithoutGameSessionInput[]
-    upsert?: GameParticipantUpsertWithWhereUniqueWithoutGameSessionInput | GameParticipantUpsertWithWhereUniqueWithoutGameSessionInput[]
-    createMany?: GameParticipantCreateManyGameSessionInputEnvelope
-    set?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    disconnect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    delete?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    update?: GameParticipantUpdateWithWhereUniqueWithoutGameSessionInput | GameParticipantUpdateWithWhereUniqueWithoutGameSessionInput[]
-    updateMany?: GameParticipantUpdateManyWithWhereWithoutGameSessionInput | GameParticipantUpdateManyWithWhereWithoutGameSessionInput[]
-    deleteMany?: GameParticipantScalarWhereInput | GameParticipantScalarWhereInput[]
-  }
-
-  export type GameSettingsUncheckedUpdateOneWithoutGameSessionNestedInput = {
-    create?: XOR<GameSettingsCreateWithoutGameSessionInput, GameSettingsUncheckedCreateWithoutGameSessionInput>
-    connectOrCreate?: GameSettingsCreateOrConnectWithoutGameSessionInput
-    upsert?: GameSettingsUpsertWithoutGameSessionInput
-    disconnect?: GameSettingsWhereInput | boolean
-    delete?: GameSettingsWhereInput | boolean
-    connect?: GameSettingsWhereUniqueInput
-    update?: XOR<XOR<GameSettingsUpdateToOneWithWhereWithoutGameSessionInput, GameSettingsUpdateWithoutGameSessionInput>, GameSettingsUncheckedUpdateWithoutGameSessionInput>
-  }
-
-  export type GameParticipantUncheckedUpdateManyWithoutGameSessionNestedInput = {
-    create?: XOR<GameParticipantCreateWithoutGameSessionInput, GameParticipantUncheckedCreateWithoutGameSessionInput> | GameParticipantCreateWithoutGameSessionInput[] | GameParticipantUncheckedCreateWithoutGameSessionInput[]
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutGameSessionInput | GameParticipantCreateOrConnectWithoutGameSessionInput[]
-    upsert?: GameParticipantUpsertWithWhereUniqueWithoutGameSessionInput | GameParticipantUpsertWithWhereUniqueWithoutGameSessionInput[]
-    createMany?: GameParticipantCreateManyGameSessionInputEnvelope
-    set?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    disconnect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    delete?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    connect?: GameParticipantWhereUniqueInput | GameParticipantWhereUniqueInput[]
-    update?: GameParticipantUpdateWithWhereUniqueWithoutGameSessionInput | GameParticipantUpdateWithWhereUniqueWithoutGameSessionInput[]
-    updateMany?: GameParticipantUpdateManyWithWhereWithoutGameSessionInput | GameParticipantUpdateManyWithWhereWithoutGameSessionInput[]
-    deleteMany?: GameParticipantScalarWhereInput | GameParticipantScalarWhereInput[]
-  }
-
-  export type GameSessionCreateNestedOneWithoutSettingsInput = {
-    create?: XOR<GameSessionCreateWithoutSettingsInput, GameSessionUncheckedCreateWithoutSettingsInput>
-    connectOrCreate?: GameSessionCreateOrConnectWithoutSettingsInput
-    connect?: GameSessionWhereUniqueInput
-  }
-
-  export type GameSessionUpdateOneRequiredWithoutSettingsNestedInput = {
-    create?: XOR<GameSessionCreateWithoutSettingsInput, GameSessionUncheckedCreateWithoutSettingsInput>
-    connectOrCreate?: GameSessionCreateOrConnectWithoutSettingsInput
-    upsert?: GameSessionUpsertWithoutSettingsInput
-    connect?: GameSessionWhereUniqueInput
-    update?: XOR<XOR<GameSessionUpdateToOneWithWhereWithoutSettingsInput, GameSessionUpdateWithoutSettingsInput>, GameSessionUncheckedUpdateWithoutSettingsInput>
+  export type GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutSessionInput, GameSessionParticipantUncheckedCreateWithoutSessionInput> | GameSessionParticipantCreateWithoutSessionInput[] | GameSessionParticipantUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutSessionInput | GameSessionParticipantCreateOrConnectWithoutSessionInput[]
+    upsert?: GameSessionParticipantUpsertWithWhereUniqueWithoutSessionInput | GameSessionParticipantUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: GameSessionParticipantCreateManySessionInputEnvelope
+    set?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    disconnect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    delete?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    connect?: GameSessionParticipantWhereUniqueInput | GameSessionParticipantWhereUniqueInput[]
+    update?: GameSessionParticipantUpdateWithWhereUniqueWithoutSessionInput | GameSessionParticipantUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: GameSessionParticipantUpdateManyWithWhereWithoutSessionInput | GameSessionParticipantUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: GameSessionParticipantScalarWhereInput | GameSessionParticipantScalarWhereInput[]
   }
 
   export type GameSessionCreateNestedOneWithoutParticipantsInput = {
@@ -23814,18 +22677,18 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type ParticipantAnswerCreateNestedManyWithoutParticipantInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutParticipantInput, ParticipantAnswerUncheckedCreateWithoutParticipantInput> | ParticipantAnswerCreateWithoutParticipantInput[] | ParticipantAnswerUncheckedCreateWithoutParticipantInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutParticipantInput | ParticipantAnswerCreateOrConnectWithoutParticipantInput[]
-    createMany?: ParticipantAnswerCreateManyParticipantInputEnvelope
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
+  export type GameSessionParticipantAnswerCreateNestedManyWithoutParticipantInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput> | GameSessionParticipantAnswerCreateWithoutParticipantInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput | GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyParticipantInputEnvelope
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
   }
 
-  export type ParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutParticipantInput, ParticipantAnswerUncheckedCreateWithoutParticipantInput> | ParticipantAnswerCreateWithoutParticipantInput[] | ParticipantAnswerUncheckedCreateWithoutParticipantInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutParticipantInput | ParticipantAnswerCreateOrConnectWithoutParticipantInput[]
-    createMany?: ParticipantAnswerCreateManyParticipantInputEnvelope
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
+  export type GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput> | GameSessionParticipantAnswerCreateWithoutParticipantInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput | GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyParticipantInputEnvelope
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
   }
 
   export type GameSessionUpdateOneRequiredWithoutParticipantsNestedInput = {
@@ -23844,42 +22707,42 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGameParticipationsInput, UserUpdateWithoutGameParticipationsInput>, UserUncheckedUpdateWithoutGameParticipationsInput>
   }
 
-  export type ParticipantAnswerUpdateManyWithoutParticipantNestedInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutParticipantInput, ParticipantAnswerUncheckedCreateWithoutParticipantInput> | ParticipantAnswerCreateWithoutParticipantInput[] | ParticipantAnswerUncheckedCreateWithoutParticipantInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutParticipantInput | ParticipantAnswerCreateOrConnectWithoutParticipantInput[]
-    upsert?: ParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput | ParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput[]
-    createMany?: ParticipantAnswerCreateManyParticipantInputEnvelope
-    set?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    disconnect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    delete?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    update?: ParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput | ParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput[]
-    updateMany?: ParticipantAnswerUpdateManyWithWhereWithoutParticipantInput | ParticipantAnswerUpdateManyWithWhereWithoutParticipantInput[]
-    deleteMany?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
+  export type GameSessionParticipantAnswerUpdateManyWithoutParticipantNestedInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput> | GameSessionParticipantAnswerCreateWithoutParticipantInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput | GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput[]
+    upsert?: GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput | GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyParticipantInputEnvelope
+    set?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    disconnect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    delete?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    update?: GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput | GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput[]
+    updateMany?: GameSessionParticipantAnswerUpdateManyWithWhereWithoutParticipantInput | GameSessionParticipantAnswerUpdateManyWithWhereWithoutParticipantInput[]
+    deleteMany?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput = {
-    create?: XOR<ParticipantAnswerCreateWithoutParticipantInput, ParticipantAnswerUncheckedCreateWithoutParticipantInput> | ParticipantAnswerCreateWithoutParticipantInput[] | ParticipantAnswerUncheckedCreateWithoutParticipantInput[]
-    connectOrCreate?: ParticipantAnswerCreateOrConnectWithoutParticipantInput | ParticipantAnswerCreateOrConnectWithoutParticipantInput[]
-    upsert?: ParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput | ParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput[]
-    createMany?: ParticipantAnswerCreateManyParticipantInputEnvelope
-    set?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    disconnect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    delete?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    connect?: ParticipantAnswerWhereUniqueInput | ParticipantAnswerWhereUniqueInput[]
-    update?: ParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput | ParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput[]
-    updateMany?: ParticipantAnswerUpdateManyWithWhereWithoutParticipantInput | ParticipantAnswerUpdateManyWithWhereWithoutParticipantInput[]
-    deleteMany?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
+  export type GameSessionParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput = {
+    create?: XOR<GameSessionParticipantAnswerCreateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput> | GameSessionParticipantAnswerCreateWithoutParticipantInput[] | GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput[]
+    connectOrCreate?: GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput | GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput[]
+    upsert?: GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput | GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput[]
+    createMany?: GameSessionParticipantAnswerCreateManyParticipantInputEnvelope
+    set?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    disconnect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    delete?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    connect?: GameSessionParticipantAnswerWhereUniqueInput | GameSessionParticipantAnswerWhereUniqueInput[]
+    update?: GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput | GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput[]
+    updateMany?: GameSessionParticipantAnswerUpdateManyWithWhereWithoutParticipantInput | GameSessionParticipantAnswerUpdateManyWithWhereWithoutParticipantInput[]
+    deleteMany?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
   }
 
-  export type ParticipantAnswerCreateselectedOptionIdsInput = {
+  export type GameSessionParticipantAnswerCreateselectedOptionIdsInput = {
     set: string[]
   }
 
-  export type GameParticipantCreateNestedOneWithoutAnswersInput = {
-    create?: XOR<GameParticipantCreateWithoutAnswersInput, GameParticipantUncheckedCreateWithoutAnswersInput>
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutAnswersInput
-    connect?: GameParticipantWhereUniqueInput
+  export type GameSessionParticipantCreateNestedOneWithoutAnswersInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutAnswersInput, GameSessionParticipantUncheckedCreateWithoutAnswersInput>
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutAnswersInput
+    connect?: GameSessionParticipantWhereUniqueInput
   }
 
   export type QuestionCreateNestedOneWithoutParticipantAnswersInput = {
@@ -23894,17 +22757,17 @@ export namespace Prisma {
     connect?: AnswerOptionWhereUniqueInput
   }
 
-  export type ParticipantAnswerUpdateselectedOptionIdsInput = {
+  export type GameSessionParticipantAnswerUpdateselectedOptionIdsInput = {
     set?: string[]
     push?: string | string[]
   }
 
-  export type GameParticipantUpdateOneRequiredWithoutAnswersNestedInput = {
-    create?: XOR<GameParticipantCreateWithoutAnswersInput, GameParticipantUncheckedCreateWithoutAnswersInput>
-    connectOrCreate?: GameParticipantCreateOrConnectWithoutAnswersInput
-    upsert?: GameParticipantUpsertWithoutAnswersInput
-    connect?: GameParticipantWhereUniqueInput
-    update?: XOR<XOR<GameParticipantUpdateToOneWithWhereWithoutAnswersInput, GameParticipantUpdateWithoutAnswersInput>, GameParticipantUncheckedUpdateWithoutAnswersInput>
+  export type GameSessionParticipantUpdateOneRequiredWithoutAnswersNestedInput = {
+    create?: XOR<GameSessionParticipantCreateWithoutAnswersInput, GameSessionParticipantUncheckedCreateWithoutAnswersInput>
+    connectOrCreate?: GameSessionParticipantCreateOrConnectWithoutAnswersInput
+    upsert?: GameSessionParticipantUpsertWithoutAnswersInput
+    connect?: GameSessionParticipantWhereUniqueInput
+    update?: XOR<XOR<GameSessionParticipantUpdateToOneWithWhereWithoutAnswersInput, GameSessionParticipantUpdateWithoutAnswersInput>, GameSessionParticipantUncheckedUpdateWithoutAnswersInput>
   }
 
   export type QuestionUpdateOneRequiredWithoutParticipantAnswersNestedInput = {
@@ -24343,6 +23206,13 @@ export namespace Prisma {
     not?: NestedEnumGameStatusFilter<$PrismaModel> | $Enums.GameStatus
   }
 
+  export type NestedEnumGamePaceFilter<$PrismaModel = never> = {
+    equals?: $Enums.GamePace | EnumGamePaceFieldRefInput<$PrismaModel>
+    in?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    not?: NestedEnumGamePaceFilter<$PrismaModel> | $Enums.GamePace
+  }
+
   export type NestedEnumGameStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.GameStatus | EnumGameStatusFieldRefInput<$PrismaModel>
     in?: $Enums.GameStatus[] | ListEnumGameStatusFieldRefInput<$PrismaModel>
@@ -24351,6 +23221,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumGameStatusFilter<$PrismaModel>
     _max?: NestedEnumGameStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumGamePaceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GamePace | EnumGamePaceFieldRefInput<$PrismaModel>
+    in?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GamePace[] | ListEnumGamePaceFieldRefInput<$PrismaModel>
+    not?: NestedEnumGamePaceWithAggregatesFilter<$PrismaModel> | $Enums.GamePace
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGamePaceFilter<$PrismaModel>
+    _max?: NestedEnumGamePaceFilter<$PrismaModel>
   }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -24447,31 +23327,39 @@ export namespace Prisma {
   export type GameSessionCreateWithoutHostInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     quiz: QuizCreateNestedOneWithoutGameSessionsInput
-    settings?: GameSettingsCreateNestedOneWithoutGameSessionInput
-    participants?: GameParticipantCreateNestedManyWithoutGameSessionInput
+    participants?: GameSessionParticipantCreateNestedManyWithoutSessionInput
   }
 
   export type GameSessionUncheckedCreateWithoutHostInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     quizId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    settings?: GameSettingsUncheckedCreateNestedOneWithoutGameSessionInput
-    participants?: GameParticipantUncheckedCreateNestedManyWithoutGameSessionInput
+    participants?: GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput
   }
 
   export type GameSessionCreateOrConnectWithoutHostInput = {
@@ -24484,35 +23372,41 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type GameParticipantCreateWithoutUserInput = {
+  export type GameSessionParticipantCreateWithoutUserInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
+    isConnected?: boolean
     joinedAt?: Date | string
     updatedAt?: Date | string
-    gameSession: GameSessionCreateNestedOneWithoutParticipantsInput
-    answers?: ParticipantAnswerCreateNestedManyWithoutParticipantInput
+    session: GameSessionCreateNestedOneWithoutParticipantsInput
+    answers?: GameSessionParticipantAnswerCreateNestedManyWithoutParticipantInput
   }
 
-  export type GameParticipantUncheckedCreateWithoutUserInput = {
+  export type GameSessionParticipantUncheckedCreateWithoutUserInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
-    gameSessionId: string
+    isConnected?: boolean
+    sessionId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
-    answers?: ParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput
+    answers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput
   }
 
-  export type GameParticipantCreateOrConnectWithoutUserInput = {
-    where: GameParticipantWhereUniqueInput
-    create: XOR<GameParticipantCreateWithoutUserInput, GameParticipantUncheckedCreateWithoutUserInput>
+  export type GameSessionParticipantCreateOrConnectWithoutUserInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    create: XOR<GameSessionParticipantCreateWithoutUserInput, GameSessionParticipantUncheckedCreateWithoutUserInput>
   }
 
-  export type GameParticipantCreateManyUserInputEnvelope = {
-    data: GameParticipantCreateManyUserInput | GameParticipantCreateManyUserInput[]
+  export type GameSessionParticipantCreateManyUserInputEnvelope = {
+    data: GameSessionParticipantCreateManyUserInput | GameSessionParticipantCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -24679,45 +23573,53 @@ export namespace Prisma {
     NOT?: GameSessionScalarWhereInput | GameSessionScalarWhereInput[]
     id?: StringFilter<"GameSession"> | string
     roomCode?: StringFilter<"GameSession"> | string
+    roomName?: StringFilter<"GameSession"> | string
     status?: EnumGameStatusFilter<"GameSession"> | $Enums.GameStatus
+    pace?: EnumGamePaceFilter<"GameSession"> | $Enums.GamePace
+    timePerQuestion?: IntNullableFilter<"GameSession"> | number | null
     currentQuestionIndex?: IntFilter<"GameSession"> | number
-    isPublic?: BoolFilter<"GameSession"> | boolean
+    maxPlayers?: IntFilter<"GameSession"> | number
+    playersJoined?: IntFilter<"GameSession"> | number
+    quizName?: StringFilter<"GameSession"> | string
+    hostName?: StringFilter<"GameSession"> | string
     quizId?: StringFilter<"GameSession"> | string
     hostId?: StringFilter<"GameSession"> | string
+    createdAt?: DateTimeFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
-    createdAt?: DateTimeFilter<"GameSession"> | Date | string
-    updatedAt?: DateTimeFilter<"GameSession"> | Date | string
   }
 
-  export type GameParticipantUpsertWithWhereUniqueWithoutUserInput = {
-    where: GameParticipantWhereUniqueInput
-    update: XOR<GameParticipantUpdateWithoutUserInput, GameParticipantUncheckedUpdateWithoutUserInput>
-    create: XOR<GameParticipantCreateWithoutUserInput, GameParticipantUncheckedCreateWithoutUserInput>
+  export type GameSessionParticipantUpsertWithWhereUniqueWithoutUserInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    update: XOR<GameSessionParticipantUpdateWithoutUserInput, GameSessionParticipantUncheckedUpdateWithoutUserInput>
+    create: XOR<GameSessionParticipantCreateWithoutUserInput, GameSessionParticipantUncheckedCreateWithoutUserInput>
   }
 
-  export type GameParticipantUpdateWithWhereUniqueWithoutUserInput = {
-    where: GameParticipantWhereUniqueInput
-    data: XOR<GameParticipantUpdateWithoutUserInput, GameParticipantUncheckedUpdateWithoutUserInput>
+  export type GameSessionParticipantUpdateWithWhereUniqueWithoutUserInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    data: XOR<GameSessionParticipantUpdateWithoutUserInput, GameSessionParticipantUncheckedUpdateWithoutUserInput>
   }
 
-  export type GameParticipantUpdateManyWithWhereWithoutUserInput = {
-    where: GameParticipantScalarWhereInput
-    data: XOR<GameParticipantUpdateManyMutationInput, GameParticipantUncheckedUpdateManyWithoutUserInput>
+  export type GameSessionParticipantUpdateManyWithWhereWithoutUserInput = {
+    where: GameSessionParticipantScalarWhereInput
+    data: XOR<GameSessionParticipantUpdateManyMutationInput, GameSessionParticipantUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type GameParticipantScalarWhereInput = {
-    AND?: GameParticipantScalarWhereInput | GameParticipantScalarWhereInput[]
-    OR?: GameParticipantScalarWhereInput[]
-    NOT?: GameParticipantScalarWhereInput | GameParticipantScalarWhereInput[]
-    id?: StringFilter<"GameParticipant"> | string
-    score?: IntFilter<"GameParticipant"> | number
-    streak?: IntFilter<"GameParticipant"> | number
-    rank?: IntNullableFilter<"GameParticipant"> | number | null
-    gameSessionId?: StringFilter<"GameParticipant"> | string
-    userId?: StringFilter<"GameParticipant"> | string
-    joinedAt?: DateTimeFilter<"GameParticipant"> | Date | string
-    updatedAt?: DateTimeFilter<"GameParticipant"> | Date | string
+  export type GameSessionParticipantScalarWhereInput = {
+    AND?: GameSessionParticipantScalarWhereInput | GameSessionParticipantScalarWhereInput[]
+    OR?: GameSessionParticipantScalarWhereInput[]
+    NOT?: GameSessionParticipantScalarWhereInput | GameSessionParticipantScalarWhereInput[]
+    id?: StringFilter<"GameSessionParticipant"> | string
+    participantName?: StringFilter<"GameSessionParticipant"> | string
+    avatar?: StringNullableFilter<"GameSessionParticipant"> | string | null
+    score?: IntFilter<"GameSessionParticipant"> | number
+    streak?: IntFilter<"GameSessionParticipant"> | number
+    rank?: IntNullableFilter<"GameSessionParticipant"> | number | null
+    isConnected?: BoolFilter<"GameSessionParticipant"> | boolean
+    sessionId?: StringFilter<"GameSessionParticipant"> | string
+    userId?: StringFilter<"GameSessionParticipant"> | string
+    joinedAt?: DateTimeFilter<"GameSessionParticipant"> | Date | string
+    updatedAt?: DateTimeFilter<"GameSessionParticipant"> | Date | string
   }
 
   export type QuizAttemptUpsertWithWhereUniqueWithoutUserInput = {
@@ -24941,7 +23843,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     hostedGameSessions?: GameSessionCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsCreateNestedOneWithoutUserInput
@@ -24969,7 +23871,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     hostedGameSessions?: GameSessionUncheckedCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
@@ -24990,7 +23892,7 @@ export namespace Prisma {
     order: number
     createdAt?: Date | string
     answerOptions?: AnswerOptionCreateNestedManyWithoutQuestionInput
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutQuestionInput
     attemptAnswers?: AttemptAnswerCreateNestedManyWithoutQuestionInput
   }
 
@@ -25003,7 +23905,7 @@ export namespace Prisma {
     order: number
     createdAt?: Date | string
     answerOptions?: AnswerOptionUncheckedCreateNestedManyWithoutQuestionInput
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
     attemptAnswers?: AttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput
   }
 
@@ -25020,31 +23922,39 @@ export namespace Prisma {
   export type GameSessionCreateWithoutQuizInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     host: UserCreateNestedOneWithoutHostedGameSessionsInput
-    settings?: GameSettingsCreateNestedOneWithoutGameSessionInput
-    participants?: GameParticipantCreateNestedManyWithoutGameSessionInput
+    participants?: GameSessionParticipantCreateNestedManyWithoutSessionInput
   }
 
   export type GameSessionUncheckedCreateWithoutQuizInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     hostId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    settings?: GameSettingsUncheckedCreateNestedOneWithoutGameSessionInput
-    participants?: GameParticipantUncheckedCreateNestedManyWithoutGameSessionInput
+    participants?: GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput
   }
 
   export type GameSessionCreateOrConnectWithoutQuizInput = {
@@ -25178,7 +24088,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     hostedGameSessions?: GameSessionUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUpdateOneWithoutUserNestedInput
@@ -25206,7 +24116,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     hostedGameSessions?: GameSessionUncheckedUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
@@ -25360,7 +24270,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsCreateNestedOneWithoutUserInput
@@ -25388,7 +24298,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizUncheckedCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionUncheckedCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
@@ -25485,7 +24395,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUpdateOneWithoutUserNestedInput
@@ -25513,7 +24423,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUncheckedUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUncheckedUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
@@ -25572,7 +24482,7 @@ export namespace Prisma {
     isCorrect?: boolean
     matchText?: string | null
     order: number
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutSelectedOptionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutSelectedOptionInput
     attemptAnswers?: AttemptAnswerCreateNestedManyWithoutSelectedOptionInput
   }
 
@@ -25582,7 +24492,7 @@ export namespace Prisma {
     isCorrect?: boolean
     matchText?: string | null
     order: number
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
     attemptAnswers?: AttemptAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
   }
 
@@ -25596,39 +24506,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ParticipantAnswerCreateWithoutQuestionInput = {
+  export type GameSessionParticipantAnswerCreateWithoutQuestionInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    pointsAwarded?: number
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
-    participant: GameParticipantCreateNestedOneWithoutAnswersInput
+    submittedAt?: Date | string
+    participant: GameSessionParticipantCreateNestedOneWithoutAnswersInput
     selectedOption?: AnswerOptionCreateNestedOneWithoutParticipantAnswersInput
   }
 
-  export type ParticipantAnswerUncheckedCreateWithoutQuestionInput = {
+  export type GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     participantId: string
+    sessionId: string
     selectedOptionId?: string | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
-  export type ParticipantAnswerCreateOrConnectWithoutQuestionInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    create: XOR<ParticipantAnswerCreateWithoutQuestionInput, ParticipantAnswerUncheckedCreateWithoutQuestionInput>
+  export type GameSessionParticipantAnswerCreateOrConnectWithoutQuestionInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    create: XOR<GameSessionParticipantAnswerCreateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput>
   }
 
-  export type ParticipantAnswerCreateManyQuestionInputEnvelope = {
-    data: ParticipantAnswerCreateManyQuestionInput | ParticipantAnswerCreateManyQuestionInput[]
+  export type GameSessionParticipantAnswerCreateManyQuestionInputEnvelope = {
+    data: GameSessionParticipantAnswerCreateManyQuestionInput | GameSessionParticipantAnswerCreateManyQuestionInput[]
     skipDuplicates?: boolean
   }
 
@@ -25743,37 +24652,37 @@ export namespace Prisma {
     questionId?: StringFilter<"AnswerOption"> | string
   }
 
-  export type ParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    update: XOR<ParticipantAnswerUpdateWithoutQuestionInput, ParticipantAnswerUncheckedUpdateWithoutQuestionInput>
-    create: XOR<ParticipantAnswerCreateWithoutQuestionInput, ParticipantAnswerUncheckedCreateWithoutQuestionInput>
+  export type GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutQuestionInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    update: XOR<GameSessionParticipantAnswerUpdateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedUpdateWithoutQuestionInput>
+    create: XOR<GameSessionParticipantAnswerCreateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedCreateWithoutQuestionInput>
   }
 
-  export type ParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    data: XOR<ParticipantAnswerUpdateWithoutQuestionInput, ParticipantAnswerUncheckedUpdateWithoutQuestionInput>
+  export type GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutQuestionInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    data: XOR<GameSessionParticipantAnswerUpdateWithoutQuestionInput, GameSessionParticipantAnswerUncheckedUpdateWithoutQuestionInput>
   }
 
-  export type ParticipantAnswerUpdateManyWithWhereWithoutQuestionInput = {
-    where: ParticipantAnswerScalarWhereInput
-    data: XOR<ParticipantAnswerUpdateManyMutationInput, ParticipantAnswerUncheckedUpdateManyWithoutQuestionInput>
+  export type GameSessionParticipantAnswerUpdateManyWithWhereWithoutQuestionInput = {
+    where: GameSessionParticipantAnswerScalarWhereInput
+    data: XOR<GameSessionParticipantAnswerUpdateManyMutationInput, GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionInput>
   }
 
-  export type ParticipantAnswerScalarWhereInput = {
-    AND?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
-    OR?: ParticipantAnswerScalarWhereInput[]
-    NOT?: ParticipantAnswerScalarWhereInput | ParticipantAnswerScalarWhereInput[]
-    id?: StringFilter<"ParticipantAnswer"> | string
-    isCorrect?: BoolFilter<"ParticipantAnswer"> | boolean
-    pointsEarned?: IntFilter<"ParticipantAnswer"> | number
-    timeToAnswer?: IntNullableFilter<"ParticipantAnswer"> | number | null
-    participantId?: StringFilter<"ParticipantAnswer"> | string
-    questionId?: StringFilter<"ParticipantAnswer"> | string
-    selectedOptionId?: StringNullableFilter<"ParticipantAnswer"> | string | null
-    selectedOptionIds?: StringNullableListFilter<"ParticipantAnswer">
-    textResponse?: StringNullableFilter<"ParticipantAnswer"> | string | null
-    responseJson?: JsonNullableFilter<"ParticipantAnswer">
-    answeredAt?: DateTimeFilter<"ParticipantAnswer"> | Date | string
+  export type GameSessionParticipantAnswerScalarWhereInput = {
+    AND?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
+    OR?: GameSessionParticipantAnswerScalarWhereInput[]
+    NOT?: GameSessionParticipantAnswerScalarWhereInput | GameSessionParticipantAnswerScalarWhereInput[]
+    id?: StringFilter<"GameSessionParticipantAnswer"> | string
+    isCorrect?: BoolFilter<"GameSessionParticipantAnswer"> | boolean
+    pointsAwarded?: IntFilter<"GameSessionParticipantAnswer"> | number
+    participantId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    sessionId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    questionId?: StringFilter<"GameSessionParticipantAnswer"> | string
+    selectedOptionId?: StringNullableFilter<"GameSessionParticipantAnswer"> | string | null
+    selectedOptionIds?: StringNullableListFilter<"GameSessionParticipantAnswer">
+    textResponse?: StringNullableFilter<"GameSessionParticipantAnswer"> | string | null
+    responseJson?: JsonNullableFilter<"GameSessionParticipantAnswer">
+    submittedAt?: DateTimeFilter<"GameSessionParticipantAnswer"> | Date | string
   }
 
   export type AttemptAnswerUpsertWithWhereUniqueWithoutQuestionInput = {
@@ -25815,7 +24724,7 @@ export namespace Prisma {
     order: number
     createdAt?: Date | string
     quiz: QuizCreateNestedOneWithoutQuestionsInput
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutQuestionInput
     attemptAnswers?: AttemptAnswerCreateNestedManyWithoutQuestionInput
   }
 
@@ -25828,7 +24737,7 @@ export namespace Prisma {
     order: number
     quizId: string
     createdAt?: Date | string
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
     attemptAnswers?: AttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput
   }
 
@@ -25837,39 +24746,38 @@ export namespace Prisma {
     create: XOR<QuestionCreateWithoutAnswerOptionsInput, QuestionUncheckedCreateWithoutAnswerOptionsInput>
   }
 
-  export type ParticipantAnswerCreateWithoutSelectedOptionInput = {
+  export type GameSessionParticipantAnswerCreateWithoutSelectedOptionInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    pointsAwarded?: number
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
-    participant: GameParticipantCreateNestedOneWithoutAnswersInput
+    submittedAt?: Date | string
+    participant: GameSessionParticipantCreateNestedOneWithoutAnswersInput
     question: QuestionCreateNestedOneWithoutParticipantAnswersInput
   }
 
-  export type ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput = {
+  export type GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     participantId: string
+    sessionId: string
     questionId: string
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
-  export type ParticipantAnswerCreateOrConnectWithoutSelectedOptionInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    create: XOR<ParticipantAnswerCreateWithoutSelectedOptionInput, ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput>
+  export type GameSessionParticipantAnswerCreateOrConnectWithoutSelectedOptionInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    create: XOR<GameSessionParticipantAnswerCreateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput>
   }
 
-  export type ParticipantAnswerCreateManySelectedOptionInputEnvelope = {
-    data: ParticipantAnswerCreateManySelectedOptionInput | ParticipantAnswerCreateManySelectedOptionInput[]
+  export type GameSessionParticipantAnswerCreateManySelectedOptionInputEnvelope = {
+    data: GameSessionParticipantAnswerCreateManySelectedOptionInput | GameSessionParticipantAnswerCreateManySelectedOptionInput[]
     skipDuplicates?: boolean
   }
 
@@ -25923,7 +24831,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneRequiredWithoutQuestionsNestedInput
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutQuestionNestedInput
     attemptAnswers?: AttemptAnswerUpdateManyWithoutQuestionNestedInput
   }
 
@@ -25936,24 +24844,24 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     quizId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
     attemptAnswers?: AttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
-  export type ParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    update: XOR<ParticipantAnswerUpdateWithoutSelectedOptionInput, ParticipantAnswerUncheckedUpdateWithoutSelectedOptionInput>
-    create: XOR<ParticipantAnswerCreateWithoutSelectedOptionInput, ParticipantAnswerUncheckedCreateWithoutSelectedOptionInput>
+  export type GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    update: XOR<GameSessionParticipantAnswerUpdateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedUpdateWithoutSelectedOptionInput>
+    create: XOR<GameSessionParticipantAnswerCreateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedCreateWithoutSelectedOptionInput>
   }
 
-  export type ParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    data: XOR<ParticipantAnswerUpdateWithoutSelectedOptionInput, ParticipantAnswerUncheckedUpdateWithoutSelectedOptionInput>
+  export type GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutSelectedOptionInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    data: XOR<GameSessionParticipantAnswerUpdateWithoutSelectedOptionInput, GameSessionParticipantAnswerUncheckedUpdateWithoutSelectedOptionInput>
   }
 
-  export type ParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput = {
-    where: ParticipantAnswerScalarWhereInput
-    data: XOR<ParticipantAnswerUpdateManyMutationInput, ParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionInput>
+  export type GameSessionParticipantAnswerUpdateManyWithWhereWithoutSelectedOptionInput = {
+    where: GameSessionParticipantAnswerScalarWhereInput
+    data: XOR<GameSessionParticipantAnswerUpdateManyMutationInput, GameSessionParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionInput>
   }
 
   export type AttemptAnswerUpsertWithWhereUniqueWithoutSelectedOptionInput = {
@@ -26040,7 +24948,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     quizzes?: QuizCreateNestedManyWithoutCreatorInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsCreateNestedOneWithoutUserInput
@@ -26068,7 +24976,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     quizzes?: QuizUncheckedCreateNestedManyWithoutCreatorInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
@@ -26080,54 +24988,41 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutHostedGameSessionsInput, UserUncheckedCreateWithoutHostedGameSessionsInput>
   }
 
-  export type GameSettingsCreateWithoutGameSessionInput = {
+  export type GameSessionParticipantCreateWithoutSessionInput = {
     id?: string
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers?: number
-  }
-
-  export type GameSettingsUncheckedCreateWithoutGameSessionInput = {
-    id?: string
-    numQuestions: number
-    timerPerQuestion: number
-    maxPlayers?: number
-  }
-
-  export type GameSettingsCreateOrConnectWithoutGameSessionInput = {
-    where: GameSettingsWhereUniqueInput
-    create: XOR<GameSettingsCreateWithoutGameSessionInput, GameSettingsUncheckedCreateWithoutGameSessionInput>
-  }
-
-  export type GameParticipantCreateWithoutGameSessionInput = {
-    id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
+    isConnected?: boolean
     joinedAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutGameParticipationsInput
-    answers?: ParticipantAnswerCreateNestedManyWithoutParticipantInput
+    answers?: GameSessionParticipantAnswerCreateNestedManyWithoutParticipantInput
   }
 
-  export type GameParticipantUncheckedCreateWithoutGameSessionInput = {
+  export type GameSessionParticipantUncheckedCreateWithoutSessionInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
+    isConnected?: boolean
     userId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
-    answers?: ParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput
+    answers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutParticipantInput
   }
 
-  export type GameParticipantCreateOrConnectWithoutGameSessionInput = {
-    where: GameParticipantWhereUniqueInput
-    create: XOR<GameParticipantCreateWithoutGameSessionInput, GameParticipantUncheckedCreateWithoutGameSessionInput>
+  export type GameSessionParticipantCreateOrConnectWithoutSessionInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    create: XOR<GameSessionParticipantCreateWithoutSessionInput, GameSessionParticipantUncheckedCreateWithoutSessionInput>
   }
 
-  export type GameParticipantCreateManyGameSessionInputEnvelope = {
-    data: GameParticipantCreateManyGameSessionInput | GameParticipantCreateManyGameSessionInput[]
+  export type GameSessionParticipantCreateManySessionInputEnvelope = {
+    data: GameSessionParticipantCreateManySessionInput | GameSessionParticipantCreateManySessionInput[]
     skipDuplicates?: boolean
   }
 
@@ -26216,7 +25111,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUpdateManyWithoutCreatorNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUpdateOneWithoutUserNestedInput
@@ -26244,158 +25139,65 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUncheckedUpdateManyWithoutCreatorNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type GameSettingsUpsertWithoutGameSessionInput = {
-    update: XOR<GameSettingsUpdateWithoutGameSessionInput, GameSettingsUncheckedUpdateWithoutGameSessionInput>
-    create: XOR<GameSettingsCreateWithoutGameSessionInput, GameSettingsUncheckedCreateWithoutGameSessionInput>
-    where?: GameSettingsWhereInput
+  export type GameSessionParticipantUpsertWithWhereUniqueWithoutSessionInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    update: XOR<GameSessionParticipantUpdateWithoutSessionInput, GameSessionParticipantUncheckedUpdateWithoutSessionInput>
+    create: XOR<GameSessionParticipantCreateWithoutSessionInput, GameSessionParticipantUncheckedCreateWithoutSessionInput>
   }
 
-  export type GameSettingsUpdateToOneWithWhereWithoutGameSessionInput = {
-    where?: GameSettingsWhereInput
-    data: XOR<GameSettingsUpdateWithoutGameSessionInput, GameSettingsUncheckedUpdateWithoutGameSessionInput>
+  export type GameSessionParticipantUpdateWithWhereUniqueWithoutSessionInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    data: XOR<GameSessionParticipantUpdateWithoutSessionInput, GameSessionParticipantUncheckedUpdateWithoutSessionInput>
   }
 
-  export type GameSettingsUpdateWithoutGameSessionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    numQuestions?: IntFieldUpdateOperationsInput | number
-    timerPerQuestion?: IntFieldUpdateOperationsInput | number
-    maxPlayers?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type GameSettingsUncheckedUpdateWithoutGameSessionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    numQuestions?: IntFieldUpdateOperationsInput | number
-    timerPerQuestion?: IntFieldUpdateOperationsInput | number
-    maxPlayers?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type GameParticipantUpsertWithWhereUniqueWithoutGameSessionInput = {
-    where: GameParticipantWhereUniqueInput
-    update: XOR<GameParticipantUpdateWithoutGameSessionInput, GameParticipantUncheckedUpdateWithoutGameSessionInput>
-    create: XOR<GameParticipantCreateWithoutGameSessionInput, GameParticipantUncheckedCreateWithoutGameSessionInput>
-  }
-
-  export type GameParticipantUpdateWithWhereUniqueWithoutGameSessionInput = {
-    where: GameParticipantWhereUniqueInput
-    data: XOR<GameParticipantUpdateWithoutGameSessionInput, GameParticipantUncheckedUpdateWithoutGameSessionInput>
-  }
-
-  export type GameParticipantUpdateManyWithWhereWithoutGameSessionInput = {
-    where: GameParticipantScalarWhereInput
-    data: XOR<GameParticipantUpdateManyMutationInput, GameParticipantUncheckedUpdateManyWithoutGameSessionInput>
-  }
-
-  export type GameSessionCreateWithoutSettingsInput = {
-    id?: string
-    roomCode: string
-    status?: $Enums.GameStatus
-    currentQuestionIndex?: number
-    isPublic?: boolean
-    startedAt?: Date | string | null
-    endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    quiz: QuizCreateNestedOneWithoutGameSessionsInput
-    host: UserCreateNestedOneWithoutHostedGameSessionsInput
-    participants?: GameParticipantCreateNestedManyWithoutGameSessionInput
-  }
-
-  export type GameSessionUncheckedCreateWithoutSettingsInput = {
-    id?: string
-    roomCode: string
-    status?: $Enums.GameStatus
-    currentQuestionIndex?: number
-    isPublic?: boolean
-    quizId: string
-    hostId: string
-    startedAt?: Date | string | null
-    endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    participants?: GameParticipantUncheckedCreateNestedManyWithoutGameSessionInput
-  }
-
-  export type GameSessionCreateOrConnectWithoutSettingsInput = {
-    where: GameSessionWhereUniqueInput
-    create: XOR<GameSessionCreateWithoutSettingsInput, GameSessionUncheckedCreateWithoutSettingsInput>
-  }
-
-  export type GameSessionUpsertWithoutSettingsInput = {
-    update: XOR<GameSessionUpdateWithoutSettingsInput, GameSessionUncheckedUpdateWithoutSettingsInput>
-    create: XOR<GameSessionCreateWithoutSettingsInput, GameSessionUncheckedCreateWithoutSettingsInput>
-    where?: GameSessionWhereInput
-  }
-
-  export type GameSessionUpdateToOneWithWhereWithoutSettingsInput = {
-    where?: GameSessionWhereInput
-    data: XOR<GameSessionUpdateWithoutSettingsInput, GameSessionUncheckedUpdateWithoutSettingsInput>
-  }
-
-  export type GameSessionUpdateWithoutSettingsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    roomCode?: StringFieldUpdateOperationsInput | string
-    status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
-    currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
-    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
-    host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
-    participants?: GameParticipantUpdateManyWithoutGameSessionNestedInput
-  }
-
-  export type GameSessionUncheckedUpdateWithoutSettingsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    roomCode?: StringFieldUpdateOperationsInput | string
-    status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
-    currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
-    quizId?: StringFieldUpdateOperationsInput | string
-    hostId?: StringFieldUpdateOperationsInput | string
-    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    participants?: GameParticipantUncheckedUpdateManyWithoutGameSessionNestedInput
+  export type GameSessionParticipantUpdateManyWithWhereWithoutSessionInput = {
+    where: GameSessionParticipantScalarWhereInput
+    data: XOR<GameSessionParticipantUpdateManyMutationInput, GameSessionParticipantUncheckedUpdateManyWithoutSessionInput>
   }
 
   export type GameSessionCreateWithoutParticipantsInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     quiz: QuizCreateNestedOneWithoutGameSessionsInput
     host: UserCreateNestedOneWithoutHostedGameSessionsInput
-    settings?: GameSettingsCreateNestedOneWithoutGameSessionInput
   }
 
   export type GameSessionUncheckedCreateWithoutParticipantsInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     quizId: string
     hostId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    settings?: GameSettingsUncheckedCreateNestedOneWithoutGameSessionInput
   }
 
   export type GameSessionCreateOrConnectWithoutParticipantsInput = {
@@ -26464,39 +25266,37 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutGameParticipationsInput, UserUncheckedCreateWithoutGameParticipationsInput>
   }
 
-  export type ParticipantAnswerCreateWithoutParticipantInput = {
+  export type GameSessionParticipantAnswerCreateWithoutParticipantInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    pointsAwarded?: number
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
     question: QuestionCreateNestedOneWithoutParticipantAnswersInput
     selectedOption?: AnswerOptionCreateNestedOneWithoutParticipantAnswersInput
   }
 
-  export type ParticipantAnswerUncheckedCreateWithoutParticipantInput = {
+  export type GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     questionId: string
     selectedOptionId?: string | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
-  export type ParticipantAnswerCreateOrConnectWithoutParticipantInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    create: XOR<ParticipantAnswerCreateWithoutParticipantInput, ParticipantAnswerUncheckedCreateWithoutParticipantInput>
+  export type GameSessionParticipantAnswerCreateOrConnectWithoutParticipantInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    create: XOR<GameSessionParticipantAnswerCreateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput>
   }
 
-  export type ParticipantAnswerCreateManyParticipantInputEnvelope = {
-    data: ParticipantAnswerCreateManyParticipantInput | ParticipantAnswerCreateManyParticipantInput[]
+  export type GameSessionParticipantAnswerCreateManyParticipantInputEnvelope = {
+    data: GameSessionParticipantAnswerCreateManyParticipantInput | GameSessionParticipantAnswerCreateManyParticipantInput[]
     skipDuplicates?: boolean
   }
 
@@ -26514,31 +25314,39 @@ export namespace Prisma {
   export type GameSessionUpdateWithoutParticipantsInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
     host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
-    settings?: GameSettingsUpdateOneWithoutGameSessionNestedInput
   }
 
   export type GameSessionUncheckedUpdateWithoutParticipantsInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    settings?: GameSettingsUncheckedUpdateOneWithoutGameSessionNestedInput
   }
 
   export type UserUpsertWithoutGameParticipationsInput = {
@@ -26608,47 +25416,53 @@ export namespace Prisma {
     ratings?: QuizRatingUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type ParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    update: XOR<ParticipantAnswerUpdateWithoutParticipantInput, ParticipantAnswerUncheckedUpdateWithoutParticipantInput>
-    create: XOR<ParticipantAnswerCreateWithoutParticipantInput, ParticipantAnswerUncheckedCreateWithoutParticipantInput>
+  export type GameSessionParticipantAnswerUpsertWithWhereUniqueWithoutParticipantInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    update: XOR<GameSessionParticipantAnswerUpdateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedUpdateWithoutParticipantInput>
+    create: XOR<GameSessionParticipantAnswerCreateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedCreateWithoutParticipantInput>
   }
 
-  export type ParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput = {
-    where: ParticipantAnswerWhereUniqueInput
-    data: XOR<ParticipantAnswerUpdateWithoutParticipantInput, ParticipantAnswerUncheckedUpdateWithoutParticipantInput>
+  export type GameSessionParticipantAnswerUpdateWithWhereUniqueWithoutParticipantInput = {
+    where: GameSessionParticipantAnswerWhereUniqueInput
+    data: XOR<GameSessionParticipantAnswerUpdateWithoutParticipantInput, GameSessionParticipantAnswerUncheckedUpdateWithoutParticipantInput>
   }
 
-  export type ParticipantAnswerUpdateManyWithWhereWithoutParticipantInput = {
-    where: ParticipantAnswerScalarWhereInput
-    data: XOR<ParticipantAnswerUpdateManyMutationInput, ParticipantAnswerUncheckedUpdateManyWithoutParticipantInput>
+  export type GameSessionParticipantAnswerUpdateManyWithWhereWithoutParticipantInput = {
+    where: GameSessionParticipantAnswerScalarWhereInput
+    data: XOR<GameSessionParticipantAnswerUpdateManyMutationInput, GameSessionParticipantAnswerUncheckedUpdateManyWithoutParticipantInput>
   }
 
-  export type GameParticipantCreateWithoutAnswersInput = {
+  export type GameSessionParticipantCreateWithoutAnswersInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
+    isConnected?: boolean
     joinedAt?: Date | string
     updatedAt?: Date | string
-    gameSession: GameSessionCreateNestedOneWithoutParticipantsInput
+    session: GameSessionCreateNestedOneWithoutParticipantsInput
     user: UserCreateNestedOneWithoutGameParticipationsInput
   }
 
-  export type GameParticipantUncheckedCreateWithoutAnswersInput = {
+  export type GameSessionParticipantUncheckedCreateWithoutAnswersInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
-    gameSessionId: string
+    isConnected?: boolean
+    sessionId: string
     userId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type GameParticipantCreateOrConnectWithoutAnswersInput = {
-    where: GameParticipantWhereUniqueInput
-    create: XOR<GameParticipantCreateWithoutAnswersInput, GameParticipantUncheckedCreateWithoutAnswersInput>
+  export type GameSessionParticipantCreateOrConnectWithoutAnswersInput = {
+    where: GameSessionParticipantWhereUniqueInput
+    create: XOR<GameSessionParticipantCreateWithoutAnswersInput, GameSessionParticipantUncheckedCreateWithoutAnswersInput>
   }
 
   export type QuestionCreateWithoutParticipantAnswersInput = {
@@ -26707,34 +25521,40 @@ export namespace Prisma {
     create: XOR<AnswerOptionCreateWithoutParticipantAnswersInput, AnswerOptionUncheckedCreateWithoutParticipantAnswersInput>
   }
 
-  export type GameParticipantUpsertWithoutAnswersInput = {
-    update: XOR<GameParticipantUpdateWithoutAnswersInput, GameParticipantUncheckedUpdateWithoutAnswersInput>
-    create: XOR<GameParticipantCreateWithoutAnswersInput, GameParticipantUncheckedCreateWithoutAnswersInput>
-    where?: GameParticipantWhereInput
+  export type GameSessionParticipantUpsertWithoutAnswersInput = {
+    update: XOR<GameSessionParticipantUpdateWithoutAnswersInput, GameSessionParticipantUncheckedUpdateWithoutAnswersInput>
+    create: XOR<GameSessionParticipantCreateWithoutAnswersInput, GameSessionParticipantUncheckedCreateWithoutAnswersInput>
+    where?: GameSessionParticipantWhereInput
   }
 
-  export type GameParticipantUpdateToOneWithWhereWithoutAnswersInput = {
-    where?: GameParticipantWhereInput
-    data: XOR<GameParticipantUpdateWithoutAnswersInput, GameParticipantUncheckedUpdateWithoutAnswersInput>
+  export type GameSessionParticipantUpdateToOneWithWhereWithoutAnswersInput = {
+    where?: GameSessionParticipantWhereInput
+    data: XOR<GameSessionParticipantUpdateWithoutAnswersInput, GameSessionParticipantUncheckedUpdateWithoutAnswersInput>
   }
 
-  export type GameParticipantUpdateWithoutAnswersInput = {
+  export type GameSessionParticipantUpdateWithoutAnswersInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    gameSession?: GameSessionUpdateOneRequiredWithoutParticipantsNestedInput
+    session?: GameSessionUpdateOneRequiredWithoutParticipantsNestedInput
     user?: UserUpdateOneRequiredWithoutGameParticipationsNestedInput
   }
 
-  export type GameParticipantUncheckedUpdateWithoutAnswersInput = {
+  export type GameSessionParticipantUncheckedUpdateWithoutAnswersInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
-    gameSessionId?: StringFieldUpdateOperationsInput | string
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
+    sessionId?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26877,7 +25697,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsCreateNestedOneWithoutUserInput
     ratings?: QuizRatingCreateNestedManyWithoutUserInput
@@ -26905,7 +25725,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizUncheckedCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionUncheckedCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
     privacySettings?: PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
     ratings?: QuizRatingUncheckedCreateNestedManyWithoutUserInput
@@ -27032,7 +25852,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUpdateManyWithoutUserNestedInput
@@ -27060,7 +25880,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUncheckedUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUncheckedUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
     privacySettings?: PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUncheckedUpdateManyWithoutUserNestedInput
@@ -27123,7 +25943,7 @@ export namespace Prisma {
     createdAt?: Date | string
     quiz: QuizCreateNestedOneWithoutQuestionsInput
     answerOptions?: AnswerOptionCreateNestedManyWithoutQuestionInput
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateWithoutAttemptAnswersInput = {
@@ -27136,7 +25956,7 @@ export namespace Prisma {
     quizId: string
     createdAt?: Date | string
     answerOptions?: AnswerOptionUncheckedCreateNestedManyWithoutQuestionInput
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionCreateOrConnectWithoutAttemptAnswersInput = {
@@ -27151,7 +25971,7 @@ export namespace Prisma {
     matchText?: string | null
     order: number
     question: QuestionCreateNestedOneWithoutAnswerOptionsInput
-    participantAnswers?: ParticipantAnswerCreateNestedManyWithoutSelectedOptionInput
+    participantAnswers?: GameSessionParticipantAnswerCreateNestedManyWithoutSelectedOptionInput
   }
 
   export type AnswerOptionUncheckedCreateWithoutAttemptAnswersInput = {
@@ -27161,7 +25981,7 @@ export namespace Prisma {
     matchText?: string | null
     order: number
     questionId: string
-    participantAnswers?: ParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedCreateNestedManyWithoutSelectedOptionInput
   }
 
   export type AnswerOptionCreateOrConnectWithoutAttemptAnswersInput = {
@@ -27227,7 +26047,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneRequiredWithoutQuestionsNestedInput
     answerOptions?: AnswerOptionUpdateManyWithoutQuestionNestedInput
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateWithoutAttemptAnswersInput = {
@@ -27240,7 +26060,7 @@ export namespace Prisma {
     quizId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answerOptions?: AnswerOptionUncheckedUpdateManyWithoutQuestionNestedInput
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type AnswerOptionUpsertWithoutAttemptAnswersInput = {
@@ -27261,7 +26081,7 @@ export namespace Prisma {
     matchText?: NullableStringFieldUpdateOperationsInput | string | null
     order?: IntFieldUpdateOperationsInput | number
     question?: QuestionUpdateOneRequiredWithoutAnswerOptionsNestedInput
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput
   }
 
   export type AnswerOptionUncheckedUpdateWithoutAttemptAnswersInput = {
@@ -27271,7 +26091,7 @@ export namespace Prisma {
     matchText?: NullableStringFieldUpdateOperationsInput | string | null
     order?: IntFieldUpdateOperationsInput | number
     questionId?: StringFieldUpdateOperationsInput | string
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
   }
 
   export type UserCreateWithoutNotificationPreferenceInput = {
@@ -27296,7 +26116,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
     privacySettings?: PrivacySettingsCreateNestedOneWithoutUserInput
     ratings?: QuizRatingCreateNestedManyWithoutUserInput
@@ -27324,7 +26144,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizUncheckedCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionUncheckedCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
     privacySettings?: PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
     ratings?: QuizRatingUncheckedCreateNestedManyWithoutUserInput
@@ -27368,7 +26188,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
     privacySettings?: PrivacySettingsUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUpdateManyWithoutUserNestedInput
@@ -27396,7 +26216,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUncheckedUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUncheckedUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
     privacySettings?: PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUncheckedUpdateManyWithoutUserNestedInput
@@ -27424,7 +26244,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceCreateNestedOneWithoutUserInput
     ratings?: QuizRatingCreateNestedManyWithoutUserInput
@@ -27452,7 +26272,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     quizzes?: QuizUncheckedCreateNestedManyWithoutCreatorInput
     hostedGameSessions?: GameSessionUncheckedCreateNestedManyWithoutHostInput
-    gameParticipations?: GameParticipantUncheckedCreateNestedManyWithoutUserInput
+    gameParticipations?: GameSessionParticipantUncheckedCreateNestedManyWithoutUserInput
     quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
     notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
     ratings?: QuizRatingUncheckedCreateNestedManyWithoutUserInput
@@ -27496,7 +26316,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUpdateManyWithoutUserNestedInput
@@ -27524,7 +26344,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quizzes?: QuizUncheckedUpdateManyWithoutCreatorNestedInput
     hostedGameSessions?: GameSessionUncheckedUpdateManyWithoutHostNestedInput
-    gameParticipations?: GameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    gameParticipations?: GameSessionParticipantUncheckedUpdateManyWithoutUserNestedInput
     quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
     notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ratings?: QuizRatingUncheckedUpdateManyWithoutUserNestedInput
@@ -27550,22 +26370,30 @@ export namespace Prisma {
   export type GameSessionCreateManyHostInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     quizId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
-  export type GameParticipantCreateManyUserInput = {
+  export type GameSessionParticipantCreateManyUserInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
-    gameSessionId: string
+    isConnected?: boolean
+    sessionId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
   }
@@ -27653,74 +26481,96 @@ export namespace Prisma {
   export type GameSessionUpdateWithoutHostInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
-    settings?: GameSettingsUpdateOneWithoutGameSessionNestedInput
-    participants?: GameParticipantUpdateManyWithoutGameSessionNestedInput
+    participants?: GameSessionParticipantUpdateManyWithoutSessionNestedInput
   }
 
   export type GameSessionUncheckedUpdateWithoutHostInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    settings?: GameSettingsUncheckedUpdateOneWithoutGameSessionNestedInput
-    participants?: GameParticipantUncheckedUpdateManyWithoutGameSessionNestedInput
+    participants?: GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput
   }
 
   export type GameSessionUncheckedUpdateManyWithoutHostInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type GameParticipantUpdateWithoutUserInput = {
+  export type GameSessionParticipantUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    gameSession?: GameSessionUpdateOneRequiredWithoutParticipantsNestedInput
-    answers?: ParticipantAnswerUpdateManyWithoutParticipantNestedInput
+    session?: GameSessionUpdateOneRequiredWithoutParticipantsNestedInput
+    answers?: GameSessionParticipantAnswerUpdateManyWithoutParticipantNestedInput
   }
 
-  export type GameParticipantUncheckedUpdateWithoutUserInput = {
+  export type GameSessionParticipantUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
-    gameSessionId?: StringFieldUpdateOperationsInput | string
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
+    sessionId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    answers?: ParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput
+    answers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput
   }
 
-  export type GameParticipantUncheckedUpdateManyWithoutUserInput = {
+  export type GameSessionParticipantUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
-    gameSessionId?: StringFieldUpdateOperationsInput | string
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
+    sessionId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -27879,14 +26729,19 @@ export namespace Prisma {
   export type GameSessionCreateManyQuizInput = {
     id?: string
     roomCode: string
+    roomName: string
     status?: $Enums.GameStatus
+    pace?: $Enums.GamePace
+    timePerQuestion?: number | null
     currentQuestionIndex?: number
-    isPublic?: boolean
+    maxPlayers?: number
+    playersJoined?: number
+    quizName: string
+    hostName: string
     hostId: string
+    createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
   export type QuizAttemptCreateManyQuizInput = {
@@ -27919,7 +26774,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answerOptions?: AnswerOptionUpdateManyWithoutQuestionNestedInput
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutQuestionNestedInput
     attemptAnswers?: AttemptAnswerUpdateManyWithoutQuestionNestedInput
   }
 
@@ -27932,7 +26787,7 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answerOptions?: AnswerOptionUncheckedUpdateManyWithoutQuestionNestedInput
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionNestedInput
     attemptAnswers?: AttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
@@ -27949,44 +26804,57 @@ export namespace Prisma {
   export type GameSessionUpdateWithoutQuizInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
-    settings?: GameSettingsUpdateOneWithoutGameSessionNestedInput
-    participants?: GameParticipantUpdateManyWithoutGameSessionNestedInput
+    participants?: GameSessionParticipantUpdateManyWithoutSessionNestedInput
   }
 
   export type GameSessionUncheckedUpdateWithoutQuizInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    settings?: GameSettingsUncheckedUpdateOneWithoutGameSessionNestedInput
-    participants?: GameParticipantUncheckedUpdateManyWithoutGameSessionNestedInput
+    participants?: GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput
   }
 
   export type GameSessionUncheckedUpdateManyWithoutQuizInput = {
     id?: StringFieldUpdateOperationsInput | string
     roomCode?: StringFieldUpdateOperationsInput | string
+    roomName?: StringFieldUpdateOperationsInput | string
     status?: EnumGameStatusFieldUpdateOperationsInput | $Enums.GameStatus
+    pace?: EnumGamePaceFieldUpdateOperationsInput | $Enums.GamePace
+    timePerQuestion?: NullableIntFieldUpdateOperationsInput | number | null
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
-    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    maxPlayers?: IntFieldUpdateOperationsInput | number
+    playersJoined?: IntFieldUpdateOperationsInput | number
+    quizName?: StringFieldUpdateOperationsInput | string
+    hostName?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type QuizAttemptUpdateWithoutQuizInput = {
@@ -28062,17 +26930,17 @@ export namespace Prisma {
     order: number
   }
 
-  export type ParticipantAnswerCreateManyQuestionInput = {
+  export type GameSessionParticipantAnswerCreateManyQuestionInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     participantId: string
+    sessionId: string
     selectedOptionId?: string | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
   export type AttemptAnswerCreateManyQuestionInput = {
@@ -28091,7 +26959,7 @@ export namespace Prisma {
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
     matchText?: NullableStringFieldUpdateOperationsInput | string | null
     order?: IntFieldUpdateOperationsInput | number
-    participantAnswers?: ParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUpdateManyWithoutSelectedOptionNestedInput
     attemptAnswers?: AttemptAnswerUpdateManyWithoutSelectedOptionNestedInput
   }
 
@@ -28101,7 +26969,7 @@ export namespace Prisma {
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
     matchText?: NullableStringFieldUpdateOperationsInput | string | null
     order?: IntFieldUpdateOperationsInput | number
-    participantAnswers?: ParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
+    participantAnswers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
     attemptAnswers?: AttemptAnswerUncheckedUpdateManyWithoutSelectedOptionNestedInput
   }
 
@@ -28113,43 +26981,42 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
   }
 
-  export type ParticipantAnswerUpdateWithoutQuestionInput = {
+  export type GameSessionParticipantAnswerUpdateWithoutQuestionInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    participant?: GameParticipantUpdateOneRequiredWithoutAnswersNestedInput
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    participant?: GameSessionParticipantUpdateOneRequiredWithoutAnswersNestedInput
     selectedOption?: AnswerOptionUpdateOneWithoutParticipantAnswersNestedInput
   }
 
-  export type ParticipantAnswerUncheckedUpdateWithoutQuestionInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateWithoutQuestionInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     participantId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     selectedOptionId?: NullableStringFieldUpdateOperationsInput | string | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyWithoutQuestionInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateManyWithoutQuestionInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     participantId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     selectedOptionId?: NullableStringFieldUpdateOperationsInput | string | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AttemptAnswerUpdateWithoutQuestionInput = {
@@ -28182,17 +27049,17 @@ export namespace Prisma {
     responseJson?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type ParticipantAnswerCreateManySelectedOptionInput = {
+  export type GameSessionParticipantAnswerCreateManySelectedOptionInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     participantId: string
+    sessionId: string
     questionId: string
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
   export type AttemptAnswerCreateManySelectedOptionInput = {
@@ -28205,43 +27072,42 @@ export namespace Prisma {
     responseJson?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type ParticipantAnswerUpdateWithoutSelectedOptionInput = {
+  export type GameSessionParticipantAnswerUpdateWithoutSelectedOptionInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    participant?: GameParticipantUpdateOneRequiredWithoutAnswersNestedInput
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    participant?: GameSessionParticipantUpdateOneRequiredWithoutAnswersNestedInput
     question?: QuestionUpdateOneRequiredWithoutParticipantAnswersNestedInput
   }
 
-  export type ParticipantAnswerUncheckedUpdateWithoutSelectedOptionInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateWithoutSelectedOptionInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     participantId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     questionId?: StringFieldUpdateOperationsInput | string
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateManyWithoutSelectedOptionInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     participantId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
     questionId?: StringFieldUpdateOperationsInput | string
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AttemptAnswerUpdateWithoutSelectedOptionInput = {
@@ -28274,98 +27140,106 @@ export namespace Prisma {
     responseJson?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type GameParticipantCreateManyGameSessionInput = {
+  export type GameSessionParticipantCreateManySessionInput = {
     id?: string
+    participantName: string
+    avatar?: string | null
     score?: number
     streak?: number
     rank?: number | null
+    isConnected?: boolean
     userId: string
     joinedAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type GameParticipantUpdateWithoutGameSessionInput = {
+  export type GameSessionParticipantUpdateWithoutSessionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutGameParticipationsNestedInput
-    answers?: ParticipantAnswerUpdateManyWithoutParticipantNestedInput
+    answers?: GameSessionParticipantAnswerUpdateManyWithoutParticipantNestedInput
   }
 
-  export type GameParticipantUncheckedUpdateWithoutGameSessionInput = {
+  export type GameSessionParticipantUncheckedUpdateWithoutSessionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     userId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    answers?: ParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput
+    answers?: GameSessionParticipantAnswerUncheckedUpdateManyWithoutParticipantNestedInput
   }
 
-  export type GameParticipantUncheckedUpdateManyWithoutGameSessionInput = {
+  export type GameSessionParticipantUncheckedUpdateManyWithoutSessionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    participantName?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
     score?: IntFieldUpdateOperationsInput | number
     streak?: IntFieldUpdateOperationsInput | number
     rank?: NullableIntFieldUpdateOperationsInput | number | null
+    isConnected?: BoolFieldUpdateOperationsInput | boolean
     userId?: StringFieldUpdateOperationsInput | string
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerCreateManyParticipantInput = {
+  export type GameSessionParticipantAnswerCreateManyParticipantInput = {
     id?: string
     isCorrect: boolean
-    pointsEarned?: number
-    timeToAnswer?: number | null
+    pointsAwarded?: number
     questionId: string
     selectedOptionId?: string | null
-    selectedOptionIds?: ParticipantAnswerCreateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerCreateselectedOptionIdsInput | string[]
     textResponse?: string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: Date | string
+    submittedAt?: Date | string
   }
 
-  export type ParticipantAnswerUpdateWithoutParticipantInput = {
+  export type GameSessionParticipantAnswerUpdateWithoutParticipantInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     question?: QuestionUpdateOneRequiredWithoutParticipantAnswersNestedInput
     selectedOption?: AnswerOptionUpdateOneWithoutParticipantAnswersNestedInput
   }
 
-  export type ParticipantAnswerUncheckedUpdateWithoutParticipantInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateWithoutParticipantInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     questionId?: StringFieldUpdateOperationsInput | string
     selectedOptionId?: NullableStringFieldUpdateOperationsInput | string | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ParticipantAnswerUncheckedUpdateManyWithoutParticipantInput = {
+  export type GameSessionParticipantAnswerUncheckedUpdateManyWithoutParticipantInput = {
     id?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
-    pointsEarned?: IntFieldUpdateOperationsInput | number
-    timeToAnswer?: NullableIntFieldUpdateOperationsInput | number | null
+    pointsAwarded?: IntFieldUpdateOperationsInput | number
     questionId?: StringFieldUpdateOperationsInput | string
     selectedOptionId?: NullableStringFieldUpdateOperationsInput | string | null
-    selectedOptionIds?: ParticipantAnswerUpdateselectedOptionIdsInput | string[]
+    selectedOptionIds?: GameSessionParticipantAnswerUpdateselectedOptionIdsInput | string[]
     textResponse?: NullableStringFieldUpdateOperationsInput | string | null
     responseJson?: NullableJsonNullValueInput | InputJsonValue
-    answeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AttemptAnswerCreateManyAttemptInput = {

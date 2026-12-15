@@ -10,6 +10,7 @@ import authRouter from "./routes/auth.routes.js";
 import quizRouter from "./routes/quiz.routes.js";
 import mediaRouter from "./routes/media.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
+import gameRouter from "./routes/game.route.js";
 
 const app = express();
 
@@ -57,6 +58,9 @@ app.use("/user", userRouter);
 
 // Quiz Routes
 app.use("/quiz", quizRouter);
+
+// Game Routes
+app.use("/game", gameRouter);
 
 // Media Routes
 app.use("/media", mediaRouter);

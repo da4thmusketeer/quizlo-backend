@@ -40,6 +40,11 @@ enum GameStatus {
   Cancelled  @map("cancelled")
 }
 
+enum GamePace {
+  Host      @map("host")
+  Automatic @map("automatic")
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. USER
 // Core user account — authentication, profile, gamification
@@ -73,8 +78,8 @@ model User {
 
   // ── Relations ──
   quizzes                Quiz[]
-  hostedGameSessions     GameSession[]           @relation("HostedSessions")
-  gameParticipations     GameParticipant[]
+  hostedGameSessions     GameSession[]            @relation("HostedSessions")
+  gameParticipations     GameSessionParticipant[]
   quizAttempts           QuizAttempt[]
   notificationPreference NotificationPreference?
   privacySettings        PrivacySettings?
@@ -184,9 +189,9 @@ model Question {
   createdAt DateTime @default(now()) @map("created_at")
 
   // ── Relations ──
-  quiz               Quiz                @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quiz               Quiz                           @relation(fields: [quizId], references: [id], onDelete: Cascade)
   answerOptions      AnswerOption[]
-  participantAnswers ParticipantAnswer[]
+  participantAnswers GameSessionParticipantAnswer[]
   attemptAnswers     AttemptAnswer[]
 
   @@unique([quizId, order])
@@ -209,8 +214,8 @@ model AnswerOption {
   questionId String @map("question_id")
 
   // ── Relations ──
-  question           Question            @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  participantAnswers ParticipantAnswer[]
+  question           Question                       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  participantAnswers GameSessionParticipantAnswer[]
   attemptAnswers     AttemptAnswer[]
 
   @@unique([questionId, order])
@@ -219,117 +224,112 @@ model AnswerOption {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 6. GAME SESSION (Live Game Room)
-// Represents a live multiplayer game room created by a host
+// 6. GAME SESSION
+// A live multiplayer game of a quiz
 // ─────────────────────────────────────────────────────────────────────────────
 model GameSession {
   id                   String     @id @default(cuid())
   roomCode             String     @unique @map("room_code")
+  roomName             String     @map("room_name")
   status               GameStatus @default(Waiting)
+  pace                 GamePace   @default(Host)
+  timePerQuestion      Int?       @map("time_per_question") // seconds; used only for automatic pace
   currentQuestionIndex Int        @default(0) @map("current_question_index")
-  isPublic             Boolean    @default(true) @map("is_public")
+  maxPlayers           Int        @default(50) @map("max_players")
+  playersJoined        Int        @default(0) @map("players_joined")
+
+  // Snapshots, so game history keeps the names used at the time
+  quizName String @map("quiz_name")
+  hostName String @map("host_name")
 
   // Foreign keys
   quizId String @map("quiz_id")
   hostId String @map("host_id")
 
-  // Lifecycle timestamps
+  // Timestamps
+  createdAt DateTime  @default(now()) @map("created_at")
   startedAt DateTime? @map("started_at")
   endedAt   DateTime? @map("ended_at")
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
 
   // ── Relations ──
-  quiz         Quiz              @relation(fields: [quizId], references: [id])
-  host         User              @relation("HostedSessions", fields: [hostId], references: [id], onDelete: Cascade)
-  settings     GameSettings?
-  participants GameParticipant[]
+  quiz         Quiz                     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  host         User                     @relation("HostedSessions", fields: [hostId], references: [id], onDelete: Cascade)
+  participants GameSessionParticipant[]
 
+  @@index([quizId])
   @@index([hostId])
   @@index([status])
   @@map("game_sessions")
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 7. GAME SETTINGS
-// Configuration for a live game session
+// 7. GAME SESSION PARTICIPANT
+// A user's seat in one game session
 // ─────────────────────────────────────────────────────────────────────────────
-model GameSettings {
-  id               String @id @default(cuid())
-  numQuestions     Int    @map("num_questions") // 5, 10, 15, or -1 for "All"
-  timerPerQuestion Int    @map("timer_per_question") // 10, 20, or 30 seconds
-  maxPlayers       Int    @default(25) @map("max_players")
 
-  // Foreign key (1-to-1 with GameSession)
-  gameSessionId String @unique @map("game_session_id")
-
-  // ── Relations ──
-  gameSession GameSession @relation(fields: [gameSessionId], references: [id], onDelete: Cascade)
-
-  @@map("game_settings")
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 8. GAME PARTICIPANT
-// A player who has joined a live game session
-// ─────────────────────────────────────────────────────────────────────────────
-model GameParticipant {
-  id     String @id @default(cuid())
-  score  Int    @default(0)
-  streak Int    @default(0)
-  rank   Int?
+model GameSessionParticipant {
+  id              String  @id @default(cuid())
+  participantName String  @map("participant_name")
+  avatar          String?
+  score           Int     @default(0)
+  streak          Int     @default(0)
+  rank            Int?
+  isConnected     Boolean @default(true) @map("is_connected")
 
   // Foreign keys
-  gameSessionId String @map("game_session_id")
-  userId        String @map("user_id")
+  sessionId String @map("session_id")
+  userId    String @map("user_id")
 
   // Timestamps
   joinedAt  DateTime @default(now()) @map("joined_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   // ── Relations ──
-  gameSession GameSession         @relation(fields: [gameSessionId], references: [id], onDelete: Cascade)
-  user        User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-  answers     ParticipantAnswer[]
+  session GameSession                    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User                           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers GameSessionParticipantAnswer[]
 
-  // A user can only join a game session once
-  @@unique([gameSessionId, userId])
-  @@index([gameSessionId])
+  // A user joins a session only once (reconnects reuse the row)
+  @@unique([sessionId, userId])
+  // Target for the composite foreign key on GameSessionParticipantAnswer
+  @@unique([id, sessionId])
   @@index([userId])
-  @@map("game_participants")
+  @@map("game_session_participants")
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 9. PARTICIPANT ANSWER
-// A player's answer to a question during a live game
+// 8. GAME SESSION PARTICIPANT ANSWER
+// One participant's answer to one question in a live game
 // ─────────────────────────────────────────────────────────────────────────────
-model ParticipantAnswer {
-  id           String  @id @default(cuid())
-  isCorrect    Boolean @map("is_correct")
-  pointsEarned Int     @default(0) @map("points_earned")
-  timeToAnswer Int?    @map("time_to_answer") // seconds taken to answer
+model GameSessionParticipantAnswer {
+  id            String  @id @default(cuid())
+  isCorrect     Boolean @map("is_correct")
+  pointsAwarded Int     @default(0) @map("points_awarded")
 
   // Foreign keys
   participantId     String   @map("participant_id")
+  sessionId         String   @map("session_id")
   questionId        String   @map("question_id")
-  selectedOptionId  String?  @map("selected_option_id") // null if timed out
+  selectedOptionId  String?  @map("selected_option_id")
   selectedOptionIds String[] @default([]) @map("selected_option_ids")
   textResponse      String?  @map("text_response")
   responseJson      Json?    @map("response_json")
 
   // Timestamps
-  answeredAt DateTime @default(now()) @map("answered_at")
+  submittedAt DateTime @default(now()) @map("submitted_at")
 
   // ── Relations ──
-  participant    GameParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
-  question       Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  selectedOption AnswerOption?   @relation(fields: [selectedOptionId], references: [id])
+  // Includes sessionId so it can never disagree with the participant's session
+  participant    GameSessionParticipant @relation(fields: [participantId, sessionId], references: [id, sessionId], onDelete: Cascade)
+  question       Question               @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOption AnswerOption?          @relation(fields: [selectedOptionId], references: [id])
 
-  // A participant can only answer each question once
+  // One answer per question per participant
   @@unique([participantId, questionId])
-  @@index([participantId])
+  @@index([sessionId, questionId])
   @@index([questionId])
-  @@map("participant_answers")
+  @@index([selectedOptionId])
+  @@map("game_session_participant_answers")
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
