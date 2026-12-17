@@ -250,6 +250,7 @@ model GameSession {
   createdAt DateTime  @default(now()) @map("created_at")
   startedAt DateTime? @map("started_at")
   endedAt   DateTime? @map("ended_at")
+  expiresAt DateTime? @map("expires_at") // pushed forward on activity; stale sessions get closed after this
 
   // ── Relations ──
   quiz         Quiz                     @relation(fields: [quizId], references: [id], onDelete: Cascade)
@@ -259,6 +260,7 @@ model GameSession {
   @@index([quizId])
   @@index([hostId])
   @@index([status])
+  @@index([status, expiresAt])
   @@map("game_sessions")
 }
 

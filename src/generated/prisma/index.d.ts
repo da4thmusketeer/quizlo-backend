@@ -9772,6 +9772,7 @@ export namespace Prisma {
     createdAt: Date | null
     startedAt: Date | null
     endedAt: Date | null
+    expiresAt: Date | null
   }
 
   export type GameSessionMaxAggregateOutputType = {
@@ -9791,6 +9792,7 @@ export namespace Prisma {
     createdAt: Date | null
     startedAt: Date | null
     endedAt: Date | null
+    expiresAt: Date | null
   }
 
   export type GameSessionCountAggregateOutputType = {
@@ -9810,6 +9812,7 @@ export namespace Prisma {
     createdAt: number
     startedAt: number
     endedAt: number
+    expiresAt: number
     _all: number
   }
 
@@ -9845,6 +9848,7 @@ export namespace Prisma {
     createdAt?: true
     startedAt?: true
     endedAt?: true
+    expiresAt?: true
   }
 
   export type GameSessionMaxAggregateInputType = {
@@ -9864,6 +9868,7 @@ export namespace Prisma {
     createdAt?: true
     startedAt?: true
     endedAt?: true
+    expiresAt?: true
   }
 
   export type GameSessionCountAggregateInputType = {
@@ -9883,6 +9888,7 @@ export namespace Prisma {
     createdAt?: true
     startedAt?: true
     endedAt?: true
+    expiresAt?: true
     _all?: true
   }
 
@@ -9989,6 +9995,7 @@ export namespace Prisma {
     createdAt: Date
     startedAt: Date | null
     endedAt: Date | null
+    expiresAt: Date | null
     _count: GameSessionCountAggregateOutputType | null
     _avg: GameSessionAvgAggregateOutputType | null
     _sum: GameSessionSumAggregateOutputType | null
@@ -10027,6 +10034,7 @@ export namespace Prisma {
     createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
+    expiresAt?: boolean
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
     participants?: boolean | GameSession$participantsArgs<ExtArgs>
@@ -10050,6 +10058,7 @@ export namespace Prisma {
     createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
+    expiresAt?: boolean
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["gameSession"]>
@@ -10071,6 +10080,7 @@ export namespace Prisma {
     createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
+    expiresAt?: boolean
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["gameSession"]>
@@ -10092,9 +10102,10 @@ export namespace Prisma {
     createdAt?: boolean
     startedAt?: boolean
     endedAt?: boolean
+    expiresAt?: boolean
   }
 
-  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt", ExtArgs["result"]["gameSession"]>
+  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt" | "expiresAt", ExtArgs["result"]["gameSession"]>
   export type GameSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
@@ -10134,6 +10145,7 @@ export namespace Prisma {
       createdAt: Date
       startedAt: Date | null
       endedAt: Date | null
+      expiresAt: Date | null
     }, ExtArgs["result"]["gameSession"]>
     composites: {}
   }
@@ -10576,6 +10588,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"GameSession", 'DateTime'>
     readonly startedAt: FieldRef<"GameSession", 'DateTime'>
     readonly endedAt: FieldRef<"GameSession", 'DateTime'>
+    readonly expiresAt: FieldRef<"GameSession", 'DateTime'>
   }
     
 
@@ -18012,7 +18025,8 @@ export namespace Prisma {
     hostId: 'hostId',
     createdAt: 'createdAt',
     startedAt: 'startedAt',
-    endedAt: 'endedAt'
+    endedAt: 'endedAt',
+    expiresAt: 'expiresAt'
   };
 
   export type GameSessionScalarFieldEnum = (typeof GameSessionScalarFieldEnum)[keyof typeof GameSessionScalarFieldEnum]
@@ -18860,6 +18874,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
+    expiresAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     quiz?: XOR<QuizScalarRelationFilter, QuizWhereInput>
     host?: XOR<UserScalarRelationFilter, UserWhereInput>
     participants?: GameSessionParticipantListRelationFilter
@@ -18882,6 +18897,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     startedAt?: SortOrderInput | SortOrder
     endedAt?: SortOrderInput | SortOrder
+    expiresAt?: SortOrderInput | SortOrder
     quiz?: QuizOrderByWithRelationInput
     host?: UserOrderByWithRelationInput
     participants?: GameSessionParticipantOrderByRelationAggregateInput
@@ -18907,6 +18923,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
+    expiresAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     quiz?: XOR<QuizScalarRelationFilter, QuizWhereInput>
     host?: XOR<UserScalarRelationFilter, UserWhereInput>
     participants?: GameSessionParticipantListRelationFilter
@@ -18929,6 +18946,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     startedAt?: SortOrderInput | SortOrder
     endedAt?: SortOrderInput | SortOrder
+    expiresAt?: SortOrderInput | SortOrder
     _count?: GameSessionCountOrderByAggregateInput
     _avg?: GameSessionAvgOrderByAggregateInput
     _max?: GameSessionMaxOrderByAggregateInput
@@ -18956,6 +18974,7 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableWithAggregatesFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableWithAggregatesFilter<"GameSession"> | Date | string | null
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"GameSession"> | Date | string | null
   }
 
   export type GameSessionParticipantWhereInput = {
@@ -20043,6 +20062,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     quiz: QuizCreateNestedOneWithoutGameSessionsInput
     host: UserCreateNestedOneWithoutHostedGameSessionsInput
     participants?: GameSessionParticipantCreateNestedManyWithoutSessionInput
@@ -20065,6 +20085,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     participants?: GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput
   }
 
@@ -20083,6 +20104,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
     host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
     participants?: GameSessionParticipantUpdateManyWithoutSessionNestedInput
@@ -20105,6 +20127,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     participants?: GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput
   }
 
@@ -20125,6 +20148,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
   }
 
   export type GameSessionUpdateManyMutationInput = {
@@ -20142,6 +20166,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type GameSessionUncheckedUpdateManyInput = {
@@ -20161,6 +20186,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type GameSessionParticipantCreateInput = {
@@ -21329,6 +21355,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     startedAt?: SortOrder
     endedAt?: SortOrder
+    expiresAt?: SortOrder
   }
 
   export type GameSessionAvgOrderByAggregateInput = {
@@ -21355,6 +21382,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     startedAt?: SortOrder
     endedAt?: SortOrder
+    expiresAt?: SortOrder
   }
 
   export type GameSessionMinOrderByAggregateInput = {
@@ -21374,6 +21402,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     startedAt?: SortOrder
     endedAt?: SortOrder
+    expiresAt?: SortOrder
   }
 
   export type GameSessionSumOrderByAggregateInput = {
@@ -23339,6 +23368,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     quiz: QuizCreateNestedOneWithoutGameSessionsInput
     participants?: GameSessionParticipantCreateNestedManyWithoutSessionInput
   }
@@ -23359,6 +23389,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     participants?: GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput
   }
 
@@ -23587,6 +23618,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"GameSession"> | Date | string
     startedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
     endedAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
+    expiresAt?: DateTimeNullableFilter<"GameSession"> | Date | string | null
   }
 
   export type GameSessionParticipantUpsertWithWhereUniqueWithoutUserInput = {
@@ -23934,6 +23966,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     host: UserCreateNestedOneWithoutHostedGameSessionsInput
     participants?: GameSessionParticipantCreateNestedManyWithoutSessionInput
   }
@@ -23954,6 +23987,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     participants?: GameSessionParticipantUncheckedCreateNestedManyWithoutSessionInput
   }
 
@@ -25177,6 +25211,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
     quiz: QuizCreateNestedOneWithoutGameSessionsInput
     host: UserCreateNestedOneWithoutHostedGameSessionsInput
   }
@@ -25198,6 +25233,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
   }
 
   export type GameSessionCreateOrConnectWithoutParticipantsInput = {
@@ -25326,6 +25362,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
     host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
   }
@@ -25347,6 +25384,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserUpsertWithoutGameParticipationsInput = {
@@ -26383,6 +26421,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
   }
 
   export type GameSessionParticipantCreateManyUserInput = {
@@ -26493,6 +26532,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     quiz?: QuizUpdateOneRequiredWithoutGameSessionsNestedInput
     participants?: GameSessionParticipantUpdateManyWithoutSessionNestedInput
   }
@@ -26513,6 +26553,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     participants?: GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput
   }
 
@@ -26532,6 +26573,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type GameSessionParticipantUpdateWithoutUserInput = {
@@ -26742,6 +26784,7 @@ export namespace Prisma {
     createdAt?: Date | string
     startedAt?: Date | string | null
     endedAt?: Date | string | null
+    expiresAt?: Date | string | null
   }
 
   export type QuizAttemptCreateManyQuizInput = {
@@ -26816,6 +26859,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     host?: UserUpdateOneRequiredWithoutHostedGameSessionsNestedInput
     participants?: GameSessionParticipantUpdateManyWithoutSessionNestedInput
   }
@@ -26836,6 +26880,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     participants?: GameSessionParticipantUncheckedUpdateManyWithoutSessionNestedInput
   }
 
@@ -26855,6 +26900,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type QuizAttemptUpdateWithoutQuizInput = {

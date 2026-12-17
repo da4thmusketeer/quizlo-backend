@@ -38,6 +38,7 @@ enum GameStatus {
   InProgress @map("in_progress")
   Completed  @map("completed")
   Cancelled  @map("cancelled")
+  Expired    @map("expired")
 }
 
 enum GamePace {

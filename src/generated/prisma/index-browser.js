@@ -213,7 +213,8 @@ exports.Prisma.GameSessionScalarFieldEnum = {
   hostId: 'hostId',
   createdAt: 'createdAt',
   startedAt: 'startedAt',
-  endedAt: 'endedAt'
+  endedAt: 'endedAt',
+  expiresAt: 'expiresAt'
 };
 
 exports.Prisma.GameSessionParticipantScalarFieldEnum = {
