@@ -6,12 +6,23 @@ import {
     BadRequestError,
     NotFoundError,
     ForbiddenError,
+    ConflictError
 } from "../utils/error.util.js";
 
 
 
 // How long a new game session lives before it is considered stale
-export const GAME_SESSION_TTL_MS = 1 * 60 * 60 * 1000; // 1 hour
+export const GAME_SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+
+export const CLOSED_STATUSES = ["Cancelled", "Expired"];
+
+export const isGameClosed = (game) =>
+    CLOSED_STATUSES.includes(game.status) ||
+    (game.expiresAt !== null && game.expiresAt < new Date());
+
+
+
 
 export async function generateRoomCode() {
     // Retry loop: try up to 5 times to find an unused PIN
@@ -119,13 +130,108 @@ const getGame = asyncHandler(async (req, res) => {
             participants: game.participants.map((p) => ({
                 id: p.id,
                 participantName: p.participantName,
+                participantAvatar: p.avatar,
             })),
         },
     });
 });
 
 
-export {createGame, getGame};
+const joinGame = asyncHandler(async (req, res) =>{
+    const { roomCode } = req.body;
+    const userId = req.user.id;
+
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+
+
+    const game = await prisma.gameSession.findUnique({ where: { roomCode } });
+    if (!game) {
+        throw new NotFoundError("Invalid room code", { code: "GAME_NOT_FOUND" });
+    }
+
+
+
+    if (isGameClosed(game)){
+        throw new ConflictError("Game is closed or expired", { code: "GAME_CLOSED" });
+    }
+
+
+    // Rejoin: same user gets their existing row back (refresh / reconnect)
+    const existing = await prisma.gameSessionParticipant.findUnique({
+        where: { sessionId_userId: { sessionId: game.id, userId } },
+    });
+    if (existing) {
+        return res.status(200).json({
+            success: true,
+            message: "Rejoined game",
+            data: {
+                gameId: game.id,
+                participantId: existing.id,
+                participantName: existing.participantName,
+                roomName: game.roomName,
+            },
+        });
+    }
+
+    if (game.status !== "Waiting") {
+        throw new ConflictError("Game has already started", { code: "GAME_NOT_JOINABLE" });
+    }
+
+    try {
+        const participant = await prisma.$transaction(async (tx) => {
+            // Atomically claim a slot. Succeeds only if still Waiting,
+            // not full, and not expired. Expiry itself is never modified.
+            const claimed = await tx.gameSession.updateMany({
+                where: {
+                    id: game.id,
+                    status: "Waiting",
+                    playersJoined: { lt: game.maxPlayers },
+                    OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+                },
+                data: { playersJoined: { increment: 1 } },
+            });
+            if (claimed.count === 0) {
+                throw new ConflictError("Game is full, started or expired", {
+                    code: "GAME_UNAVAILABLE",
+                });
+            }
+
+            return tx.gameSessionParticipant.create({
+                data: {
+                    sessionId: game.id,
+                    participantName: user.username,
+                    avatar: user.profilePicture ,
+                    userId,
+                },
+            });
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Joined game successfully",
+            data: {
+                gameId: game.id,
+                participantId: participant.id,
+                participantName: participant.participantName,
+                roomName: game.roomName,
+            },
+        });
+    } catch (err) {
+        // Only constraint left is [sessionId, userId]: same user raced two requests
+        if (err.code === "P2002") {
+            throw new ConflictError("You already joined this game", {
+                code: "ALREADY_JOINED",
+            });
+        }
+        throw err;
+    }
+
+
+
+} )
+
+
+export {createGame, getGame, joinGame};
 
 
 

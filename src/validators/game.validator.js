@@ -30,3 +30,10 @@ export const createGameSchema = z.object({
   timePerQuestion: game.pace === "Automatic" ? game.timePerQuestion : null,
 }));
 
+
+export const joinGameSchema = z
+    .object({
+      roomCode: z.string().trim().regex(/^\d{6}$/, "Room code must be 6 digits"),
+    })
+    .strict();
+
