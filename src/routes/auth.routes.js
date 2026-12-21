@@ -6,6 +6,7 @@ import {
   forgotPassword,
   resetPassword,
   googleAuth,
+  getMe,
 } from "../controllers/auth.controller.js";
 import { verifyToken } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
@@ -22,7 +23,8 @@ const authRouter = Router();
 authRouter.post("/signup", validate(signupSchema), signupUser);
 authRouter.post("/login", validate(loginSchema), loginUser);
 authRouter.post("/google", validate(googleAuthSchema), googleAuth);
-authRouter.get("/logout", verifyToken, logoutUser);
+authRouter.get("/logout", logoutUser);
+authRouter.get("/me", verifyToken, getMe);
 authRouter.post("/forgot-password", validate(forgotPasswordSchema), forgotPassword);
 authRouter.post("/reset-password", validate(resetPasswordSchema), resetPassword);
 

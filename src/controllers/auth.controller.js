@@ -13,6 +13,7 @@ import {
   UnauthorizedError,
   ConflictError,
 } from "../utils/error.util.js";
+import { AUTH_COOKIE_NAME, authCookieOptions } from "../utils/cookie.util.js";
 import { OAuth2Client } from "google-auth-library";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -70,11 +71,7 @@ const signupUser = asyncHandler(async (req, res) => {
   );
 
   // Send token as an httpOnly cookie
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    maxAge: Number(process.env.JWT_EXPIRES_IN_MS) || 24 * 60 * 60 * 1000,
-  });
+  res.cookie(AUTH_COOKIE_NAME, token, authCookieOptions);
 
   return res.status(201).json({
     success: true,
@@ -113,11 +110,7 @@ const loginUser = asyncHandler(async (req, res) => {
     },
   );
 
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    maxAge: Number(process.env.JWT_EXPIRES_IN_MS) || 24 * 60 * 60 * 1000,
-  });
+  res.cookie(AUTH_COOKIE_NAME, token, authCookieOptions);
 
   delete user.password;
 
@@ -201,11 +194,7 @@ const googleAuth = asyncHandler(async (req, res) => {
     },
   );
 
-  res.cookie("token", jwtToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    maxAge: Number(process.env.JWT_EXPIRES_IN_MS) || 24 * 60 * 60 * 1000,
-  });
+  res.cookie(AUTH_COOKIE_NAME, jwtToken, authCookieOptions);
 
   delete user.password;
 
@@ -225,14 +214,44 @@ const googleAuth = asyncHandler(async (req, res) => {
  * @route GET /auth/logout
  */
 const logoutUser = asyncHandler(async (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-  });
+  res.clearCookie(AUTH_COOKIE_NAME, { ...authCookieOptions, maxAge: undefined });
   return res.status(200).json({
     success: true,
-    message: "User logged out successfully",
+    message: "Logged out",
+  });
+});
+
+/**
+ * Get the current user
+ * @route GET /auth/me
+ */
+const getMe = asyncHandler(async (req, res) => {
+  const user = await prisma.user.findUnique({
+    where: { id: req.user.id },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      username: true,
+      email: true,
+      createdAt: true,
+    },
+  });
+
+  if (!user) {
+    throw new UnauthorizedError("User no longer exists");
+  }
+
+  return res.status(200).json({
+    success: true,
+    data: {
+      id: user.id,
+      first_name: user.firstName,
+      last_name: user.lastName,
+      username: user.username,
+      email: user.email,
+      createdAt: user.createdAt,
+    },
   });
 });
 
@@ -303,4 +322,4 @@ const resetPassword = asyncHandler(async (req, res) => {
     .json({ success: true, message: "Password reset successful. You can now log in." });
 });
 
-export { signupUser, loginUser, logoutUser, forgotPassword, resetPassword, googleAuth };
+export { signupUser, loginUser, logoutUser, forgotPassword, resetPassword, googleAuth, getMe };

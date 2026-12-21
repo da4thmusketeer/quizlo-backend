@@ -119,7 +119,8 @@ export const GameStatus: {
   Waiting: 'Waiting',
   InProgress: 'InProgress',
   Completed: 'Completed',
-  Cancelled: 'Cancelled'
+  Cancelled: 'Cancelled',
+  Expired: 'Expired'
 };
 
 export type GameStatus = (typeof GameStatus)[keyof typeof GameStatus]
@@ -9765,6 +9766,7 @@ export namespace Prisma {
     currentQuestionIndex: number | null
     maxPlayers: number | null
     playersJoined: number | null
+    hostParticipates: boolean | null
     quizName: string | null
     hostName: string | null
     quizId: string | null
@@ -9785,6 +9787,7 @@ export namespace Prisma {
     currentQuestionIndex: number | null
     maxPlayers: number | null
     playersJoined: number | null
+    hostParticipates: boolean | null
     quizName: string | null
     hostName: string | null
     quizId: string | null
@@ -9805,6 +9808,7 @@ export namespace Prisma {
     currentQuestionIndex: number
     maxPlayers: number
     playersJoined: number
+    hostParticipates: number
     quizName: number
     hostName: number
     quizId: number
@@ -9841,6 +9845,7 @@ export namespace Prisma {
     currentQuestionIndex?: true
     maxPlayers?: true
     playersJoined?: true
+    hostParticipates?: true
     quizName?: true
     hostName?: true
     quizId?: true
@@ -9861,6 +9866,7 @@ export namespace Prisma {
     currentQuestionIndex?: true
     maxPlayers?: true
     playersJoined?: true
+    hostParticipates?: true
     quizName?: true
     hostName?: true
     quizId?: true
@@ -9881,6 +9887,7 @@ export namespace Prisma {
     currentQuestionIndex?: true
     maxPlayers?: true
     playersJoined?: true
+    hostParticipates?: true
     quizName?: true
     hostName?: true
     quizId?: true
@@ -9988,6 +9995,7 @@ export namespace Prisma {
     currentQuestionIndex: number
     maxPlayers: number
     playersJoined: number
+    hostParticipates: boolean
     quizName: string
     hostName: string
     quizId: string
@@ -10027,6 +10035,7 @@ export namespace Prisma {
     currentQuestionIndex?: boolean
     maxPlayers?: boolean
     playersJoined?: boolean
+    hostParticipates?: boolean
     quizName?: boolean
     hostName?: boolean
     quizId?: boolean
@@ -10051,6 +10060,7 @@ export namespace Prisma {
     currentQuestionIndex?: boolean
     maxPlayers?: boolean
     playersJoined?: boolean
+    hostParticipates?: boolean
     quizName?: boolean
     hostName?: boolean
     quizId?: boolean
@@ -10073,6 +10083,7 @@ export namespace Prisma {
     currentQuestionIndex?: boolean
     maxPlayers?: boolean
     playersJoined?: boolean
+    hostParticipates?: boolean
     quizName?: boolean
     hostName?: boolean
     quizId?: boolean
@@ -10095,6 +10106,7 @@ export namespace Prisma {
     currentQuestionIndex?: boolean
     maxPlayers?: boolean
     playersJoined?: boolean
+    hostParticipates?: boolean
     quizName?: boolean
     hostName?: boolean
     quizId?: boolean
@@ -10105,7 +10117,7 @@ export namespace Prisma {
     expiresAt?: boolean
   }
 
-  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt" | "expiresAt", ExtArgs["result"]["gameSession"]>
+  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "hostParticipates" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt" | "expiresAt", ExtArgs["result"]["gameSession"]>
   export type GameSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>
@@ -10138,6 +10150,7 @@ export namespace Prisma {
       currentQuestionIndex: number
       maxPlayers: number
       playersJoined: number
+      hostParticipates: boolean
       quizName: string
       hostName: string
       quizId: string
@@ -10581,6 +10594,7 @@ export namespace Prisma {
     readonly currentQuestionIndex: FieldRef<"GameSession", 'Int'>
     readonly maxPlayers: FieldRef<"GameSession", 'Int'>
     readonly playersJoined: FieldRef<"GameSession", 'Int'>
+    readonly hostParticipates: FieldRef<"GameSession", 'Boolean'>
     readonly quizName: FieldRef<"GameSession", 'String'>
     readonly hostName: FieldRef<"GameSession", 'String'>
     readonly quizId: FieldRef<"GameSession", 'String'>
@@ -18019,6 +18033,7 @@ export namespace Prisma {
     currentQuestionIndex: 'currentQuestionIndex',
     maxPlayers: 'maxPlayers',
     playersJoined: 'playersJoined',
+    hostParticipates: 'hostParticipates',
     quizName: 'quizName',
     hostName: 'hostName',
     quizId: 'quizId',
@@ -18867,6 +18882,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFilter<"GameSession"> | number
     maxPlayers?: IntFilter<"GameSession"> | number
     playersJoined?: IntFilter<"GameSession"> | number
+    hostParticipates?: BoolFilter<"GameSession"> | boolean
     quizName?: StringFilter<"GameSession"> | string
     hostName?: StringFilter<"GameSession"> | string
     quizId?: StringFilter<"GameSession"> | string
@@ -18890,6 +18906,7 @@ export namespace Prisma {
     currentQuestionIndex?: SortOrder
     maxPlayers?: SortOrder
     playersJoined?: SortOrder
+    hostParticipates?: SortOrder
     quizName?: SortOrder
     hostName?: SortOrder
     quizId?: SortOrder
@@ -18916,6 +18933,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFilter<"GameSession"> | number
     maxPlayers?: IntFilter<"GameSession"> | number
     playersJoined?: IntFilter<"GameSession"> | number
+    hostParticipates?: BoolFilter<"GameSession"> | boolean
     quizName?: StringFilter<"GameSession"> | string
     hostName?: StringFilter<"GameSession"> | string
     quizId?: StringFilter<"GameSession"> | string
@@ -18939,6 +18957,7 @@ export namespace Prisma {
     currentQuestionIndex?: SortOrder
     maxPlayers?: SortOrder
     playersJoined?: SortOrder
+    hostParticipates?: SortOrder
     quizName?: SortOrder
     hostName?: SortOrder
     quizId?: SortOrder
@@ -18967,6 +18986,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntWithAggregatesFilter<"GameSession"> | number
     maxPlayers?: IntWithAggregatesFilter<"GameSession"> | number
     playersJoined?: IntWithAggregatesFilter<"GameSession"> | number
+    hostParticipates?: BoolWithAggregatesFilter<"GameSession"> | boolean
     quizName?: StringWithAggregatesFilter<"GameSession"> | string
     hostName?: StringWithAggregatesFilter<"GameSession"> | string
     quizId?: StringWithAggregatesFilter<"GameSession"> | string
@@ -20057,6 +20077,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     createdAt?: Date | string
@@ -20078,6 +20099,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     quizId: string
@@ -20099,6 +20121,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20120,6 +20143,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
@@ -20141,6 +20165,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     quizId: string
@@ -20161,6 +20186,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20179,6 +20205,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
@@ -21348,6 +21375,7 @@ export namespace Prisma {
     currentQuestionIndex?: SortOrder
     maxPlayers?: SortOrder
     playersJoined?: SortOrder
+    hostParticipates?: SortOrder
     quizName?: SortOrder
     hostName?: SortOrder
     quizId?: SortOrder
@@ -21375,6 +21403,7 @@ export namespace Prisma {
     currentQuestionIndex?: SortOrder
     maxPlayers?: SortOrder
     playersJoined?: SortOrder
+    hostParticipates?: SortOrder
     quizName?: SortOrder
     hostName?: SortOrder
     quizId?: SortOrder
@@ -21395,6 +21424,7 @@ export namespace Prisma {
     currentQuestionIndex?: SortOrder
     maxPlayers?: SortOrder
     playersJoined?: SortOrder
+    hostParticipates?: SortOrder
     quizName?: SortOrder
     hostName?: SortOrder
     quizId?: SortOrder
@@ -23363,6 +23393,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     createdAt?: Date | string
@@ -23383,6 +23414,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     quizId: string
@@ -23611,6 +23643,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFilter<"GameSession"> | number
     maxPlayers?: IntFilter<"GameSession"> | number
     playersJoined?: IntFilter<"GameSession"> | number
+    hostParticipates?: BoolFilter<"GameSession"> | boolean
     quizName?: StringFilter<"GameSession"> | string
     hostName?: StringFilter<"GameSession"> | string
     quizId?: StringFilter<"GameSession"> | string
@@ -23961,6 +23994,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     createdAt?: Date | string
@@ -23981,6 +24015,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     hostId: string
@@ -25206,6 +25241,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     createdAt?: Date | string
@@ -25226,6 +25262,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     quizId: string
@@ -25357,6 +25394,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25377,6 +25415,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
@@ -26415,6 +26454,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     quizId: string
@@ -26527,6 +26567,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26547,6 +26588,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
@@ -26567,6 +26609,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     quizId?: StringFieldUpdateOperationsInput | string
@@ -26778,6 +26821,7 @@ export namespace Prisma {
     currentQuestionIndex?: number
     maxPlayers?: number
     playersJoined?: number
+    hostParticipates?: boolean
     quizName: string
     hostName: string
     hostId: string
@@ -26854,6 +26898,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -26874,6 +26919,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string
@@ -26894,6 +26940,7 @@ export namespace Prisma {
     currentQuestionIndex?: IntFieldUpdateOperationsInput | number
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playersJoined?: IntFieldUpdateOperationsInput | number
+    hostParticipates?: BoolFieldUpdateOperationsInput | boolean
     quizName?: StringFieldUpdateOperationsInput | string
     hostName?: StringFieldUpdateOperationsInput | string
     hostId?: StringFieldUpdateOperationsInput | string

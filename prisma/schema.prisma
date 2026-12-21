@@ -238,6 +238,7 @@ model GameSession {
   currentQuestionIndex Int        @default(0) @map("current_question_index")
   maxPlayers           Int        @default(50) @map("max_players")
   playersJoined        Int        @default(0) @map("players_joined")
+  hostParticipates     Boolean    @default(true) @map("host_participates")
 
   // Snapshots, so game history keeps the names used at the time
   quizName String @map("quiz_name")

@@ -1,34 +1,50 @@
 // validators/game.validator.js
 import { z } from "zod";
 
-const MAX_POSTGRES_INT = 2_147_483_647;
+const MIN_TIME_PER_QUESTION = 5;
+const MAX_TIME_PER_QUESTION = 180;
 
 export const createGameSchema = z.object({
   quizId: z.string().trim().min(1, "Quiz ID is required"),
   roomName: z.string().trim().min(1, "Room name is required"),
   quizName: z.string().trim().min(1, "Quiz name is required"),
   hostName: z.string().trim().min(1, "Host name is required"),
-  pace: z.enum(["Host", "Automatic"]).default("Host"),
+  hostParticipates: z.boolean().default(true),
+  pace: z.enum(["Host", "Automatic"]).optional(),
   timePerQuestion: z.unknown().optional(),
   maxPlayers: z.number().int().positive().optional(),
 }).superRefine((game, ctx) => {
+  const effectivePace = game.pace ?? (game.hostParticipates ? "Automatic" : "Host");
+
+  if (game.hostParticipates && effectivePace === "Host") {
+    ctx.addIssue({
+      code: "custom",
+      path: ["pace"],
+      message: "Pace must be Automatic when hostParticipates is true",
+    });
+  }
+
   if (
-    game.pace === "Automatic" &&
+    effectivePace === "Automatic" &&
     (typeof game.timePerQuestion !== "number" ||
       !Number.isInteger(game.timePerQuestion) ||
-      game.timePerQuestion <= 0 ||
-      game.timePerQuestion > MAX_POSTGRES_INT)
+      game.timePerQuestion < MIN_TIME_PER_QUESTION ||
+      game.timePerQuestion > MAX_TIME_PER_QUESTION)
   ) {
     ctx.addIssue({
       code: "custom",
       path: ["timePerQuestion"],
-      message: `Time per question must be a positive integer no greater than ${MAX_POSTGRES_INT} seconds for automatic pace`,
+      message: `Time per question must be an integer between ${MIN_TIME_PER_QUESTION} and ${MAX_TIME_PER_QUESTION} seconds for automatic pace`,
     });
   }
-}).transform((game) => ({
-  ...game,
-  timePerQuestion: game.pace === "Automatic" ? game.timePerQuestion : null,
-}));
+}).transform((game) => {
+  const pace = game.pace ?? (game.hostParticipates ? "Automatic" : "Host");
+  return {
+    ...game,
+    pace,
+    timePerQuestion: pace === "Automatic" ? game.timePerQuestion : null,
+  };
+});
 
 
 export const joinGameSchema = z

@@ -207,6 +207,7 @@ exports.Prisma.GameSessionScalarFieldEnum = {
   currentQuestionIndex: 'currentQuestionIndex',
   maxPlayers: 'maxPlayers',
   playersJoined: 'playersJoined',
+  hostParticipates: 'hostParticipates',
   quizName: 'quizName',
   hostName: 'hostName',
   quizId: 'quizId',
@@ -338,7 +339,8 @@ exports.GameStatus = exports.$Enums.GameStatus = {
   Waiting: 'Waiting',
   InProgress: 'InProgress',
   Completed: 'Completed',
-  Cancelled: 'Cancelled'
+  Cancelled: 'Cancelled',
+  Expired: 'Expired'
 };
 
 exports.GamePace = exports.$Enums.GamePace = {
