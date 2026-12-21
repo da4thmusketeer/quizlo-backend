@@ -10117,7 +10117,7 @@ export namespace Prisma {
     expiresAt?: boolean
   }
 
-  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt", ExtArgs["result"]["gameSession"]>
+  export type GameSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomCode" | "roomName" | "status" | "pace" | "timePerQuestion" | "currentQuestionIndex" | "maxPlayers" | "playersJoined" | "hostParticipates" | "quizName" | "hostName" | "quizId" | "hostId" | "createdAt" | "startedAt" | "endedAt" | "expiresAt", ExtArgs["result"]["gameSession"]>
   export type GameSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     quiz?: boolean | QuizDefaultArgs<ExtArgs>
     host?: boolean | UserDefaultArgs<ExtArgs>

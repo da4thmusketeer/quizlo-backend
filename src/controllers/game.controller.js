@@ -400,4 +400,124 @@ const joinGame = asyncHandler(async (req, res) => {
   }
 });
 
-export { createGame, getGame, joinGame, streamLobby };
+const leaveGame = asyncHandler(async (req, res) => {
+  const { gameId } = req.params;
+  const userId = req.user.id;
+
+  const game = await prisma.gameSession.findUnique({
+    where: { id: gameId },
+    select: { id: true, hostId: true, status: true, expiresAt: true },
+  });
+
+  if (!game) {
+    throw new NotFoundError("Game not found", { code: "GAME_NOT_FOUND" });
+  }
+
+  if (game.hostId === userId) {
+    throw new ForbiddenError(
+      "Host cannot leave their own game; stop the game instead",
+      { code: "HOST_CANNOT_LEAVE" },
+    );
+  }
+
+  if (game.status === "Completed" || isGameClosed(game)) {
+    throw new ConflictError("Game has already ended", { code: "GAME_CLOSED" });
+  }
+
+  if (game.status === "Waiting") {
+    await prisma.$transaction(async (tx) => {
+      const deleted = await tx.gameSessionParticipant.deleteMany({
+        where: { sessionId: gameId, userId },
+      });
+
+      if (deleted.count === 0) {
+        throw new NotFoundError("You are not a participant in this game", {
+          code: "PARTICIPANT_NOT_FOUND",
+        });
+      }
+
+      await tx.gameSession.updateMany({
+        where: { id: gameId, playersJoined: { gt: 0 } },
+        data: { playersJoined: { decrement: 1 } },
+      });
+    });
+
+    publish(gameId);
+  } else {
+    const updated = await prisma.gameSessionParticipant.updateMany({
+      where: { sessionId: gameId, userId },
+      data: { isConnected: false },
+    });
+
+    if (updated.count === 0) {
+      throw new NotFoundError("You are not a participant in this game", {
+        code: "PARTICIPANT_NOT_FOUND",
+      });
+    }
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Left game successfully",
+    data: { gameId },
+  });
+});
+
+const stopGame = asyncHandler(async (req, res) => {
+  const { gameId } = req.params;
+  const userId = req.user.id;
+
+  const game = await prisma.gameSession.findUnique({
+    where: { id: gameId },
+    select: { id: true, hostId: true, status: true, expiresAt: true },
+  });
+
+  if (!game) {
+    throw new NotFoundError("Game not found", { code: "GAME_NOT_FOUND" });
+  }
+
+  if (game.hostId !== userId) {
+    throw new ForbiddenError("Only the host can stop this game", {
+      code: "FORBIDDEN",
+    });
+  }
+
+  if (game.status === "Completed" || isGameClosed(game)) {
+    throw new ConflictError("Game has already ended", {
+      code: "GAME_ALREADY_ENDED",
+    });
+  }
+
+  const endedAt = new Date();
+  const updated = await prisma.gameSession.updateMany({
+    where: {
+      id: gameId,
+      hostId: userId,
+      status: { in: ["Waiting", "InProgress"] },
+    },
+    data: {
+      status: "Cancelled",
+      endedAt,
+    },
+  });
+
+  if (updated.count === 0) {
+    throw new ConflictError("Game has already ended", {
+      code: "GAME_ALREADY_ENDED",
+    });
+  }
+
+  publish(gameId);
+
+  return res.status(200).json({
+    success: true,
+    message: "Game stopped successfully",
+    data: {
+      gameId,
+      status: "Cancelled",
+      endedAt,
+    },
+  });
+});
+
+export { createGame, getGame, joinGame, leaveGame, stopGame, streamLobby };
